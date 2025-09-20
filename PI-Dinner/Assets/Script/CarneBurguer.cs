@@ -2,7 +2,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter))]
 [RequireComponent(typeof(MeshRenderer))]
-public class CarneBurguer : MonoBehaviour
+public class CarneBurguer : MonoBehaviour, IInteragivel
 {
     public enum Estado { Crua, Assada, Queimada }
     public Estado estadoAtual = Estado.Crua;
@@ -67,5 +67,10 @@ public class CarneBurguer : MonoBehaviour
             else
                 grelha.ColocarCarne(this);
         }
+    }
+
+    public void Interagir()
+    {
+        FindFirstObjectByType<PlayerPegar>()?.TentarPegar(this);
     }
 }
