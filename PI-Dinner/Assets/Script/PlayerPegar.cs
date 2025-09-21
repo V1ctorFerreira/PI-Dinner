@@ -10,7 +10,7 @@ public class PlayerPegar : MonoBehaviour
     [Header("força jogar")]
     [SerializeField] private float throwForce = 3f;
 
-    private CarneBurguer heldMeat;
+    private IPegavel heldItem;
     private Outline heldOutline;
 
     private void Update()
@@ -27,15 +27,16 @@ public class PlayerPegar : MonoBehaviour
             }
         }
 
-        if (heldMeat != null)
+        if (heldItem != null)
         {
-            heldMeat.transform.position = playerCamera.position + playerCamera.forward * cameraOffset;
-            heldMeat.transform.rotation = playerCamera.rotation;
+            Transform t = (heldItem as MonoBehaviour).transform;
+            t.position = playerCamera.position + playerCamera.forward * cameraOffset;
+            t.rotation = playerCamera.rotation;
 
             if (heldOutline != null)
                 heldOutline.enabled = false;
 
-            Rigidbody rb = heldMeat.GetComponent<Rigidbody>();
+            Rigidbody rb = heldItem.GetRigidbody();
             if (rb != null)
                 rb.isKinematic = true;
         }
@@ -55,26 +56,26 @@ public class PlayerPegar : MonoBehaviour
         Crosshair.SetNormal();
     }
 
-    public void TryPickUp(CarneBurguer meat)
+    public void TryPickUp(IPegavel item)
     {
-        if (heldMeat == null)
+        if (heldItem == null)
         {
-            heldMeat = meat;
-            heldMeat.SetHeld(true);
+            heldItem = item;
+            heldItem.SetHeld(true);
 
-            heldOutline = meat.GetComponent<Outline>();
+            heldOutline = (item as MonoBehaviour).GetComponent<Outline>();
             if (heldOutline != null)
                 heldOutline.enabled = false;
 
-            Rigidbody rb = heldMeat.GetComponent<Rigidbody>();
+            Rigidbody rb = heldItem.GetRigidbody();
             if (rb != null)
                 rb.isKinematic = true;
         }
         else
         {
-            heldMeat.SetHeld(false);
+            heldItem.SetHeld(false);
 
-            Rigidbody rb = heldMeat.GetComponent<Rigidbody>();
+            Rigidbody rb = heldItem.GetRigidbody();
             if (rb != null)
             {
                 rb.isKinematic = false;
@@ -84,7 +85,7 @@ public class PlayerPegar : MonoBehaviour
             if (heldOutline != null)
                 heldOutline.enabled = true;
 
-            heldMeat = null;
+            heldItem = null;
             heldOutline = null;
         }
     }

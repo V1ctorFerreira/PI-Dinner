@@ -1,10 +1,13 @@
 using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
-public class CarneBurguer : MonoBehaviour, IInteragivel
+public class CarneBurguer : MonoBehaviour, IPegavel
 {
     public enum Estado { Crua, Assada, Queimada }
     public Estado CurrentState = Estado.Crua;
+
+    [Header("Codigo do player pegar")]
+    [SerializeField] private PlayerPegar player;
 
     public Mesh rawMesh;
     public Mesh cookedMesh;
@@ -17,11 +20,13 @@ public class CarneBurguer : MonoBehaviour, IInteragivel
     private MeshFilter meshFilter;
     private MeshRenderer meshRenderer;
     private Material originalMaterial;
+    private Rigidbody rb;
 
     private void Awake()
     {
         meshFilter = GetComponent<MeshFilter>();
         meshRenderer = GetComponent<MeshRenderer>();
+        rb = GetComponent<Rigidbody>();
         originalMaterial = meshRenderer.material;
         UpdateMesh();
     }
@@ -58,6 +63,7 @@ public class CarneBurguer : MonoBehaviour, IInteragivel
     public void SetHeld(bool held)
     {
         IsHeld = held;
+
         Grelha grill = GetComponentInParent<Grelha>();
         if (grill != null)
         {
@@ -66,8 +72,11 @@ public class CarneBurguer : MonoBehaviour, IInteragivel
         }
     }
 
+    public Rigidbody GetRigidbody() => rb;
+
     public void Interact()
     {
-        FindFirstObjectByType<PlayerPegar>()?.TryPickUp(this);
+        if (player != null)
+            player.TryPickUp(this);
     }
 }
