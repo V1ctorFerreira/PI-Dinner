@@ -164,8 +164,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   crosshair: {fileID: 1439606148}
-  crosshairNormal: {fileID: -851850928, guid: 33524bc8f4e454d4bb570c899cd12807, type: 3}
-  crosshairInteragir: {fileID: 822105792, guid: 33524bc8f4e454d4bb570c899cd12807, type: 3}
+  normalSprite: {fileID: -851850928, guid: 33524bc8f4e454d4bb570c899cd12807, type: 3}
+  interactSprite: {fileID: 822105792, guid: 33524bc8f4e454d4bb570c899cd12807, type: 3}
 --- !u!1 &346310053 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3067578165416761888, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
@@ -546,10 +546,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3df4c2b3c3cb4fb40919b580f5e53c16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cameraPlayer: {fileID: 1577578907}
-  distanciaMaximaParaPegar: 3
-  offsetFrenteCamera: 1
-  forcaJogar: 3
+  playerCamera: {fileID: 1577578907}
+  maxDistance: 3
+  cameraOffset: 1
+  throwForce: 3
 --- !u!1001 &1244575618
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -658,9 +658,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ed330c1718febd47bb9e70cf11a5f84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tempoParaAssar: 5
-  tempoParaQueimar: 10
-  particulaFumaca: {fileID: 1355830349}
+  timeToCook: 5
+  timeToBurn: 10
+  smokeParticle: {fileID: 1355830349}
 --- !u!4 &1244575624 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bcf8fa897b5cbe041b5ebd04131cbfe9, type: 3}
@@ -748,23 +748,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5195986338820307636, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9999874
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5195986338820307636, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.000000021855476
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5195986338820307636, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.0050179157
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5195986338820307636, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 1.0967123e-10
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5195986338820307636, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -0.575
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -800,11 +800,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d17e2d79dea9454c8030bd8e13e1bfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  jogador: {fileID: 583417244}
-  portaAberta: -91.54
-  portaFechada: 0
-  velocidade: 4
-  distanciaInteracao: 3.5
+  openRotation: -109.09
+  closedRotation: 0
+  speed: 3.5
 --- !u!114 &1330476680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1351,12 +1349,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 967d535f899335b41bd4684716152f3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  estadoAtual: 0
-  meshCrua: {fileID: -8754555813253085575, guid: 62c6c11175f78684ba9ca80b8c04bc31, type: 3}
-  meshAssada: {fileID: -28478099067213665, guid: 62c6c11175f78684ba9ca80b8c04bc31, type: 3}
-  meshQueimada: {fileID: -8754555813253085575, guid: 62c6c11175f78684ba9ca80b8c04bc31, type: 3}
-  materialQueimada: {fileID: 2100000, guid: 578ed3327b507b543bf7632f211ad7bf, type: 2}
-  EstaSegurada: 0
+  CurrentState: 0
+  rawMesh: {fileID: -8754555813253085575, guid: 62c6c11175f78684ba9ca80b8c04bc31, type: 3}
+  cookedMesh: {fileID: -28478099067213665, guid: 62c6c11175f78684ba9ca80b8c04bc31, type: 3}
+  burnedMesh: {fileID: -8754555813253085575, guid: 62c6c11175f78684ba9ca80b8c04bc31, type: 3}
+  burnedMaterial: {fileID: 2100000, guid: 578ed3327b507b543bf7632f211ad7bf, type: 2}
+  IsHeld: 0
 --- !u!54 &7305356824617681712
 Rigidbody:
   m_ObjectHideFlags: 0

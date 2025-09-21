@@ -1,6 +1,6 @@
 using UnityEngine;
 
 public interface IInteragivel
-{ 
-    void Interagir();
+{
+    void Interact();
 }

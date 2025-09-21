@@ -4,100 +4,88 @@ using UnityEngine;
 public class Grelha : MonoBehaviour
 {
     [Header("Tempos de cozimento")]
-    [SerializeField] private float tempoParaAssar = 5f;
-    [SerializeField] private float tempoParaQueimar = 10f;
+    [SerializeField] private float timeToCook = 5f;
+    [SerializeField] private float timeToBurn = 10f;
 
     [Header("Partícula de fumaça")]
-    [SerializeField] private ParticleSystem particulaFumaca;
+    [SerializeField] private ParticleSystem smokeParticle;
 
-    private CarneBurguer carneAtual;
+    private CarneBurguer currentMeat;
     private float timer;
 
     private void Start()
     {
-        if (particulaFumaca != null)
-            particulaFumaca.Stop();
+        if (smokeParticle != null)
+            smokeParticle.Stop();
     }
 
     private void Update()
     {
-        if (carneAtual == null)
-            return;
+        if (currentMeat == null) return;
 
-        
         timer += Time.deltaTime;
 
-       
-        if (particulaFumaca != null)
+        if (smokeParticle != null)
         {
-            Vector3 posParticula = carneAtual.transform.position + Vector3.up * 0.01f;
-            particulaFumaca.transform.position = posParticula;
+            smokeParticle.transform.position = currentMeat.transform.position + Vector3.up * 0.01f;
 
-          
-            if ((carneAtual.estadoAtual == CarneBurguer.Estado.Crua ||
-                 carneAtual.estadoAtual == CarneBurguer.Estado.Assada) &&
-                !particulaFumaca.isPlaying)
+            if ((currentMeat.CurrentState == CarneBurguer.Estado.Crua || currentMeat.CurrentState == CarneBurguer.Estado.Assada)
+                && !smokeParticle.isPlaying)
             {
-                particulaFumaca.Play();
+                smokeParticle.Play();
             }
 
-          
-            if (carneAtual.estadoAtual == CarneBurguer.Estado.Queimada &&
-                particulaFumaca.isPlaying)
+            if (currentMeat.CurrentState == CarneBurguer.Estado.Queimada && smokeParticle.isPlaying)
             {
-                particulaFumaca.Stop();
+                smokeParticle.Stop();
             }
         }
 
-       
-        if (carneAtual.estadoAtual == CarneBurguer.Estado.Crua && timer >= tempoParaAssar)
+        if (currentMeat.CurrentState == CarneBurguer.Estado.Crua && timer >= timeToCook)
         {
-            carneAtual.Assar();
+            currentMeat.Cook();
             timer = 0f;
         }
-        else if (carneAtual.estadoAtual == CarneBurguer.Estado.Assada && timer >= tempoParaQueimar - tempoParaAssar)
+        else if (currentMeat.CurrentState == CarneBurguer.Estado.Assada && timer >= timeToBurn - timeToCook)
         {
-            carneAtual.Queimar();
+            currentMeat.Burn();
             timer = 0f;
         }
     }
 
-   
-
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent(out CarneBurguer carne))
+        if (collision.gameObject.TryGetComponent(out CarneBurguer meat))
         {
-            ColocarCarne(carne);
+            PlaceMeat(meat);
         }
     }
 
     private void OnCollisionExit(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent(out CarneBurguer carne))
+        if (collision.gameObject.TryGetComponent(out CarneBurguer meat))
         {
-            RemoverCarneDaGrelha(carne);
+            RemoveMeat(meat);
         }
     }
-   public void ColocarCarne(CarneBurguer carne)
+
+    public void PlaceMeat(CarneBurguer meat)
     {
-        if (carneAtual == null)
+        if (currentMeat == null)
         {
-            carneAtual = carne;
+            currentMeat = meat;
             timer = 0f;
         }
     }
 
-    public void RemoverCarneDaGrelha(CarneBurguer carne)
+    public void RemoveMeat(CarneBurguer meat)
     {
-        if (carneAtual == carne)
+        if (currentMeat == meat)
         {
-            carneAtual = null;
+            currentMeat = null;
             timer = 0f;
-            if (particulaFumaca != null && particulaFumaca.isPlaying)
-                particulaFumaca.Stop();
+            if (smokeParticle != null && smokeParticle.isPlaying)
+                smokeParticle.Stop();
         }
     }
-
-    
 }

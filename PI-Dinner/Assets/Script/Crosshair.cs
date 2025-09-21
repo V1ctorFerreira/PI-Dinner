@@ -1,28 +1,29 @@
 using UnityEngine;
 using UnityEngine.UI;
+
 public class Crosshair : MonoBehaviour
 {
     [SerializeField] private Image crosshair;
-    [SerializeField] private Sprite crosshairNormal;
-    [SerializeField] private Sprite crosshairInteragir;
+    [SerializeField] private Sprite normalSprite;
+    [SerializeField] private Sprite interactSprite;
 
-    private static Crosshair instancia;
+    private static Crosshair instance;
 
     private void Awake()
     {
-        instancia = this;
+        instance = this;
         SetNormal();
     }
 
     public static void SetNormal()
     {
-        if (instancia != null)
-            instancia.crosshair.sprite = instancia.crosshairNormal;
+        if (instance != null)
+            instance.crosshair.sprite = instance.normalSprite;
     }
 
-    public static void SetInteragir()
+    public static void SetInteract()
     {
-        if (instancia != null)
-            instancia.crosshair.sprite = instancia.crosshairInteragir;
+        if (instance != null)
+            instance.crosshair.sprite = instance.interactSprite;
     }
 }

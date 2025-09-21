@@ -1,76 +1,73 @@
 using UnityEngine;
 
-[RequireComponent(typeof(MeshFilter))]
-[RequireComponent(typeof(MeshRenderer))]
+[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class CarneBurguer : MonoBehaviour, IInteragivel
 {
     public enum Estado { Crua, Assada, Queimada }
-    public Estado estadoAtual = Estado.Crua;
+    public Estado CurrentState = Estado.Crua;
 
-    public Mesh meshCrua;
-    public Mesh meshAssada;
-    public Mesh meshQueimada;
+    public Mesh rawMesh;
+    public Mesh cookedMesh;
+    public Mesh burnedMesh;
 
-    public Material materialQueimada;
+    public Material burnedMaterial;
 
-    public bool EstaSegurada = false;
+    public bool IsHeld = false;
 
     private MeshFilter meshFilter;
     private MeshRenderer meshRenderer;
-    private Material materialOriginal;
+    private Material originalMaterial;
 
     private void Awake()
     {
         meshFilter = GetComponent<MeshFilter>();
         meshRenderer = GetComponent<MeshRenderer>();
-        materialOriginal = meshRenderer.material;
-        AtualizarMalha();
+        originalMaterial = meshRenderer.material;
+        UpdateMesh();
     }
 
-    public void Assar() => MudarEstado(Estado.Assada);
-    public void Queimar() => MudarEstado(Estado.Queimada);
+    public void Cook() => ChangeState(Estado.Assada);
+    public void Burn() => ChangeState(Estado.Queimada);
 
-    private void MudarEstado(Estado novoEstado)
+    private void ChangeState(Estado newState)
     {
-        estadoAtual = novoEstado;
-        AtualizarMalha();
+        CurrentState = newState;
+        UpdateMesh();
     }
 
-    private void AtualizarMalha()
+    private void UpdateMesh()
     {
-        switch (estadoAtual)
+        switch (CurrentState)
         {
             case Estado.Crua:
-                meshFilter.mesh = meshCrua;
-                meshRenderer.material = materialOriginal;
+                meshFilter.mesh = rawMesh;
+                meshRenderer.material = originalMaterial;
                 break;
             case Estado.Assada:
-                meshFilter.mesh = meshAssada;
-                meshRenderer.material = materialOriginal;
+                meshFilter.mesh = cookedMesh;
+                meshRenderer.material = originalMaterial;
                 break;
             case Estado.Queimada:
-                meshFilter.mesh = meshQueimada;
-                if (materialQueimada != null)
-                    meshRenderer.material = materialQueimada;
+                meshFilter.mesh = burnedMesh;
+                if (burnedMaterial != null)
+                    meshRenderer.material = burnedMaterial;
                 break;
         }
     }
 
-    public void SetSegurada(bool segurada)
+    public void SetHeld(bool held)
     {
-        EstaSegurada = segurada;
-        Grelha grelha = GetComponentInParent<Grelha>();
-        if (grelha != null)
+        IsHeld = held;
+        Grelha grill = GetComponentInParent<Grelha>();
+        if (grill != null)
         {
-            if (segurada)
-                grelha.RemoverCarneDaGrelha(this);
-            else
-                grelha.ColocarCarne(this);
+            if (held) grill.RemoveMeat(this);
+            else grill.PlaceMeat(this);
         }
     }
 
-    public void Interagir()
+    public void Interact()
     {
-        FindFirstObjectByType<PlayerPegar>()?.TentarPegar(this);
+        FindFirstObjectByType<PlayerPegar>()?.TryPickUp(this);
     }
 }

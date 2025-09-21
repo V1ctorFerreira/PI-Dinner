@@ -2,26 +2,29 @@ using UnityEngine;
 
 public class Portas : MonoBehaviour, IPorta, IInteragivel
 {
-    [SerializeField] private float portaAberta = 90f;
-    [SerializeField] private float portaFechada = 0f;
-    [SerializeField] private float velocidade = 2f;
+    [Header("Rotaçao aberta")]
+    [SerializeField] private float openRotation = 90f;
+    [Header("Rotaçao fechada")]
+    [SerializeField] private float closedRotation = 0f;
+    [Header("Tempo de abrir")]
+    [SerializeField] private float speed = 2f;
 
-    private bool aberta;
+    private bool isOpen;
 
     private void Update()
     {
-        float alvo = aberta ? portaAberta : portaFechada;
-        Vector3 rotacaoAtual = transform.localEulerAngles;
-        rotacaoAtual.y = Mathf.LerpAngle(rotacaoAtual.y, alvo, Time.deltaTime * velocidade);
-        transform.localEulerAngles = rotacaoAtual;
+        float target = isOpen ? openRotation : closedRotation;
+        Vector3 currentRotation = transform.localEulerAngles;
+        currentRotation.y = Mathf.LerpAngle(currentRotation.y, target, Time.deltaTime * speed);
+        transform.localEulerAngles = currentRotation;
     }
 
-    public void Interagir()
+    public void Interact()
     {
-        if (aberta) Close();
+        if (isOpen) Close();
         else Open();
     }
 
-    public void Open() => aberta = true;
-    public void Close() => aberta = false;
+    public void Open() => isOpen = true;
+    public void Close() => isOpen = false;
 }

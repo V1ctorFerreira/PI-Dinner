@@ -2,87 +2,90 @@ using UnityEngine;
 
 public class PlayerPegar : MonoBehaviour
 {
-    [SerializeField] private Transform cameraPlayer;
-    [SerializeField] private float distanciaMaxima = 3f;
-    [SerializeField] private float offsetFrenteCamera = 1f;
-    [SerializeField] private float forcaJogar = 3f;
+    [Header("camera player")]
+    [SerializeField] private Transform playerCamera;
+    [Header("Distancia pegar")]
+    [SerializeField] private float maxDistance = 3f;
+    [SerializeField] private float cameraOffset = 1f;
+    [Header("força jogar")]
+    [SerializeField] private float throwForce = 3f;
 
-    private CarneBurguer carneNaMao;
-    private Outline outlineNaMao;
+    private CarneBurguer heldMeat;
+    private Outline heldOutline;
 
     private void Update()
     {
-        AtualizarCrosshair();
+        UpdateCrosshair();
 
         if (Input.GetButtonDown("Fire1"))
         {
-            Ray ray = new Ray(cameraPlayer.position, cameraPlayer.forward);
-            if (Physics.Raycast(ray, out RaycastHit hit, distanciaMaxima))
+            Ray ray = new Ray(playerCamera.position, playerCamera.forward);
+            if (Physics.Raycast(ray, out RaycastHit hit, maxDistance))
             {
-                if (hit.collider.TryGetComponent(out IInteragivel interagivel))
-                    interagivel.Interagir();
+                if (hit.collider.TryGetComponent(out IInteragivel interactable))
+                    interactable.Interact();
             }
         }
 
-        if (carneNaMao != null)
+        if (heldMeat != null)
         {
-            carneNaMao.transform.position = cameraPlayer.position + cameraPlayer.forward * offsetFrenteCamera;
-            carneNaMao.transform.rotation = cameraPlayer.rotation;
+            heldMeat.transform.position = playerCamera.position + playerCamera.forward * cameraOffset;
+            heldMeat.transform.rotation = playerCamera.rotation;
 
-            if (outlineNaMao != null)
-                outlineNaMao.enabled = false;
+            if (heldOutline != null)
+                heldOutline.enabled = false;
 
-            Rigidbody rb = carneNaMao.GetComponent<Rigidbody>();
+            Rigidbody rb = heldMeat.GetComponent<Rigidbody>();
             if (rb != null)
                 rb.isKinematic = true;
         }
     }
 
-    private void AtualizarCrosshair()
+    private void UpdateCrosshair()
     {
-        Ray ray = new Ray(cameraPlayer.position, cameraPlayer.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, distanciaMaxima))
+        Ray ray = new Ray(playerCamera.position, playerCamera.forward);
+        if (Physics.Raycast(ray, out RaycastHit hit, maxDistance))
         {
             if (hit.collider.TryGetComponent(out IInteragivel _))
             {
-                Crosshair.SetInteragir();
+                Crosshair.SetInteract();
                 return;
             }
         }
         Crosshair.SetNormal();
     }
 
-    public void TentarPegar(CarneBurguer carne)
+    public void TryPickUp(CarneBurguer meat)
     {
-        if (carneNaMao == null)
+        if (heldMeat == null)
         {
-            carneNaMao = carne;
-            carneNaMao.SetSegurada(true);
+            heldMeat = meat;
+            heldMeat.SetHeld(true);
 
-            outlineNaMao = carne.GetComponent<Outline>();
-            if (outlineNaMao != null)
-                outlineNaMao.enabled = false;
+            heldOutline = meat.GetComponent<Outline>();
+            if (heldOutline != null)
+                heldOutline.enabled = false;
 
-            Rigidbody rb = carneNaMao.GetComponent<Rigidbody>();
+            Rigidbody rb = heldMeat.GetComponent<Rigidbody>();
             if (rb != null)
                 rb.isKinematic = true;
         }
         else
         {
-            carneNaMao.SetSegurada(false);
+            heldMeat.SetHeld(false);
 
-            Rigidbody rb = carneNaMao.GetComponent<Rigidbody>();
+            Rigidbody rb = heldMeat.GetComponent<Rigidbody>();
             if (rb != null)
             {
                 rb.isKinematic = false;
-                rb.linearVelocity = cameraPlayer.forward * forcaJogar;
+                rb.linearVelocity = playerCamera.forward * throwForce;
             }
 
-            if (outlineNaMao != null)
-                outlineNaMao.enabled = true;
+            if (heldOutline != null)
+                heldOutline.enabled = true;
 
-            carneNaMao = null;
-            outlineNaMao = null;
+            heldMeat = null;
+            heldOutline = null;
         }
     }
 }
