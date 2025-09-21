@@ -12,7 +12,7 @@ public class Faca : MonoBehaviour, IPegavel
 
     [SerializeField] private PlayerPegar player;
 
-    [Header("Impacto")]
+    [Header("Impacto rotaçao que fica e distancia")]
     [SerializeField] private Vector3 offsetRotacaoImpacto = Vector3.zero;
     [SerializeField] private float offsetDistanciaImpacto = 0.1f;
 
@@ -51,7 +51,7 @@ public class Faca : MonoBehaviour, IPegavel
             foiLancada = false;
             transform.SetParent(null);
             rb.isKinematic = true;
-            rb.velocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
         else
@@ -83,7 +83,7 @@ public class Faca : MonoBehaviour, IPegavel
             foiLancada = false;
 
             rb.isKinematic = true;
-            rb.velocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
 
             Vector3 pontoImpacto = collision.contacts[0].point;

@@ -1358,7 +1358,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbe48d8d32b0b06438b77828a8094deb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  alcance: 2.4
+  alcance: 3
   camadaInterativa:
     serializedVersion: 2
     m_Bits: 1
