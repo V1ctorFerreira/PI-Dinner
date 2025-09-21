@@ -29,24 +29,24 @@ public class Grelha : MonoBehaviour
         {
             smokeParticle.transform.position = currentMeat.transform.position + Vector3.up * 0.01f;
 
-            if ((currentMeat.CurrentState == CarneBurguer.Estado.Crua || currentMeat.CurrentState == CarneBurguer.Estado.Assada)
+            if ((currentMeat.CurrentState == CarneBurguer.State.Raw || currentMeat.CurrentState == CarneBurguer.State.Cooked)
                 && !smokeParticle.isPlaying)
             {
                 smokeParticle.Play();
             }
 
-            if (currentMeat.CurrentState == CarneBurguer.Estado.Queimada && smokeParticle.isPlaying)
+            if (currentMeat.CurrentState == CarneBurguer.State.Burned && smokeParticle.isPlaying)
             {
                 smokeParticle.Stop();
             }
         }
 
-        if (currentMeat.CurrentState == CarneBurguer.Estado.Crua && timer >= timeToCook)
+        if (currentMeat.CurrentState == CarneBurguer.State.Raw && timer >= timeToCook)
         {
             currentMeat.Cook();
             timer = 0f;
         }
-        else if (currentMeat.CurrentState == CarneBurguer.Estado.Assada && timer >= timeToBurn - timeToCook)
+        else if (currentMeat.CurrentState == CarneBurguer.State.Cooked && timer >= timeToBurn - timeToCook)
         {
             currentMeat.Burn();
             timer = 0f;
@@ -88,4 +88,5 @@ public class Grelha : MonoBehaviour
                 smokeParticle.Stop();
         }
     }
+    
 }

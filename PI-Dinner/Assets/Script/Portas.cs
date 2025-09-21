@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Portas : MonoBehaviour, IPorta, IInteragivel
+public class Porta : MonoBehaviour, IInteragivel
 {
     [Header("Rotaçao aberta")]
     [SerializeField] private float openRotation = 90f;
@@ -25,6 +25,11 @@ public class Portas : MonoBehaviour, IPorta, IInteragivel
         else Open();
     }
 
-    public void Open() => isOpen = true;
-    public void Close() => isOpen = false;
+    public string GetInteractionText()
+    {
+        return isOpen ? "Fechar" : "Abrir";
+    }
+
+    private void Open() => isOpen = true;
+    private void Close() => isOpen = false;
 }

@@ -1,26 +1,25 @@
 using UnityEngine;
 
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
-public class CarneBurguer : MonoBehaviour, IPegavel
+public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
 {
-    public enum Estado { Crua, Assada, Queimada }
-    public Estado CurrentState = Estado.Crua;
+    public enum State { Raw, Cooked, Burned }
+    public State CurrentState = State.Raw;
 
     [Header("Codigo do player pegar")]
     [SerializeField] private PlayerPegar player;
 
-    public Mesh rawMesh;
-    public Mesh cookedMesh;
-    public Mesh burnedMesh;
-
-    public Material burnedMaterial;
-
-    public bool IsHeld = false;
+    [SerializeField] private Mesh rawMesh;
+    [SerializeField] private Mesh cookedMesh;
+    [SerializeField] private Mesh burnedMesh;
+    [SerializeField] private Material burnedMaterial;
 
     private MeshFilter meshFilter;
     private MeshRenderer meshRenderer;
     private Material originalMaterial;
     private Rigidbody rb;
+
+    public bool IsHeld { get; private set; }
 
     private void Awake()
     {
@@ -31,10 +30,10 @@ public class CarneBurguer : MonoBehaviour, IPegavel
         UpdateMesh();
     }
 
-    public void Cook() => ChangeState(Estado.Assada);
-    public void Burn() => ChangeState(Estado.Queimada);
+    public void Cook() => ChangeState(State.Cooked);
+    public void Burn() => ChangeState(State.Burned);
 
-    private void ChangeState(Estado newState)
+    private void ChangeState(State newState)
     {
         CurrentState = newState;
         UpdateMesh();
@@ -44,15 +43,15 @@ public class CarneBurguer : MonoBehaviour, IPegavel
     {
         switch (CurrentState)
         {
-            case Estado.Crua:
+            case State.Raw:
                 meshFilter.mesh = rawMesh;
                 meshRenderer.material = originalMaterial;
                 break;
-            case Estado.Assada:
+            case State.Cooked:
                 meshFilter.mesh = cookedMesh;
                 meshRenderer.material = originalMaterial;
                 break;
-            case Estado.Queimada:
+            case State.Burned:
                 meshFilter.mesh = burnedMesh;
                 if (burnedMaterial != null)
                     meshRenderer.material = burnedMaterial;
@@ -60,23 +59,17 @@ public class CarneBurguer : MonoBehaviour, IPegavel
         }
     }
 
-    public void SetHeld(bool held)
-    {
-        IsHeld = held;
-
-        Grelha grill = GetComponentInParent<Grelha>();
-        if (grill != null)
-        {
-            if (held) grill.RemoveMeat(this);
-            else grill.PlaceMeat(this);
-        }
-    }
-
+    public void SetHeld(bool held) => IsHeld = held;
     public Rigidbody GetRigidbody() => rb;
 
     public void Interact()
     {
         if (player != null)
             player.TryPickUp(this);
+    }
+
+    public string GetInteractionText()
+    {
+        return "Carne";
     }
 }

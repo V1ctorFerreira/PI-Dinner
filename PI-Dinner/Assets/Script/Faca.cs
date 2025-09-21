@@ -1,20 +1,19 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
-public class Faca : MonoBehaviour, IPegavel
+public class Faca : MonoBehaviour, IPegavel, IInteragivel
 {
-    public bool IsHeld = false;
+    [Header("Impacto rotaçao que fica e distancia")]
+    [SerializeField] private Vector3 impactRotationOffset = Vector3.zero;
+    [SerializeField] private float impactDistanceOffset = 0.1f;
+    [SerializeField] private PlayerPegar player;
+
     private Rigidbody rb;
     private Collider col;
 
-    private bool foiLancada = false;
-    private bool cravada = false;
-
-    [SerializeField] private PlayerPegar player;
-
-    [Header("Impacto rotaçao que fica e distancia")]
-    [SerializeField] private Vector3 offsetRotacaoImpacto = Vector3.zero;
-    [SerializeField] private float offsetDistanciaImpacto = 0.1f;
+    public bool IsHeld { get; private set; }
+    private bool wasThrown = false;
+    private bool stuck = false;
 
     private void Awake()
     {
@@ -33,7 +32,7 @@ public class Faca : MonoBehaviour, IPegavel
 
     private void LateUpdate()
     {
-        if (!IsHeld && !cravada && !foiLancada)
+        if (!IsHeld && !stuck && !wasThrown)
         {
             transform.rotation = Quaternion.Slerp(
                 transform.rotation,
@@ -49,8 +48,8 @@ public class Faca : MonoBehaviour, IPegavel
 
         if (held)
         {
-            cravada = false;
-            foiLancada = false;
+            stuck = false;
+            wasThrown = false;
             transform.SetParent(null);
 
             rb.isKinematic = true;
@@ -73,32 +72,37 @@ public class Faca : MonoBehaviour, IPegavel
             player.TryPickUp(this);
     }
 
-    public void MarcarLancada()
+    public string GetInteractionText()
     {
-        foiLancada = true;
-        rb.constraints = RigidbodyConstraints.None; 
+        return "Faca";
+    }
+
+    public void MarkThrown()
+    {
+        wasThrown = true;
+        rb.constraints = RigidbodyConstraints.None;
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (!IsHeld && foiLancada && !cravada)
+        if (!IsHeld && wasThrown && !stuck)
         {
             if (collision.gameObject == player.gameObject) return;
 
-            cravada = true;
-            foiLancada = false;
+            stuck = true;
+            wasThrown = false;
 
             rb.isKinematic = true;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
 
-            Vector3 pontoImpacto = collision.contacts[0].point;
-            Vector3 normalImpacto = collision.contacts[0].normal;
+            Vector3 impactPoint = collision.contacts[0].point;
+            Vector3 impactNormal = collision.contacts[0].normal;
 
-            transform.position = pontoImpacto + normalImpacto * offsetDistanciaImpacto;
+            transform.position = impactPoint + impactNormal * impactDistanceOffset;
 
-            Quaternion rotacaoImpacto = Quaternion.LookRotation(-normalImpacto);
-            transform.rotation = rotacaoImpacto * Quaternion.Euler(offsetRotacaoImpacto);
+            Quaternion impactRotation = Quaternion.LookRotation(-impactNormal);
+            transform.rotation = impactRotation * Quaternion.Euler(impactRotationOffset);
 
             transform.SetParent(collision.transform, true);
         }

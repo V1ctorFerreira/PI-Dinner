@@ -1,13 +1,13 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class Alface : MonoBehaviour, IPegavel
+public class Alface : MonoBehaviour, IPegavel, IInteragivel
 {
-    public bool IsHeld = false;
-    private Rigidbody rb;
-
     [Header("Codigo do player pegar")]
-    [SerializeField] private PlayerPegar player; 
+    [SerializeField] private PlayerPegar player;
+
+    private Rigidbody rb;
+    public bool IsHeld { get; private set; }
 
     private void Awake()
     {
@@ -25,5 +25,10 @@ public class Alface : MonoBehaviour, IPegavel
     {
         if (player != null)
             player.TryPickUp(this);
+    }
+
+    public string GetInteractionText()
+    {
+        return "Alface";
     }
 }

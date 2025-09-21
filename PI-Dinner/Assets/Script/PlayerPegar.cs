@@ -45,9 +45,9 @@ public class PlayerPegar : MonoBehaviour
         Ray ray = new Ray(playerCamera.position, playerCamera.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, maxDistance))
         {
-            if (hit.collider.TryGetComponent(out IInteragivel _))
+            if (hit.collider.TryGetComponent(out IInteragivel interactable))
             {
-                Crosshair.SetInteract();
+                Crosshair.SetInteract(interactable.GetInteractionText());
                 return;
             }
         }
@@ -81,7 +81,7 @@ public class PlayerPegar : MonoBehaviour
                 if (heldItem is Faca faca)
                 {
                     rb.linearVelocity = playerCamera.forward * throwForceFaca;
-                    faca.MarcarLancada();
+                    faca.MarkThrown();
                 }
                 else
                 {
