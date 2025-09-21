@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
-public class Grelha : MonoBehaviour
+public class Grelha : MonoBehaviour, IInteragivel
 {
     [Header("Tempos de cozimento")]
     [SerializeField] private float timeToCook = 5f;
@@ -88,5 +88,14 @@ public class Grelha : MonoBehaviour
                 smokeParticle.Stop();
         }
     }
-    
+
+    public void Interact()
+    {
+        
+    }
+
+    public string GetInteractionText()
+    {
+        return "Grelha";
+    }
 }
