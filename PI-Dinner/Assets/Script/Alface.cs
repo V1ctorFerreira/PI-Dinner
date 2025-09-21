@@ -5,6 +5,7 @@ public class Alface : MonoBehaviour, IPegavel
 {
     public bool IsHeld = false;
     private Rigidbody rb;
+
     [Header("Codigo do player pegar")]
     [SerializeField] private PlayerPegar player; 
 

@@ -2,13 +2,11 @@ using UnityEngine;
 
 public class PlayerPegar : MonoBehaviour
 {
-    [Header("camera player")]
     [SerializeField] private Transform playerCamera;
-    [Header("Distancia pegar")]
     [SerializeField] private float maxDistance = 3f;
     [SerializeField] private float cameraOffset = 1f;
-    [Header("força jogar")]
     [SerializeField] private float throwForce = 3f;
+    [SerializeField] private float throwForceFaca = 8f;
 
     private IPegavel heldItem;
     private Outline heldOutline;
@@ -79,7 +77,16 @@ public class PlayerPegar : MonoBehaviour
             if (rb != null)
             {
                 rb.isKinematic = false;
-                rb.linearVelocity = playerCamera.forward * throwForce;
+
+                if (heldItem is Faca faca)
+                {
+                    rb.linearVelocity = playerCamera.forward * throwForceFaca;
+                    faca.MarcarLancada();
+                }
+                else
+                {
+                    rb.linearVelocity = playerCamera.forward * throwForce;
+                }
             }
 
             if (heldOutline != null)
