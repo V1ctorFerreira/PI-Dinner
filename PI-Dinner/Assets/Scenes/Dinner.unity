@@ -717,8 +717,8 @@ MonoBehaviour:
   playerCamera: {fileID: 1577578907}
   maxDistance: 3
   cameraOffset: 1
-  throwForce: 3
-  throwForceFaca: 8
+  throwForce: 4
+  throwForceFaca: 10
 --- !u!1001 &1244575618
 PrefabInstance:
   m_ObjectHideFlags: 0

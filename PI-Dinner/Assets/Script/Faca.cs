@@ -27,6 +27,8 @@ public class Faca : MonoBehaviour, IPegavel
             if (playerCol != null)
                 Physics.IgnoreCollision(col, playerCol);
         }
+
+        rb.constraints = RigidbodyConstraints.FreezeRotation;
     }
 
     private void LateUpdate()
@@ -50,13 +52,16 @@ public class Faca : MonoBehaviour, IPegavel
             cravada = false;
             foiLancada = false;
             transform.SetParent(null);
+
             rb.isKinematic = true;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
+            rb.constraints = RigidbodyConstraints.FreezeRotation;
         }
         else
         {
             rb.isKinematic = false;
+            rb.constraints = RigidbodyConstraints.None;
         }
     }
 
@@ -71,6 +76,7 @@ public class Faca : MonoBehaviour, IPegavel
     public void MarcarLancada()
     {
         foiLancada = true;
+        rb.constraints = RigidbodyConstraints.None; 
     }
 
     private void OnCollisionEnter(Collision collision)
