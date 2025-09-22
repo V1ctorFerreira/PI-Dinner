@@ -1,10 +1,17 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class Alface : MonoBehaviour, IPegavel, IInteragivel
 {
-    [Header("Codigo do player pegar")]
+    [Header("Player pegar")]
     [SerializeField] private PlayerPegar player;
+
+    [Header("Prefab Alface fatia e quantos vai ter")]
+    [SerializeField] private GameObject slicePrefab;
+    [SerializeField] private int sliceCount = 3;
+
+    [Header("Força")]
+    [SerializeField] private float initialForce = 1f;
 
     private Rigidbody rb;
     public bool IsHeld { get; private set; }
@@ -30,5 +37,33 @@ public class Alface : MonoBehaviour, IPegavel, IInteragivel
     public string GetInteractionText()
     {
         return "Alface";
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.TryGetComponent<Faca>(out Faca knife))
+        {
+            CutLettuce(collision.contacts[0].point, collision.contacts[0].normal);
+        }
+    }
+
+    private void CutLettuce(Vector3 impactPoint, Vector3 impactNormal)
+    {
+        gameObject.SetActive(false);
+
+        for (int i = 0; i < sliceCount; i++)
+        {
+            GameObject slice = Instantiate(slicePrefab, impactPoint, Quaternion.identity);
+
+            slice.transform.position += Random.insideUnitSphere * 0.05f;
+            slice.transform.rotation = Random.rotation;
+
+            if (slice.TryGetComponent<Rigidbody>(out Rigidbody sliceRb))
+            {
+                sliceRb.AddForce(impactNormal * initialForce, ForceMode.Impulse);
+            }
+        }
+
+        Destroy(gameObject);
     }
 }
