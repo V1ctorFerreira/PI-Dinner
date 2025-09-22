@@ -104,7 +104,11 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
             Quaternion impactRotation = Quaternion.LookRotation(-impactNormal);
             transform.rotation = impactRotation * Quaternion.Euler(impactRotationOffset);
 
-            transform.SetParent(collision.transform, true);
+           
+            if (!collision.gameObject.TryGetComponent<Alface>(out _))
+            {
+                transform.SetParent(collision.transform, true);
+            }
         }
     }
 }
