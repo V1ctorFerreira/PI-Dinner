@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class AlfaceFatiado : MonoBehaviour, IPegavel, IInteragivel
 {
+    [Header("Player pegar")]
     [SerializeField] private PlayerPegar player;
 
     private Rigidbody rb;
