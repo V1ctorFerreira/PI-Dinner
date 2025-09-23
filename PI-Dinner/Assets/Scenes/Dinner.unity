@@ -2434,6 +2434,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1421431656}
     m_Modifications:
     - target: {fileID: -8768133303093192197, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8768133303093192197, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 23ff2be608d1e3142babb29630ab306b, type: 2}
@@ -2505,6 +2509,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[3]'
       value: 
       objectReference: {fileID: 2100000, guid: d7318cb931df1f14084b00749ff5afb2, type: 2}
+    - target: {fileID: -3095138838063021972, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: -3095138838063021972, guid: 0dac7451d684ab14aa09cfef17a6f8c0, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
