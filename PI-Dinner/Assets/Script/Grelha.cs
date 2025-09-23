@@ -10,7 +10,7 @@ public class Grelha : MonoBehaviour, IInteragivel
     [Header("Partícula de fumaça")]
     [SerializeField] private ParticleSystem smokeParticle;
 
-    private CarneBurguer currentMeat;
+    private CarneFatiada currentMeat;
     private float timer;
 
     private void Start()
@@ -29,24 +29,24 @@ public class Grelha : MonoBehaviour, IInteragivel
         {
             smokeParticle.transform.position = currentMeat.transform.position + Vector3.up * 0.01f;
 
-            if ((currentMeat.CurrentState == CarneBurguer.State.Raw || currentMeat.CurrentState == CarneBurguer.State.Cooked)
+            if ((currentMeat.CurrentState == CarneFatiada.State.Raw || currentMeat.CurrentState == CarneFatiada.State.Cooked)
                 && !smokeParticle.isPlaying)
             {
                 smokeParticle.Play();
             }
 
-            if (currentMeat.CurrentState == CarneBurguer.State.Burned && smokeParticle.isPlaying)
+            if (currentMeat.CurrentState == CarneFatiada.State.Burned && smokeParticle.isPlaying)
             {
                 smokeParticle.Stop();
             }
         }
 
-        if (currentMeat.CurrentState == CarneBurguer.State.Raw && timer >= timeToCook)
+        if (currentMeat.CurrentState == CarneFatiada.State.Raw && timer >= timeToCook)
         {
             currentMeat.Cook();
             timer = 0f;
         }
-        else if (currentMeat.CurrentState == CarneBurguer.State.Cooked && timer >= timeToBurn - timeToCook)
+        else if (currentMeat.CurrentState == CarneFatiada.State.Cooked && timer >= timeToBurn - timeToCook)
         {
             currentMeat.Burn();
             timer = 0f;
@@ -55,7 +55,7 @@ public class Grelha : MonoBehaviour, IInteragivel
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent(out CarneBurguer meat))
+        if (collision.gameObject.TryGetComponent(out CarneFatiada meat))
         {
             PlaceMeat(meat);
         }
@@ -63,13 +63,13 @@ public class Grelha : MonoBehaviour, IInteragivel
 
     private void OnCollisionExit(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent(out CarneBurguer meat))
+        if (collision.gameObject.TryGetComponent(out CarneFatiada meat))
         {
             RemoveMeat(meat);
         }
     }
 
-    public void PlaceMeat(CarneBurguer meat)
+    public void PlaceMeat(CarneFatiada meat)
     {
         if (currentMeat == null)
         {
@@ -78,7 +78,7 @@ public class Grelha : MonoBehaviour, IInteragivel
         }
     }
 
-    public void RemoveMeat(CarneBurguer meat)
+    public void RemoveMeat(CarneFatiada meat)
     {
         if (currentMeat == meat)
         {

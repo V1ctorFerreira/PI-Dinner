@@ -38,6 +38,7 @@ public class PlayerPegar : MonoBehaviour
             if (rb != null)
                 rb.isKinematic = true;
         }
+
     }
 
     private void UpdateCrosshair()

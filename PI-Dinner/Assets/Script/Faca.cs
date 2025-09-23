@@ -3,9 +3,10 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class Faca : MonoBehaviour, IPegavel, IInteragivel
 {
-    [Header("Impacto rotaçao que fica e distancia")]
+    [Header("Impacto rotaçao e a distancia")]
     [SerializeField] private Vector3 impactRotationOffset = Vector3.zero;
     [SerializeField] private float impactDistanceOffset = 0.1f;
+    [Header("Codigo Player Pegar")]
     [SerializeField] private PlayerPegar player;
 
     private Rigidbody rb;
@@ -89,6 +90,16 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         {
             if (collision.gameObject == player.gameObject) return;
 
+           
+            if (collision.gameObject.TryGetComponent<Alface>(out _) ||
+                collision.gameObject.TryGetComponent<CarneBurguer>(out _))
+            {
+                wasThrown = false;
+                stuck = false; 
+                return;       
+            }
+
+           
             stuck = true;
             wasThrown = false;
 
@@ -104,11 +115,8 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
             Quaternion impactRotation = Quaternion.LookRotation(-impactNormal);
             transform.rotation = impactRotation * Quaternion.Euler(impactRotationOffset);
 
-           
-            if (!collision.gameObject.TryGetComponent<Alface>(out _))
-            {
-                transform.SetParent(collision.transform, true);
-            }
+            transform.SetParent(collision.transform, true);
         }
     }
+
 }

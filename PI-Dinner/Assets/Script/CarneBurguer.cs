@@ -1,75 +1,81 @@
 using UnityEngine;
 
-[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
 {
-    public enum State { Raw, Cooked, Burned }
-    public State CurrentState = State.Raw;
-
-    [Header("Codigo do player pegar")]
+    [Header("Player pegar")]
     [SerializeField] private PlayerPegar player;
 
-    [SerializeField] private Mesh rawMesh;
-    [SerializeField] private Mesh cookedMesh;
-    [SerializeField] private Mesh burnedMesh;
-    [SerializeField] private Material burnedMaterial;
+    [Header("Carne Crua")]
+    [SerializeField] private GameObject meatSlicePrefab;
+    [Header("Quantas carne crua que vai aparecer")]
+    [Header("Força pra dar um pulinho ao fatiar")]
+    [SerializeField] private int sliceCount = 2;
+    [SerializeField] private float initialForce = 1f;
 
-    private MeshFilter meshFilter;
-    private MeshRenderer meshRenderer;
-    private Material originalMaterial;
+    [Header("Rotação ao segurar")]
+    [SerializeField] private Vector3 heldRotation = new Vector3(-0.2f, 0f, 0f);
+
     private Rigidbody rb;
-
     public bool IsHeld { get; private set; }
 
     private void Awake()
     {
-        meshFilter = GetComponent<MeshFilter>();
-        meshRenderer = GetComponent<MeshRenderer>();
         rb = GetComponent<Rigidbody>();
-        originalMaterial = meshRenderer.material;
-        UpdateMesh();
     }
 
-    public void Cook() => ChangeState(State.Cooked);
-    public void Burn() => ChangeState(State.Burned);
-
-    private void ChangeState(State newState)
+    public void SetHeld(bool held)
     {
-        CurrentState = newState;
-        UpdateMesh();
+        IsHeld = held;
+       
+        rb.isKinematic = held;
     }
 
-    private void UpdateMesh()
+    private void LateUpdate()
     {
-        switch (CurrentState)
+        if (IsHeld)
         {
-            case State.Raw:
-                meshFilter.mesh = rawMesh;
-                meshRenderer.material = originalMaterial;
-                break;
-            case State.Cooked:
-                meshFilter.mesh = cookedMesh;
-                meshRenderer.material = originalMaterial;
-                break;
-            case State.Burned:
-                meshFilter.mesh = burnedMesh;
-                if (burnedMaterial != null)
-                    meshRenderer.material = burnedMaterial;
-                break;
+            
+            transform.rotation = Quaternion.Euler(heldRotation);
         }
     }
 
-    public void SetHeld(bool held) => IsHeld = held;
     public Rigidbody GetRigidbody() => rb;
 
     public void Interact()
     {
-        if (player != null)
-            player.TryPickUp(this);
+        if (player != null) player.TryPickUp(this);
     }
 
-    public string GetInteractionText()
+    public string GetInteractionText() => "Carne Embalada";
+
+    private void OnCollisionEnter(Collision collision)
     {
-        return "Carne";
+        if (collision.gameObject.TryGetComponent<Faca>(out _))
+            CutMeat(collision.contacts[0].point, collision.contacts[0].normal);
+    }
+
+    private void CutMeat(Vector3 impactPoint, Vector3 impactNormal)
+    {
+        gameObject.SetActive(false);
+
+        for (int i = 0; i < sliceCount; i++)
+        {
+            Vector3 spawnPos = impactPoint + Random.insideUnitSphere * 0.05f;
+            Quaternion spawnRot = Random.rotation;
+
+            GameObject slice = Instantiate(meatSlicePrefab, spawnPos, spawnRot);
+
+            
+
+            if (slice.TryGetComponent<Rigidbody>(out Rigidbody sliceRb))
+            {
+                sliceRb.AddForce(
+                    impactNormal * initialForce + Random.insideUnitSphere * (initialForce * 0.3f),
+                    ForceMode.Impulse
+                );
+            }
+        }
+
+        Destroy(gameObject, 0.1f);
     }
 }
