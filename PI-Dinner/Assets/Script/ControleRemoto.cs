@@ -1,9 +1,12 @@
 using UnityEngine;
+using UnityEngine.Video;
 
 public class ControleRemoto : MonoBehaviour,IPegavel,IInteragivel
 {
     [Header("Player pegar")]
     [SerializeField] private PlayerPegar player;
+
+  
 
     private Rigidbody rb;
     public bool IsHeld { get; private set; }
@@ -48,4 +51,5 @@ public class ControleRemoto : MonoBehaviour,IPegavel,IInteragivel
     {
         return "Controle Remoto";
     }
+
 }
