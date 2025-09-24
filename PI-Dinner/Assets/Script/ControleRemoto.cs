@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.Video;
 
-public class ControleRemoto : MonoBehaviour,IPegavel,IInteragivel
+public class ControleRemoto : MonoBehaviour, IPegavel, IInteragivel
 {
     [Header("Player pegar")]
     [SerializeField] private PlayerPegar player;
 
-  
+    [Header("Objeto que está o vídeo")]
+    [SerializeField] private GameObject videoObject;
 
     private Rigidbody rb;
     public bool IsHeld { get; private set; }
@@ -19,23 +20,20 @@ public class ControleRemoto : MonoBehaviour,IPegavel,IInteragivel
     public void SetHeld(bool held)
     {
         IsHeld = held;
-
-        if (held)
-        {
-            rb.isKinematic = true;
-        }
-        else
-        {
-            rb.isKinematic = false;
-        }
+        rb.isKinematic = held;
     }
 
     private void LateUpdate()
     {
         if (IsHeld)
         {
-
             transform.rotation = Quaternion.Euler(-89.98f, 0f, 3.794f);
+
+            
+            if (Input.GetKeyDown(KeyCode.E) && videoObject != null)
+            {
+                videoObject.SetActive(!videoObject.activeSelf);
+            }
         }
     }
 
@@ -51,5 +49,4 @@ public class ControleRemoto : MonoBehaviour,IPegavel,IInteragivel
     {
         return "Controle Remoto";
     }
-
 }

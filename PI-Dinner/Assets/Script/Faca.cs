@@ -90,9 +90,10 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         {
             if (collision.gameObject == player.gameObject) return;
 
-           
+
             if (collision.gameObject.TryGetComponent<Alface>(out _) ||
-                collision.gameObject.TryGetComponent<CarneBurguer>(out _))
+                collision.gameObject.TryGetComponent<CarneBurguer>(out _) ||
+                collision.gameObject.TryGetComponent<Queijo>(out _))
 
             {
                 wasThrown = false;
