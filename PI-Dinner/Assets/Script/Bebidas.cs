@@ -1,13 +1,17 @@
 using UnityEngine;
 
-public class Bebidas : MonoBehaviour,IPegavel,IInteragivel
+public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
 {
     public enum TypeDrink { Refrigerante, Agua, Cerveja }
 
     [Header("Bebida")]
     [SerializeField] private TypeDrink type;
-    [Header("Codigo player pegar")]
+
+    [Header("Código player pegar")]
     [SerializeField] private PlayerPegar player;
+
+    [Header("Partícula vidro quebrado")]
+    [SerializeField] private ParticleSystem brokenGlass;
 
     private Rigidbody rb;
     public bool IsHeld { get; private set; }
@@ -21,20 +25,14 @@ public class Bebidas : MonoBehaviour,IPegavel,IInteragivel
     {
         IsHeld = held;
 
-        if (held)
-        {
-            rb.isKinematic = true;
-        }
-        else
-        {
-            rb.isKinematic = false;
-        }
+        rb.isKinematic = held;
     }
 
     private void LateUpdate()
     {
         if (IsHeld)
         {
+           
             transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
         }
     }
@@ -56,5 +54,33 @@ public class Bebidas : MonoBehaviour,IPegavel,IInteragivel
             case TypeDrink.Cerveja: return "Cerveja";
             default: return "Bebida";
         }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+       
+        if (type == TypeDrink.Cerveja && !IsHeld)
+        {
+            
+            if (collision.gameObject.CompareTag("Chao"))
+            {
+                Quebrar();
+            }
+        }
+    }
+
+    private void Quebrar()
+    {
+        
+        if (brokenGlass != null)
+        {
+            ParticleSystem ps = Instantiate(brokenGlass, transform.position, Quaternion.identity);
+
+            
+            Destroy(ps.gameObject, ps.main.duration + ps.main.startLifetime.constantMax);
+        }
+
+      
+        Destroy(gameObject);
     }
 }
