@@ -1,7 +1,12 @@
 using UnityEngine;
 
-public class Pao : MonoBehaviour,IPegavel,IInteragivel
+public class Pao : MonoBehaviour, IPegavel, IInteragivel
 {
+    public enum BreadType { Cima, Baixo }
+
+    [Header("Qual é o Pão")]
+    [SerializeField] private BreadType breadType;
+
     [Header("Player pegar")]
     [SerializeField] private PlayerPegar player;
 
@@ -16,23 +21,23 @@ public class Pao : MonoBehaviour,IPegavel,IInteragivel
     public void SetHeld(bool held)
     {
         IsHeld = held;
-
-        if (held)
-        {
-            rb.isKinematic = true;
-        }
-        else
-        {
-            rb.isKinematic = false;
-        }
+        rb.isKinematic = held;
     }
 
     private void LateUpdate()
     {
         if (IsHeld)
         {
-
-            transform.rotation = Quaternion.Euler(90f, 0f, 180f);
+            if (breadType == BreadType.Cima)
+            {
+               
+                transform.rotation = Quaternion.Euler(90f, 0f, 180f);
+            }
+            else if (breadType == BreadType.Baixo)
+            {
+               
+                transform.rotation = Quaternion.Euler(-91.018f, 0.01899719f, 179.981f);
+            }
         }
     }
 
@@ -46,6 +51,6 @@ public class Pao : MonoBehaviour,IPegavel,IInteragivel
 
     public string GetInteractionText()
     {
-        return "Pão";
+        return breadType == BreadType.Cima ? "Pão Cima" : "Pão Baixo";
     }
 }
