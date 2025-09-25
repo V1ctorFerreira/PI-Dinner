@@ -1,5 +1,6 @@
 using UnityEngine;
-using UnityEngine.Video;
+using UnityEngine.UI;
+using TMPro;
 
 public class ControleRemoto : MonoBehaviour, IPegavel, IInteragivel
 {
@@ -9,18 +10,32 @@ public class ControleRemoto : MonoBehaviour, IPegavel, IInteragivel
     [Header("Objeto que está o vídeo")]
     [SerializeField] private GameObject videoObject;
 
+    [Header("UI")]
+    [SerializeField] private GameObject eHintPanel; 
+    [SerializeField] private TMP_Text hintText;    
+
     private Rigidbody rb;
     public bool IsHeld { get; private set; }
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+
+        if (eHintPanel != null)
+            eHintPanel.SetActive(false); 
     }
 
     public void SetHeld(bool held)
     {
         IsHeld = held;
         rb.isKinematic = held;
+
+        if (eHintPanel != null)
+        {
+            eHintPanel.SetActive(held); 
+            if (held && hintText != null)
+                hintText.text = "Ligar/Desligar";
+        }
     }
 
     private void LateUpdate()
@@ -29,7 +44,6 @@ public class ControleRemoto : MonoBehaviour, IPegavel, IInteragivel
         {
             transform.rotation = Quaternion.Euler(-89.98f, 0f, 3.794f);
 
-            
             if (Input.GetKeyDown(KeyCode.E) && videoObject != null)
             {
                 videoObject.SetActive(!videoObject.activeSelf);
