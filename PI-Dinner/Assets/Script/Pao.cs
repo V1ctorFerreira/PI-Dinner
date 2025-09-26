@@ -53,4 +53,5 @@ public class Pao : MonoBehaviour, IPegavel, IInteragivel
     {
         return breadType == BreadType.Cima ? "Pão Cima" : "Pão Baixo";
     }
+    public BreadType GetTipo() => breadType;
 }
