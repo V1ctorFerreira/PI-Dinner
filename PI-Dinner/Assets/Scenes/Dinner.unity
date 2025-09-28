@@ -6930,6 +6930,38 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 435334924}
   m_Mesh: {fileID: 6882987120644314916, guid: 0589dee5583c6cd4e8b9c26b2320919a, type: 3}
+--- !u!1 &439336206
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 439336207}
+  m_Layer: 0
+  m_Name: CaixasItens
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &439336207
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439336206}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 23.307, y: 1.78, z: 25.818}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 589897758485770047}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &458529958
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29578,7 +29610,6 @@ Transform:
   - {fileID: 1187514421369851781}
   - {fileID: 311182071452646109}
   - {fileID: 1845986699437213924}
-  - {fileID: 589897758485770047}
   - {fileID: 8906773800539408658}
   - {fileID: 6461109676302101358}
   - {fileID: 5371671863388296142}
@@ -29776,11 +29807,11 @@ Transform:
   m_GameObject: {fileID: 4316533145651252172}
   serializedVersion: 2
   m_LocalRotation: {x: 0.09840966, y: 0.7002254, z: 0.70022535, w: -0.09840967}
-  m_LocalPosition: {x: 6.589896, y: -0.1430043, z: 3.5461082}
-  m_LocalScale: {x: 23.284264, y: 23.284262, z: 23.284258}
+  m_LocalPosition: {x: 0.831, y: 0, z: -0.238}
+  m_LocalScale: {x: 23.284275, y: 23.284264, z: 23.28426}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 543450651818902080}
+  m_Father: {fileID: 439336207}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &645056541898429209
 Transform:
@@ -31454,8 +31485,11 @@ GameObject:
   - component: {fileID: 589897758485770047}
   - component: {fileID: 6772912782012649501}
   - component: {fileID: 1914653231285412552}
+  - component: {fileID: 6772912782012649504}
+  - component: {fileID: 6772912782012649503}
+  - component: {fileID: 6772912782012649502}
   m_Layer: 0
-  m_Name: Cube.019
+  m_Name: Caixa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32625,6 +32659,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4316533145651252172}
   m_Mesh: {fileID: -3541629673168548286, guid: e089e40f3529dce458919d336efd2087, type: 3}
+--- !u!114 &6772912782012649502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4316533145651252172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f08b7f20728e5194eb06dfd35ca8d874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  item: {fileID: 9191205246541619494}
+  player: {fileID: 1096095973}
+--- !u!114 &6772912782012649503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4316533145651252172}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!65 &6772912782012649504
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4316533145651252172}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.020690728, y: 0.021145463, z: 0.020000007}
+  m_Center: {x: -0.000028054705, y: -0.00009116346, z: 1.131354e-11}
 --- !u!33 &6876059423684239546
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -34089,6 +34176,7 @@ SceneRoots:
   - {fileID: 1421431656}
   - {fileID: 12152709}
   - {fileID: 1199350048}
+  - {fileID: 439336207}
   - {fileID: 1777546348}
   - {fileID: 1125727127}
   - {fileID: 7967766327357534757}
