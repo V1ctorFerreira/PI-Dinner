@@ -47,6 +47,20 @@ public class Bandeja : MonoBehaviour, IInteragivel
             }
         }
     }
+    public void ClearTray()
+    {
+        foreach (var slot in slots)
+        {
+            if (slot.childCount > 0)
+            {
+                
+                for (int i = slot.childCount - 1; i >= 0; i--)
+                {
+                    Destroy(slot.GetChild(i).gameObject);
+                }
+            }
+        }
+    }
 
 
     public void Interact() { }

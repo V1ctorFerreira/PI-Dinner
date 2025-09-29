@@ -47275,6 +47275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   amplitude: 20
   duracao: 1
+  bandeja: {fileID: 1711600238}
 --- !u!114 &8897240365942051201
 MonoBehaviour:
   m_ObjectHideFlags: 0

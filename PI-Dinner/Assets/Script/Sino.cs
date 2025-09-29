@@ -6,6 +6,9 @@ public class Sino : MonoBehaviour, IInteragivel
     [SerializeField] private float amplitude = 30f;
     [SerializeField] private float duracao = 1f;
 
+    [Header("Bandeja")]
+    [SerializeField] private Bandeja bandeja;
+
     private bool isRinging = false;
     private Quaternion initialRotation;
     private Vector3 initialPosition;
@@ -20,7 +23,15 @@ public class Sino : MonoBehaviour, IInteragivel
     public void Interact()
     {
         if (!isRinging)
+        {
             StartCoroutine(Tremor());
+
+            
+            if (bandeja != null)
+            {
+                bandeja.ClearTray();
+            }
+        }
     }
 
     public string GetInteractionText()
