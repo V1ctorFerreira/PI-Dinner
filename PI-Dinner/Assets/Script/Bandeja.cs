@@ -22,10 +22,18 @@ public class Bandeja : MonoBehaviour, IInteragivel
         {
             if (slots[i].childCount == 0)
             {
-                
                 item.transform.SetParent(slots[i]);
                 item.transform.localPosition = Vector3.zero;
-                item.transform.localRotation = Quaternion.identity;
+
+               
+                if (item.TryGetComponent<Hamburguer>(out var h))
+                {
+                    item.transform.localRotation = Quaternion.Euler(0f, 90f, -87.093f); 
+                }
+                else
+                {
+                    item.transform.localRotation = Quaternion.identity;
+                }
 
                 Rigidbody rb = item.GetComponent<Rigidbody>();
                 if (rb != null)
@@ -40,7 +48,8 @@ public class Bandeja : MonoBehaviour, IInteragivel
         }
     }
 
+
     public void Interact() { }
 
-    public string GetInteractionText() => "Colocar";
+    public string GetInteractionText() => "Bandeja";
 }
