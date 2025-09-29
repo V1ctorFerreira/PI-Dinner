@@ -62,6 +62,9 @@ public class PlayerPegar : MonoBehaviour
             heldItem = item;
             heldItem.SetHeld(true);
 
+            (item as MonoBehaviour).transform.SetParent(null);
+
+
             heldOutline = (item as MonoBehaviour).GetComponent<Outline>();
             if (heldOutline != null)
                 heldOutline.enabled = false;

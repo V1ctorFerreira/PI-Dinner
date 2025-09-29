@@ -1,0 +1,46 @@
+﻿using UnityEngine;
+
+public class Bandeja : MonoBehaviour, IInteragivel
+{
+    [SerializeField] private Transform[] slots;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.TryGetComponent<Hamburguer>(out var h))
+        {
+            PlaceOnTray(other.gameObject);
+        }
+        else if (other.TryGetComponent<Bebidas>(out var b))
+        {
+            PlaceOnTray(other.gameObject);
+        }
+    }
+
+    private void PlaceOnTray(GameObject item)
+    {
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i].childCount == 0)
+            {
+                
+                item.transform.SetParent(slots[i]);
+                item.transform.localPosition = Vector3.zero;
+                item.transform.localRotation = Quaternion.identity;
+
+                Rigidbody rb = item.GetComponent<Rigidbody>();
+                if (rb != null)
+                {
+                    rb.isKinematic = true;
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+                }
+
+                return;
+            }
+        }
+    }
+
+    public void Interact() { }
+
+    public string GetInteractionText() => "Colocar";
+}
