@@ -1620,7 +1620,7 @@ Light:
   serializedVersion: 11
   m_Type: 2
   m_Color: {r: 0.74509805, g: 0.5568628, b: 0.2784314, a: 1}
-  m_Intensity: 11.73
+  m_Intensity: 12.22
   m_Range: 13.9
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -32191,15 +32191,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850190357392, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.2614939
+      value: 1.1412045
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850190357392, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.2614939
+      value: 1.1412045
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850190357392, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.2614939
+      value: 1.1412045
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850190357395, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_Sprite
@@ -34203,7 +34203,7 @@ Light:
   serializedVersion: 11
   m_Type: 2
   m_Color: {r: 0.74509805, g: 0.5568628, b: 0.2784314, a: 1}
-  m_Intensity: 11.73
+  m_Intensity: 12.7
   m_Range: 13.9
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -47813,7 +47813,7 @@ GameObject:
   - component: {fileID: 8401952776303614087}
   - component: {fileID: 7416691523137224822}
   - component: {fileID: 8401952776303614088}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube.005
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48480,7 +48480,7 @@ GameObject:
   - component: {fileID: 3260616447630897733}
   - component: {fileID: 7762067043626937300}
   - component: {fileID: 8707273951811668438}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48521,7 +48521,7 @@ GameObject:
   - component: {fileID: 8894691111997142727}
   - component: {fileID: 6745302440213614090}
   - component: {fileID: 8894691111997142728}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube.006
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48895,7 +48895,7 @@ GameObject:
   - component: {fileID: 1703912660087849772}
   - component: {fileID: 8102382927297353342}
   - component: {fileID: 9014776603696687703}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Cube.007
   m_TagString: Untagged
   m_Icon: {fileID: 0}
