@@ -10,8 +10,22 @@ public class Grelha : MonoBehaviour, IInteragivel
     [Header("Partícula de fumaça")]
     [SerializeField] private ParticleSystem smokeParticle;
 
+    [Header("Som Assando")]
+    [SerializeField] private AudioClip cookingSound;
+    private AudioSource audioSource;
+
     private CarneFatiada currentMeat;
     private float timer;
+
+    private void Awake()
+    {
+        audioSource = gameObject.GetComponent<AudioSource>();
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
+        audioSource.loop = true;
+        audioSource.playOnAwake = false;
+    }
 
     private void Start()
     {
@@ -21,7 +35,12 @@ public class Grelha : MonoBehaviour, IInteragivel
 
     private void Update()
     {
-        if (currentMeat == null) return;
+        if (currentMeat == null)
+        {
+            if (audioSource.isPlaying)
+                audioSource.Stop();
+            return;
+        }
 
         timer += Time.deltaTime;
 
@@ -39,6 +58,18 @@ public class Grelha : MonoBehaviour, IInteragivel
             {
                 smokeParticle.Stop();
             }
+        }
+
+       
+        if ((currentMeat.CurrentState == CarneFatiada.State.Raw || currentMeat.CurrentState == CarneFatiada.State.Cooked))
+        {
+            if (!audioSource.isPlaying && cookingSound != null)
+                audioSource.PlayOneShot(cookingSound);
+        }
+        else
+        {
+            if (audioSource.isPlaying)
+                audioSource.Stop();
         }
 
         if (currentMeat.CurrentState == CarneFatiada.State.Raw && timer >= timeToCook)
@@ -75,6 +106,10 @@ public class Grelha : MonoBehaviour, IInteragivel
         {
             currentMeat = meat;
             timer = 0f;
+
+            
+            if (cookingSound != null)
+                audioSource.Play();
         }
     }
 
@@ -84,8 +119,12 @@ public class Grelha : MonoBehaviour, IInteragivel
         {
             currentMeat = null;
             timer = 0f;
+
             if (smokeParticle != null && smokeParticle.isPlaying)
                 smokeParticle.Stop();
+
+            if (audioSource.isPlaying)
+                audioSource.Stop();
         }
     }
 

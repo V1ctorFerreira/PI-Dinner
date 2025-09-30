@@ -8,6 +8,10 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
     [SerializeField] private float impactDistanceOffset = 0.1f;
     [Header("Codigo Player Pegar")]
     [SerializeField] private PlayerPegar player;
+    [Header("Som  lançamento")]
+    [SerializeField] private AudioClip throwSound;
+    private AudioSource audioSource;
+
 
     private Rigidbody rb;
     private Collider col;
@@ -29,6 +33,12 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         }
 
         rb.constraints = RigidbodyConstraints.FreezeRotation;
+
+        audioSource = gameObject.GetComponent<AudioSource>();
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
+        audioSource.playOnAwake = false;
     }
 
     private void LateUpdate()
@@ -82,6 +92,11 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
     {
         wasThrown = true;
         rb.constraints = RigidbodyConstraints.None;
+
+        if (throwSound != null)
+        {
+            audioSource.PlayOneShot(throwSound);
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
