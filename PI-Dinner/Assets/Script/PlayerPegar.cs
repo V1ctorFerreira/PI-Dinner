@@ -28,7 +28,13 @@ public class PlayerPegar : MonoBehaviour
         if (heldItem != null)
         {
             Transform t = (heldItem as MonoBehaviour).transform;
-            t.position = playerCamera.position + playerCamera.forward * cameraOffset;
+
+           
+            if (heldItem is SacoLixo)
+                t.position = playerCamera.position + playerCamera.forward * cameraOffset + new Vector3(0, -0.5f, 0);
+            else
+                t.position = playerCamera.position + playerCamera.forward * cameraOffset;
+
             t.rotation = playerCamera.rotation;
 
             if (heldOutline != null)
@@ -38,7 +44,6 @@ public class PlayerPegar : MonoBehaviour
             if (rb != null)
                 rb.isKinematic = true;
         }
-
     }
 
     private void UpdateCrosshair()
@@ -63,7 +68,6 @@ public class PlayerPegar : MonoBehaviour
             heldItem.SetHeld(true);
 
             (item as MonoBehaviour).transform.SetParent(null);
-
 
             heldOutline = (item as MonoBehaviour).GetComponent<Outline>();
             if (heldOutline != null)
