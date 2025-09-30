@@ -31,9 +31,11 @@ public class Crosshair : MonoBehaviour
     {
         if (instance != null)
         {
-            
-            if (text != "Grelha")
+           
+            if (text != "Grelha" && text != "Lixeira")
+            {
                 instance.crosshair.sprite = instance.interactSprite;
+            }
 
             instance.SetText(text);
         }
