@@ -8,14 +8,22 @@ public class Tabua : MonoBehaviour
     [SerializeField] private float ingredientHeight = 0.005f;
     [SerializeField] private PlayerPegar player;
 
-    [Header("Rotacoes por Ingrediente")]
+    [Header("Rotacoes dos Ingrediente")]
     [SerializeField] private Vector3 bottomBreadRotation;
     [SerializeField] private Vector3 topBreadRotation;
     [SerializeField] private Vector3 meatRotation;
     [SerializeField] private Vector3 cheeseRotation;
     [SerializeField] private Vector3 lettuceRotation;
 
+    [Header("Limites do Queijo,Carne e Alface")]
+    [SerializeField] private int maxLettuce = 4;
+    [SerializeField] private int maxMeat = 3;
+    [SerializeField] private int maxCheese = 4;
+
     private List<GameObject> ingredients = new List<GameObject>();
+    private int lettuceCount = 0;
+    private int meatCount = 0;
+    private int cheeseCount = 0;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -29,16 +37,19 @@ public class Tabua : MonoBehaviour
         }
         else if (other.CompareTag("Carne"))
         {
+            if (meatCount >= maxMeat) return;
             canAdd = true;
             rotation = meatRotation;
         }
         else if (other.CompareTag("Queijo"))
         {
+            if (cheeseCount >= maxCheese) return; 
             canAdd = true;
             rotation = cheeseRotation;
         }
         else if (other.CompareTag("Alface"))
         {
+            if (lettuceCount >= maxLettuce) return;
             canAdd = true;
             rotation = lettuceRotation;
         }
@@ -46,6 +57,11 @@ public class Tabua : MonoBehaviour
         if (!canAdd) return;
 
         AddIngredient(other.gameObject, rotation);
+
+       
+        if (other.CompareTag("Carne")) meatCount++;
+        else if (other.CompareTag("Queijo")) cheeseCount++;
+        else if (other.CompareTag("Alface")) lettuceCount++;
 
         if (other.TryGetComponent<Pao>(out var finalBread) && finalBread.GetTipo() == Pao.BreadType.Cima)
             CompleteHamburguer();
@@ -76,7 +92,6 @@ public class Tabua : MonoBehaviour
         var hbScript = hamburguer.AddComponent<Hamburguer>();
         if (player != null) hbScript.SetPlayer(player);
 
-       
         var sphere = hamburguer.AddComponent<SphereCollider>();
         Bounds bounds = new Bounds(ingredients[0].transform.position, Vector3.zero);
         foreach (var ing in ingredients)
@@ -97,6 +112,9 @@ public class Tabua : MonoBehaviour
         outline.enabled = false;
 
         ingredients.Clear();
+        
+        lettuceCount = 0;
+        meatCount = 0;
+        cheeseCount = 0;
     }
-
 }
