@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
@@ -8,14 +9,15 @@ public class Grelha : MonoBehaviour, IInteragivel
     [SerializeField] private float timeToBurn = 10f;
 
     [Header("Partícula de fumaça")]
-    [SerializeField] private ParticleSystem smokeParticle;
+    [SerializeField] private ParticleSystem smokeParticlePrefab;
 
     [Header("Som Assando")]
     [SerializeField] private AudioClip cookingSound;
     private AudioSource audioSource;
 
-    private CarneFatiada currentMeat;
-    private float timer;
+    private List<CarneFatiada> meats = new List<CarneFatiada>();
+    private List<ParticleSystem> smokeParticles = new List<ParticleSystem>();
+    private List<float> timers = new List<float>();
 
     private void Awake()
     {
@@ -27,60 +29,49 @@ public class Grelha : MonoBehaviour, IInteragivel
         audioSource.playOnAwake = false;
     }
 
-    private void Start()
-    {
-        if (smokeParticle != null)
-            smokeParticle.Stop();
-    }
-
     private void Update()
     {
-        if (currentMeat == null)
+        if (meats.Count == 0)
         {
             if (audioSource.isPlaying)
                 audioSource.Stop();
             return;
         }
 
-        timer += Time.deltaTime;
-
-        if (smokeParticle != null)
+        for (int i = 0; i < meats.Count; i++)
         {
-            smokeParticle.transform.position = currentMeat.transform.position + Vector3.up * 0.01f;
+            timers[i] += Time.deltaTime;
 
-            if ((currentMeat.CurrentState == CarneFatiada.State.Raw || currentMeat.CurrentState == CarneFatiada.State.Cooked)
-                && !smokeParticle.isPlaying)
+            if (smokeParticles[i] != null)
+                smokeParticles[i].transform.position = meats[i].transform.position + Vector3.up * 0.01f;
+
+            var state = meats[i].CurrentState;
+
+            if ((state == CarneFatiada.State.Raw || state == CarneFatiada.State.Cooked))
             {
-                smokeParticle.Play();
+                if (!smokeParticles[i].isPlaying)
+                    smokeParticles[i].Play();
+
+                if (!audioSource.isPlaying && cookingSound != null)
+                    audioSource.PlayOneShot(cookingSound);
             }
 
-            if (currentMeat.CurrentState == CarneFatiada.State.Burned && smokeParticle.isPlaying)
+            if (state == CarneFatiada.State.Burned)
             {
-                smokeParticle.Stop();
+                if (smokeParticles[i].isPlaying)
+                    smokeParticles[i].Stop();
             }
-        }
 
-       
-        if ((currentMeat.CurrentState == CarneFatiada.State.Raw || currentMeat.CurrentState == CarneFatiada.State.Cooked))
-        {
-            if (!audioSource.isPlaying && cookingSound != null)
-                audioSource.PlayOneShot(cookingSound);
-        }
-        else
-        {
-            if (audioSource.isPlaying)
-                audioSource.Stop();
-        }
-
-        if (currentMeat.CurrentState == CarneFatiada.State.Raw && timer >= timeToCook)
-        {
-            currentMeat.Cook();
-            timer = 0f;
-        }
-        else if (currentMeat.CurrentState == CarneFatiada.State.Cooked && timer >= timeToBurn - timeToCook)
-        {
-            currentMeat.Burn();
-            timer = 0f;
+            if (state == CarneFatiada.State.Raw && timers[i] >= timeToCook)
+            {
+                meats[i].Cook();
+                timers[i] = 0f;
+            }
+            else if (state == CarneFatiada.State.Cooked && timers[i] >= timeToBurn - timeToCook)
+            {
+                meats[i].Burn();
+                timers[i] = 0f;
+            }
         }
     }
 
@@ -102,36 +93,39 @@ public class Grelha : MonoBehaviour, IInteragivel
 
     public void PlaceMeat(CarneFatiada meat)
     {
-        if (currentMeat == null)
+        if (!meats.Contains(meat))
         {
-            currentMeat = meat;
-            timer = 0f;
+            meats.Add(meat);
 
-            
-            if (cookingSound != null)
+            ParticleSystem smoke = smokeParticlePrefab != null ? Instantiate(smokeParticlePrefab) : null;
+            if (smoke != null) smoke.Stop();
+            smokeParticles.Add(smoke);
+
+            timers.Add(0f);
+
+            if (cookingSound != null && !audioSource.isPlaying)
                 audioSource.Play();
         }
     }
 
     public void RemoveMeat(CarneFatiada meat)
     {
-        if (currentMeat == meat)
+        int index = meats.IndexOf(meat);
+        if (index >= 0)
         {
-            currentMeat = null;
-            timer = 0f;
+            if (smokeParticles[index] != null && smokeParticles[index].isPlaying)
+                smokeParticles[index].Stop();
 
-            if (smokeParticle != null && smokeParticle.isPlaying)
-                smokeParticle.Stop();
-
-            if (audioSource.isPlaying)
-                audioSource.Stop();
+            meats.RemoveAt(index);
+            smokeParticles.RemoveAt(index);
+            timers.RemoveAt(index);
         }
+
+        if (meats.Count == 0 && audioSource.isPlaying)
+            audioSource.Stop();
     }
 
-    public void Interact()
-    {
-        
-    }
+    public void Interact() { }
 
     public string GetInteractionText()
     {

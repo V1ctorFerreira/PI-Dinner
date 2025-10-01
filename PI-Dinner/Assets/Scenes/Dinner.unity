@@ -9358,7 +9358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   impactRotationOffset: {x: -0.647, y: 0, z: 0}
-  impactDistanceOffset: 0.4
+  impactDistanceOffset: 0.3
   player: {fileID: 1096095973}
   throwSound: {fileID: 8300000, guid: 6985e6f2077b3f14ab1d61e7b9395633, type: 3}
 --- !u!4 &423961403 stripped
@@ -25034,7 +25034,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timeToCook: 7
   timeToBurn: 12
-  smokeParticle: {fileID: 1355830349}
+  smokeParticlePrefab: {fileID: 1355830349}
   cookingSound: {fileID: 8300000, guid: 9091a37befad67b419c5dfdccb7532f7, type: 3}
 --- !u!4 &1244575624 stripped
 Transform:
@@ -27486,15 +27486,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3070742490587360610, guid: e221c83a6f454df4ba87237c13d4e213, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.5359253
+      value: -1.67
       objectReference: {fileID: 0}
     - target: {fileID: 3070742490587360610, guid: e221c83a6f454df4ba87237c13d4e213, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.197
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 3070742490587360610, guid: e221c83a6f454df4ba87237c13d4e213, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.71940655
+      value: -6.25
       objectReference: {fileID: 0}
     - target: {fileID: 3070742490587360610, guid: e221c83a6f454df4ba87237c13d4e213, type: 3}
       propertyPath: m_LocalRotation.w

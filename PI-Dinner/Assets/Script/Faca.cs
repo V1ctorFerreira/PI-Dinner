@@ -3,15 +3,16 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class Faca : MonoBehaviour, IPegavel, IInteragivel
 {
-    [Header("Impacto rotaçao e a distancia")]
+    [Header("Impacto rotação e distância")]
     [SerializeField] private Vector3 impactRotationOffset = Vector3.zero;
     [SerializeField] private float impactDistanceOffset = 0.1f;
-    [Header("Codigo Player Pegar")]
+
+    [Header("Player")]
     [SerializeField] private PlayerPegar player;
-    [Header("Som  lançamento")]
+
+    [Header("Som lançamento")]
     [SerializeField] private AudioClip throwSound;
     private AudioSource audioSource;
-
 
     private Rigidbody rb;
     private Collider col;
@@ -34,10 +35,9 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
 
         rb.constraints = RigidbodyConstraints.FreezeRotation;
 
-        audioSource = gameObject.GetComponent<AudioSource>();
+        audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
             audioSource = gameObject.AddComponent<AudioSource>();
-
         audioSource.playOnAwake = false;
     }
 
@@ -83,10 +83,7 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
             player.TryPickUp(this);
     }
 
-    public string GetInteractionText()
-    {
-        return "Faca";
-    }
+    public string GetInteractionText() => "Faca";
 
     public void MarkThrown()
     {
@@ -94,9 +91,7 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         rb.constraints = RigidbodyConstraints.None;
 
         if (throwSound != null)
-        {
             audioSource.PlayOneShot(throwSound);
-        }
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -105,18 +100,23 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         {
             if (collision.gameObject == player.gameObject) return;
 
+            
+            if (collision.gameObject.GetComponent<InTray>() != null)
+            {
+                wasThrown = false;
+                stuck = false;
+                return;
+            }
 
             if (collision.gameObject.TryGetComponent<Alface>(out _) ||
                 collision.gameObject.TryGetComponent<CarneBurguer>(out _) ||
                 collision.gameObject.TryGetComponent<Queijo>(out _))
-
             {
                 wasThrown = false;
-                stuck = false; 
-                return;       
+                stuck = false;
+                return;
             }
 
-           
             stuck = true;
             wasThrown = false;
 
@@ -135,5 +135,4 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
             transform.SetParent(collision.transform, true);
         }
     }
-
 }
