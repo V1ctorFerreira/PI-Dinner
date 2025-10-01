@@ -76,14 +76,15 @@ public class Tabua : MonoBehaviour
         var hbScript = hamburguer.AddComponent<Hamburguer>();
         if (player != null) hbScript.SetPlayer(player);
 
-        var box = hamburguer.AddComponent<BoxCollider>();
+       
+        var sphere = hamburguer.AddComponent<SphereCollider>();
         Bounds bounds = new Bounds(ingredients[0].transform.position, Vector3.zero);
         foreach (var ing in ingredients)
             if (ing.TryGetComponent<Renderer>(out var rend))
                 bounds.Encapsulate(rend.bounds);
 
-        box.center = hamburguer.transform.InverseTransformPoint(bounds.center);
-        box.size = hamburguer.transform.InverseTransformVector(bounds.size);
+        sphere.center = hamburguer.transform.InverseTransformPoint(bounds.center);
+        sphere.radius = 0.15f;
 
         var rbHamburguer = hamburguer.GetComponent<Rigidbody>();
         if (!rbHamburguer) rbHamburguer = hamburguer.AddComponent<Rigidbody>();
@@ -97,4 +98,5 @@ public class Tabua : MonoBehaviour
 
         ingredients.Clear();
     }
+
 }
