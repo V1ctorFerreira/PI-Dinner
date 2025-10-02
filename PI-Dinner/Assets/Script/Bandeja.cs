@@ -3,22 +3,25 @@
 public class Bandeja : MonoBehaviour, IInteragivel
 {
     [SerializeField] private Transform[] slots;
+    private bool[] slotOcupado;
+    private GameObject[] itensNaBandeja;
+
+    private void Awake()
+    {
+        slotOcupado = new bool[slots.Length];
+        itensNaBandeja = new GameObject[slots.Length];
+    }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent<Hamburguer>(out var h))
-        {
             PlaceOnTray(other.gameObject);
-        }
         else if (other.TryGetComponent<Bebidas>(out var b))
-        {
             PlaceOnTray(other.gameObject);
-        }
     }
 
-    private void PlaceOnTray(GameObject item)
+    public void PlaceOnTray(GameObject item)
     {
-       
         foreach (Transform child in item.transform)
         {
             if (child.TryGetComponent<Faca>(out var f))
@@ -30,27 +33,30 @@ public class Bandeja : MonoBehaviour, IInteragivel
 
         for (int i = 0; i < slots.Length; i++)
         {
-            if (slots[i].childCount == 0)
+            if (!slotOcupado[i])
             {
-                item.transform.SetParent(slots[i]);
-                item.transform.localPosition = Vector3.zero;
-
-                if (item.TryGetComponent<Hamburguer>(out var h))
-                    item.transform.localRotation = Quaternion.Euler(0f, 90f, -87.093f);
-                else
-                    item.transform.localRotation = Quaternion.identity;
-
                 Rigidbody rb = item.GetComponent<Rigidbody>();
                 if (rb != null)
                 {
-                    rb.isKinematic = false;
+                    rb.isKinematic = true;
+                    rb.useGravity = false;
                     rb.linearVelocity = Vector3.zero;
                     rb.angularVelocity = Vector3.zero;
                 }
 
-               
-                if (item.GetComponent<InTray>() == null)
-                    item.AddComponent<InTray>();
+                item.transform.position = slots[i].position;
+                item.transform.rotation = slots[i].rotation;
+
+                if (item.TryGetComponent<Hamburguer>(out var h))
+                    item.transform.rotation *= Quaternion.Euler(0f, 90f, -87.093f);
+
+                slotOcupado[i] = true;
+                itensNaBandeja[i] = item;
+
+                InTray inTray = item.GetComponent<InTray>();
+                if (inTray == null) inTray = item.AddComponent<InTray>();
+                inTray.slotIndex = i;
+                inTray.bandeja = this;
 
                 return;
             }
@@ -59,15 +65,22 @@ public class Bandeja : MonoBehaviour, IInteragivel
 
     public void ClearTray()
     {
-        foreach (var slot in slots)
+        for (int i = 0; i < itensNaBandeja.Length; i++)
         {
-            if (slot.childCount > 0)
-            {
-                for (int i = slot.childCount - 1; i >= 0; i--)
-                {
-                    Destroy(slot.GetChild(i).gameObject);
-                }
-            }
+            if (itensNaBandeja[i] != null)
+                Destroy(itensNaBandeja[i]);
+
+            slotOcupado[i] = false;
+            itensNaBandeja[i] = null;
+        }
+    }
+
+    public void LiberarSlot(int index)
+    {
+        if (index >= 0 && index < slotOcupado.Length)
+        {
+            slotOcupado[index] = false;
+            itensNaBandeja[index] = null;
         }
     }
 

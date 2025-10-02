@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PlayerPegar : MonoBehaviour
 {
@@ -36,11 +36,9 @@ public class PlayerPegar : MonoBehaviour
                 rb.useGravity = false;
                 rb.isKinematic = false;
 
-                Vector3 targetPos;
-                if (heldItem is SacoLixo)
-                    targetPos = playerCamera.position + playerCamera.forward * cameraOffset + new Vector3(0, -0.5f, 0);
-                else
-                    targetPos = playerCamera.position + playerCamera.forward * cameraOffset;
+                Vector3 targetPos = heldItem is SacoLixo ?
+                    playerCamera.position + playerCamera.forward * cameraOffset + new Vector3(0, -0.5f, 0) :
+                    playerCamera.position + playerCamera.forward * cameraOffset;
 
                 rb.MovePosition(targetPos);
                 rb.MoveRotation(playerCamera.rotation);
@@ -72,19 +70,26 @@ public class PlayerPegar : MonoBehaviour
             heldItem = item;
             heldItem.SetHeld(true);
 
+            InTray inTray = (item as MonoBehaviour).GetComponent<InTray>();
+            if (inTray != null)
+            {
+                inTray.bandeja.LiberarSlot(inTray.slotIndex);
+                Destroy(inTray);
+            }
+
+            Rigidbody rb = heldItem.GetRigidbody();
+            if (rb != null)
+            {
+                rb.isKinematic = false;
+                rb.useGravity = false;
+                rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            }
+
             (item as MonoBehaviour).transform.SetParent(null);
 
             heldOutline = (item as MonoBehaviour).GetComponent<Outline>();
             if (heldOutline != null)
                 heldOutline.enabled = false;
-
-            Rigidbody rb = heldItem.GetRigidbody();
-            if (rb != null)
-            {
-                rb.useGravity = false;
-                rb.isKinematic = false;
-                rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-            }
         }
         else
         {
@@ -94,17 +99,13 @@ public class PlayerPegar : MonoBehaviour
             if (rb != null)
             {
                 rb.useGravity = true;
+                rb.isKinematic = false;
                 rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
 
                 if (heldItem is Faca faca)
-                {
                     rb.linearVelocity = playerCamera.forward * throwForceFaca;
-                    faca.MarkThrown();
-                }
                 else
-                {
                     rb.linearVelocity = playerCamera.forward * throwForce;
-                }
             }
 
             if (heldOutline != null)
