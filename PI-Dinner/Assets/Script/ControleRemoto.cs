@@ -10,7 +10,7 @@ public class ControleRemoto : MonoBehaviour, IPegavel, IInteragivel
     [Header("Objeto que está o vídeo")]
     [SerializeField] private GameObject videoObject;
 
-    [Header("UI")]
+    [Header("Text e Botao pra ligar e desligar Tv")]
     [SerializeField] private GameObject eHintPanel; 
     [SerializeField] private TMP_Text hintText;    
 

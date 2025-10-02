@@ -1,6 +1,6 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
-public enum TypeDoor { Normal, Freezer, FreezerRotation}
+public enum TypeDoor { Normal, Freezer, FreezerRotation }
 public enum SideDoor { Left, Rigth }
 
 public class Porta : MonoBehaviour, IInteragivel
@@ -9,25 +9,26 @@ public class Porta : MonoBehaviour, IInteragivel
     [SerializeField] private TypeDoor type = TypeDoor.Normal;
     [SerializeField] private SideDoor side = SideDoor.Left;
 
-    [Header("Rotação da Porta Normal")]
+    [Header("Rotacaoo da Porta Normal")]
     [SerializeField] private float openRotation = 90f;
     [SerializeField] private float closedRotation = 0f;
 
-    [Header("Posição da Porta Freezer")]
+    [Header("Posicao da Porta Freezer")]
     [SerializeField] private Vector3 openOffsetEsquerda = new Vector3(-0.5f, 0, 0);
     [SerializeField] private Vector3 openOffsetDireita = new Vector3(0.5f, 0, 0);
 
     private Vector3 closedPosition;
-
     [Header("Tempo de abrir")]
     [SerializeField] private float speed = 2f;
 
-    [Header("Balanço da porta trancada")]
+    [Header("Balanco da porta trancada")]
     [SerializeField] private float shakeAngle = 15f;
     [SerializeField] private float shakeSpeed = 8f;
 
+    [SerializeField] private bool requireKeyToLock = true;
+
     private bool isOpen;
-    private bool isLocked;
+    private bool isLocked = true;
     private bool tryingToOpen = false;
 
     private void Start()
@@ -39,7 +40,6 @@ public class Porta : MonoBehaviour, IInteragivel
     {
         if (type == TypeDoor.Normal || type == TypeDoor.FreezerRotation)
         {
-           
             float target = isOpen ? openRotation : closedRotation;
             if (side == SideDoor.Rigth) target = -target;
 
@@ -47,34 +47,41 @@ public class Porta : MonoBehaviour, IInteragivel
             currentRotation.y = Mathf.LerpAngle(currentRotation.y, target, Time.deltaTime * speed);
             transform.localEulerAngles = currentRotation;
 
-           
-            if (type == TypeDoor.Normal && isLocked && tryingToOpen)
+            if (isLocked && tryingToOpen)
             {
                 ShakeDoor();
             }
 
-
-            if (type == TypeDoor.Normal && Input.GetKeyDown(KeyCode.E))
+            if (Input.GetKeyDown(KeyCode.E))
             {
-                ToggleLock();
+                if (!requireKeyToLock || (PlayerInventario.Instance != null && PlayerInventario.Instance.HasKey))
+                {
+                    ToggleLock();
+                }
             }
         }
         else if (type == TypeDoor.Freezer)
         {
-           
             Vector3 offset = (side == SideDoor.Left) ? openOffsetEsquerda : openOffsetDireita;
             Vector3 target = isOpen ? closedPosition + offset : closedPosition;
-
             transform.localPosition = Vector3.Lerp(transform.localPosition, target, Time.deltaTime * speed);
         }
     }
 
     public void Interact()
     {
-        if (type == TypeDoor.Normal && isLocked)
+        if (type == TypeDoor.Normal)
         {
-            tryingToOpen = true;
-            Invoke(nameof(StopShake), 0.5f);
+            if (isLocked)
+            {
+                tryingToOpen = true;
+                Invoke(nameof(StopShake), 0.5f);
+            }
+            else
+            {
+                if (isOpen) Close();
+                else Open();
+            }
         }
         else
         {
@@ -107,15 +114,13 @@ public class Porta : MonoBehaviour, IInteragivel
 
     private void ToggleLock()
     {
-        if (type != TypeDoor.Normal) return; 
+        if (type != TypeDoor.Normal) return;
 
-       
         if (!isLocked && isOpen)
         {
             Close();
         }
 
         isLocked = !isLocked;
-       
     }
 }
