@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Pao : MonoBehaviour, IPegavel, IInteragivel
 {
-    public enum BreadType { Cima, Baixo }
+    public enum BreadType { Cima, Baixo, HotDog }
 
     [Header("Qual é o Pão")]
     [SerializeField] private BreadType breadType;
@@ -28,15 +28,19 @@ public class Pao : MonoBehaviour, IPegavel, IInteragivel
     {
         if (IsHeld)
         {
-            if (breadType == BreadType.Cima)
+            switch (breadType)
             {
-               
-                transform.rotation = Quaternion.Euler(90f, 0f, 180f);
-            }
-            else if (breadType == BreadType.Baixo)
-            {
-               
-                transform.rotation = Quaternion.Euler(-91.018f, 0.01899719f, 179.981f);
+                case BreadType.Cima:
+                    transform.rotation = Quaternion.Euler(90f, 0f, 180f);
+                    break;
+
+                case BreadType.Baixo:
+                    transform.rotation = Quaternion.Euler(-91.018f, 0.01899719f, 179.981f);
+                    break;
+
+                case BreadType.HotDog:
+                    transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
+                    break;
             }
         }
     }
@@ -51,7 +55,14 @@ public class Pao : MonoBehaviour, IPegavel, IInteragivel
 
     public string GetInteractionText()
     {
-        return breadType == BreadType.Cima ? "Pão Cima" : "Pão Baixo";
+        return breadType switch
+        {
+            BreadType.Cima => "Pão Superior",
+            BreadType.Baixo => "Pão Inferior",
+            BreadType.HotDog => "Pão",
+            _ => "Pão"
+        };
     }
+
     public BreadType GetTipo() => breadType;
 }

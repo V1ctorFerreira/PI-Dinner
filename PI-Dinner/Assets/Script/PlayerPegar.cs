@@ -24,25 +24,30 @@ public class PlayerPegar : MonoBehaviour
                     interactable.Interact();
             }
         }
+    }
 
+    private void FixedUpdate()
+    {
         if (heldItem != null)
         {
-            Transform t = (heldItem as MonoBehaviour).transform;
+            Rigidbody rb = heldItem.GetRigidbody();
+            if (rb != null)
+            {
+                rb.useGravity = false;
+                rb.isKinematic = false;
 
-           
-            if (heldItem is SacoLixo)
-                t.position = playerCamera.position + playerCamera.forward * cameraOffset + new Vector3(0, -0.5f, 0);
-            else
-                t.position = playerCamera.position + playerCamera.forward * cameraOffset;
+                Vector3 targetPos;
+                if (heldItem is SacoLixo)
+                    targetPos = playerCamera.position + playerCamera.forward * cameraOffset + new Vector3(0, -0.5f, 0);
+                else
+                    targetPos = playerCamera.position + playerCamera.forward * cameraOffset;
 
-            t.rotation = playerCamera.rotation;
+                rb.MovePosition(targetPos);
+                rb.MoveRotation(playerCamera.rotation);
+            }
 
             if (heldOutline != null)
                 heldOutline.enabled = false;
-
-            Rigidbody rb = heldItem.GetRigidbody();
-            if (rb != null)
-                rb.isKinematic = true;
         }
     }
 
@@ -75,7 +80,11 @@ public class PlayerPegar : MonoBehaviour
 
             Rigidbody rb = heldItem.GetRigidbody();
             if (rb != null)
-                rb.isKinematic = true;
+            {
+                rb.useGravity = false;
+                rb.isKinematic = false;
+                rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            }
         }
         else
         {
@@ -84,7 +93,8 @@ public class PlayerPegar : MonoBehaviour
             Rigidbody rb = heldItem.GetRigidbody();
             if (rb != null)
             {
-                rb.isKinematic = false;
+                rb.useGravity = true;
+                rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
 
                 if (heldItem is Faca faca)
                 {
