@@ -43,7 +43,7 @@ public class Bandeja : MonoBehaviour, IInteragivel
                 Rigidbody rb = item.GetComponent<Rigidbody>();
                 if (rb != null)
                 {
-                    rb.isKinematic = true;
+                    rb.isKinematic = false;
                     rb.linearVelocity = Vector3.zero;
                     rb.angularVelocity = Vector3.zero;
                 }
