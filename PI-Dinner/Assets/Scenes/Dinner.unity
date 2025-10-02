@@ -3759,6 +3759,8 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -0.5, y: 0, z: 0}
   openOffsetDireita: {x: 0.5, y: 0, z: 0}
   speed: 2
+  shakeAngle: 15
+  shakeSpeed: 1
 --- !u!65 &157337708
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13032,6 +13034,8 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -1.3, y: 0, z: 0}
   openOffsetDireita: {x: 0, y: 0, z: 0}
   speed: 2
+  shakeAngle: 15
+  shakeSpeed: 8
 --- !u!1001 &605547775
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27702,13 +27706,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d17e2d79dea9454c8030bd8e13e1bfd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 2
   side: 0
   openRotation: -109.09
   closedRotation: 0
   openOffsetEsquerda: {x: -0.5, y: 0, z: 0}
   openOffsetDireita: {x: 0.5, y: 0, z: 0}
   speed: 2
+  shakeAngle: 12
+  shakeSpeed: 2
 --- !u!114 &1330476680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40088,6 +40094,8 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -0.5, y: 0, z: 0}
   openOffsetDireita: {x: 1.409, y: 0.1, z: -0.058}
   speed: 2
+  shakeAngle: 15
+  shakeSpeed: 8
 --- !u!1 &1869838421
 GameObject:
   m_ObjectHideFlags: 0
