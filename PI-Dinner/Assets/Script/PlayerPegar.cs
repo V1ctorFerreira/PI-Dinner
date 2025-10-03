@@ -86,6 +86,12 @@ public class PlayerPegar : MonoBehaviour
         }
         else
         {
+          
+            if (heldItem is InTray inTray)
+            {
+                inTray.bandeja.LiberarSlot(inTray.slotIndex);
+            }
+
             heldItem.SetHeld(false);
 
             Rigidbody rb = heldItem.GetRigidbody();
@@ -112,4 +118,5 @@ public class PlayerPegar : MonoBehaviour
             heldOutline = null;
         }
     }
+
 }

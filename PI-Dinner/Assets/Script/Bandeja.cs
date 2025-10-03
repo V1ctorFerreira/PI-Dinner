@@ -22,6 +22,14 @@ public class Bandeja : MonoBehaviour, IInteragivel
 
     public void PlaceOnTray(GameObject item)
     {
+      
+        InTray oldTray = item.GetComponent<InTray>();
+        if (oldTray != null)
+        {
+            oldTray.bandeja.LiberarSlot(oldTray.slotIndex);
+        }
+
+       
         foreach (Transform child in item.transform)
         {
             if (child.TryGetComponent<Faca>(out var f))
@@ -53,6 +61,7 @@ public class Bandeja : MonoBehaviour, IInteragivel
                 slotOcupado[i] = true;
                 itensNaBandeja[i] = item;
 
+               
                 InTray inTray = item.GetComponent<InTray>();
                 if (inTray == null) inTray = item.AddComponent<InTray>();
                 inTray.slotIndex = i;
@@ -62,6 +71,7 @@ public class Bandeja : MonoBehaviour, IInteragivel
             }
         }
     }
+
 
     public void ClearTray()
     {
