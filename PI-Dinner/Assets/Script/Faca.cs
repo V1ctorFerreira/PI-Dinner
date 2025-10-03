@@ -12,8 +12,8 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
 
     [Header("Som lançamento")]
     [SerializeField] private AudioClip throwSound;
-    private AudioSource audioSource;
 
+    private AudioSource audioSource;
     private Rigidbody rb;
     private Collider col;
 
@@ -100,37 +100,25 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         {
             if (collision.gameObject == player.gameObject) return;
 
-            
-            if (collision.gameObject.GetComponent<InTray>() != null)
-            {
-                wasThrown = false;
-                stuck = false;
-                return;
-            }
+            if (collision.gameObject.GetComponent<InTray>() != null) return;
 
             if (collision.gameObject.TryGetComponent<Alface>(out _) ||
                 collision.gameObject.TryGetComponent<CarneBurguer>(out _) ||
                 collision.gameObject.TryGetComponent<Queijo>(out _))
-            {
-                wasThrown = false;
-                stuck = false;
                 return;
-            }
 
             stuck = true;
             wasThrown = false;
 
             rb.isKinematic = true;
-            rb.linearVelocity = Vector3.zero;
+            rb.linearVelocity= Vector3.zero;
             rb.angularVelocity = Vector3.zero;
 
             Vector3 impactPoint = collision.contacts[0].point;
             Vector3 impactNormal = collision.contacts[0].normal;
 
             transform.position = impactPoint + impactNormal * impactDistanceOffset;
-
-            Quaternion impactRotation = Quaternion.LookRotation(-impactNormal);
-            transform.rotation = impactRotation * Quaternion.Euler(impactRotationOffset);
+            transform.rotation = Quaternion.LookRotation(-impactNormal) * Quaternion.Euler(impactRotationOffset);
 
             transform.SetParent(collision.transform, true);
         }
