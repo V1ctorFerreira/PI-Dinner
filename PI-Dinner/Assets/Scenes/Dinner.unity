@@ -24186,6 +24186,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1146888215}
   m_Mesh: {fileID: -5495902117074765545, guid: 93aa0484621dcd0409b98e6be431e017, type: 3}
+--- !u!1 &1148510362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1148510363}
+  m_Layer: 0
+  m_Name: PontoChegadaCliente
+  m_TagString: Untagged
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1148510363
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1148510362}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.8963671, y: -1.9654427, z: -12.209013}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1906413333}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1150030870
 GameObject:
   m_ObjectHideFlags: 0
@@ -28153,7 +28184,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.9663668
+      value: -10.033633
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalPosition.y
@@ -28165,7 +28196,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071076
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalRotation.x
@@ -28173,7 +28204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0.70710605
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalRotation.z
@@ -28185,7 +28216,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -38996,16 +39027,19 @@ MonoBehaviour:
   player1: {fileID: 1096095980}
   playerCamera: {fileID: 1577578900}
   npcFacePoint: {fileID: 2053369113}
+  destinationPoint: {fileID: 1148510363}
+  moveSpeed: 1.7
+  turnSpeed: 5
   textDisplay: {fileID: 1856601643}
   dialogueLines:
   - ei cara,se namora?
   - Tenho uma namorada pra voce se quiser
   - Eai quer que eu te apresente ela?
-  typingSpeed: 0.091
+  typingSpeed: 0.0921
   mira: {fileID: 1144069570}
   interactDistance: 3
   zoomFOV: 35
-  zoomSpeed: 19
+  zoomSpeed: 21
 --- !u!114 &1760055402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -42168,6 +42202,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1148510363}
   - {fileID: 1304129830}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
