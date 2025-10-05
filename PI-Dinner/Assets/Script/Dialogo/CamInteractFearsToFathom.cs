@@ -4,48 +4,53 @@ using TMPro;
 
 public class NPCInteractTMP : MonoBehaviour
 {
-    [Header("Codigo")]
+    [Header("Referências")]
     [SerializeField] LookAtFunction lookAtScript;
-    [Header("Player")]
     [SerializeField] Transform player;
     [SerializeField] FirstPersonController player1;
     [SerializeField] Camera playerCamera;
-    [Header("Foco no zoom")]
     [SerializeField] Transform npcFacePoint;
-
-    [Header("Ponto de chegada dinner")]
-    [SerializeField] Transform destinationPoint;
-    [SerializeField] float moveSpeed = 2f;
-    [SerializeField] float turnSpeed = 5f;
-
+    [SerializeField] Animator anim;
     [Header("Texto fala cliente")]
     [SerializeField] TextMeshProUGUI textDisplay;
-    [TextArea][SerializeField] string[] dialogueLines;
+    [TextArea][SerializeField] string[] firstDialogue;
+    [TextArea][SerializeField] string[] secondDialogue;
+    [TextArea][SerializeField] string[] thirdDialogue;
     [SerializeField] float typingSpeed = 0.05f;
-
     [Header("Mira")]
     [SerializeField] GameObject mira;
-
-    [Header("Distancia de interacao")]
+    [Header("Distancia de interaçao pra falar")]
     [SerializeField] float interactDistance = 5f;
-    [Header("Zoom camera")]
+    [Header("Zoom")]
     [SerializeField] float zoomFOV = 30f;
     [SerializeField] float zoomSpeed = 8f;
+    [Header("Local do cliente ir")]
+    [SerializeField] Transform destinationPoint;
+    [Header("Velocidade dele")]
+    [SerializeField] float walkSpeed = 2f;
 
     private bool canInteract = true;
+    private int talkCount = 0;
     private float originalFOV;
     private Quaternion originalRot;
+    private bool reachedPoint = false;
 
     void Start()
     {
         if (playerCamera != null)
             originalFOV = playerCamera.fieldOfView;
-        StartCoroutine(MoveToPoint());
     }
 
     void Update()
     {
+        if (!reachedPoint)
+        {
+            MoveToPoint();
+            return;
+        }
+
         if (!canInteract) return;
+
         Ray ray = new Ray(player.position, player.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
@@ -60,40 +65,51 @@ public class NPCInteractTMP : MonoBehaviour
         }
     }
 
-    IEnumerator MoveToPoint()
+    void MoveToPoint()
     {
-        Animator anim = lookAtScript.animator;
         anim.SetBool("isWalking", true);
-        while (Vector3.Distance(transform.position, destinationPoint.position) > 0.1f)
+        transform.position = Vector3.MoveTowards(transform.position, destinationPoint.position, Time.deltaTime * walkSpeed);
+
+        Vector3 dir = destinationPoint.position - transform.position;
+        dir.y = 0;
+        if (dir != Vector3.zero)
+            transform.rotation = Quaternion.LookRotation(dir);
+
+        if (Vector3.Distance(transform.position, destinationPoint.position) < 0.2f)
         {
-            transform.position = Vector3.MoveTowards(transform.position, destinationPoint.position, moveSpeed * Time.deltaTime);
-            Vector3 lookDir = destinationPoint.position - transform.position;
-            lookDir.y = 0;
-            if (lookDir != Vector3.zero)
-            {
-                Quaternion targetRot = Quaternion.LookRotation(lookDir);
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, turnSpeed * Time.deltaTime);
-            }
-            yield return null;
+            reachedPoint = true;
+            anim.SetBool("isWalking", false);
+
+            Vector3 targetDir = destinationPoint.forward;
+            targetDir.y = 0;
+            if (targetDir != Vector3.zero)
+                transform.rotation = Quaternion.LookRotation(targetDir);
         }
-        anim.SetBool("isWalking", false);
-      Vector3 targetDir = destinationPoint.forward;
-        targetDir.y = 0;
-        if (targetDir != Vector3.zero)
-            transform.rotation = Quaternion.LookRotation(targetDir);
     }
 
     IEnumerator StartDialogue()
     {
         lookAtScript.IKActive = true;
+
         player1.playerCanMove = false;
         player1.cameraCanMove = false;
         mira.SetActive(false);
+
         originalRot = playerCamera.transform.rotation;
         StartCoroutine(LookAtTarget(npcFacePoint.position));
         yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, zoomFOV));
         yield return new WaitForSeconds(0.2f);
-        foreach (string line in dialogueLines)
+
+        string[] currentDialogue;
+
+        if (talkCount == 0)
+            currentDialogue = firstDialogue;
+        else if (talkCount == 1)
+            currentDialogue = secondDialogue;
+        else
+            currentDialogue = thirdDialogue;
+
+        foreach (string line in currentDialogue)
         {
             textDisplay.text = "";
             foreach (char c in line)
@@ -101,15 +117,21 @@ public class NPCInteractTMP : MonoBehaviour
                 textDisplay.text += c;
                 yield return new WaitForSeconds(typingSpeed);
             }
+
             yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
         }
+
         textDisplay.text = "";
+        talkCount++;
+
         lookAtScript.IKActive = false;
         player1.playerCanMove = true;
         player1.cameraCanMove = true;
         mira.SetActive(true);
+
         yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, originalFOV));
         StartCoroutine(RestoreOriginalRotation());
+
         canInteract = true;
     }
 
@@ -130,6 +152,7 @@ public class NPCInteractTMP : MonoBehaviour
     {
         float elapsed = 0f;
         float duration = Mathf.Abs(startFOV - targetFOV) / zoomSpeed;
+
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;

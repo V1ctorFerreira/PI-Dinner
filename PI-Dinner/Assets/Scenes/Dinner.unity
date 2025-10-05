@@ -48351,19 +48351,23 @@ MonoBehaviour:
   player1: {fileID: 1096095980}
   playerCamera: {fileID: 1577578900}
   npcFacePoint: {fileID: 2053369113}
-  destinationPoint: {fileID: 1148510363}
-  moveSpeed: 1.7
-  turnSpeed: 5
+  anim: {fileID: 1760055400}
   textDisplay: {fileID: 1856601643}
-  dialogueLines:
-  - ei cara,se namora?
-  - Tenho uma namorada pra voce se quiser
-  - Eai quer que eu te apresente ela?
-  typingSpeed: 0.0921
+  firstDialogue:
+  - Ei cara se joga Clash Royale?
+  - Bora X1?vou de amassar sou pro igual o nobru
+  - Eai vai encarar?
+  secondDialogue:
+  - "To entrando no Clash,n\xE3o vale arregar agora n\xE3o"
+  thirdDialogue:
+  - ...
+  typingSpeed: 0.0922
   mira: {fileID: 1144069570}
   interactDistance: 3
   zoomFOV: 35
   zoomSpeed: 21
+  destinationPoint: {fileID: 1148510363}
+  walkSpeed: 1.6
 --- !u!114 &1760055402
 MonoBehaviour:
   m_ObjectHideFlags: 0
