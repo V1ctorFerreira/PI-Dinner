@@ -1,16 +1,16 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class Faca : MonoBehaviour, IPegavel, IInteragivel
 {
-    [Header("Impacto rotação e distância")]
+    [Header("Impacto rotacao e distancia")]
     [SerializeField] private Vector3 impactRotationOffset = Vector3.zero;
     [SerializeField] private float impactDistanceOffset = 0.1f;
 
     [Header("Player")]
     [SerializeField] private PlayerPegar player;
 
-    [Header("Som lançamento")]
+    [Header("Som lancamento")]
     [SerializeField] private AudioClip throwSound;
 
     private AudioSource audioSource;
@@ -99,28 +99,50 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         if (!IsHeld && wasThrown && !stuck)
         {
             if (collision.gameObject == player.gameObject) return;
-
             if (collision.gameObject.GetComponent<InTray>() != null) return;
 
-            if (collision.gameObject.GetComponentInParent<Alface>() != null ||
-     collision.gameObject.GetComponentInParent<CarneBurguer>() != null ||
-     collision.gameObject.GetComponentInParent<Queijo>() != null)
-                return;
+            
+            if (collision.gameObject.TryGetComponent<CarneBurguer>(out _) ||
+                collision.gameObject.TryGetComponent<Alface>(out _) ||
+                collision.gameObject.TryGetComponent<Queijo>(out _))
+            {
+                wasThrown = false;
+                stuck = true;
 
+               
+                ContactPoint contact = collision.contacts[0];
+                Vector3 impactPoint = contact.point;
+                Vector3 impactNormal = contact.normal;
+
+                
+                rb.isKinematic = true;
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+
+                transform.position = impactPoint + impactNormal * impactDistanceOffset;
+                transform.rotation = Quaternion.LookRotation(-impactNormal) * Quaternion.Euler(impactRotationOffset);
+
+               
+                rb.constraints = RigidbodyConstraints.FreezeAll;
+
+                return;
+            }
+
+            
             stuck = true;
             wasThrown = false;
 
             rb.isKinematic = true;
-            rb.linearVelocity= Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
 
-            Vector3 impactPoint = collision.contacts[0].point;
-            Vector3 impactNormal = collision.contacts[0].normal;
+            Vector3 point = collision.contacts[0].point;
+            Vector3 normal = collision.contacts[0].normal;
 
-            transform.position = impactPoint + impactNormal * impactDistanceOffset;
-            transform.rotation = Quaternion.LookRotation(-impactNormal) * Quaternion.Euler(impactRotationOffset);
-
+            transform.position = point + normal * impactDistanceOffset;
+            transform.rotation = Quaternion.LookRotation(-normal) * Quaternion.Euler(impactRotationOffset);
             transform.SetParent(collision.transform, true);
         }
     }
+
 }
