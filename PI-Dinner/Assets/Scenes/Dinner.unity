@@ -48355,14 +48355,16 @@ MonoBehaviour:
   textDisplay: {fileID: 1856601643}
   firstDialogue:
   - Ei cara se joga Clash Royale?
-  - Bora X1?vou de amassar sou pro igual o nobru
-  - Eai vai encarar?
+  - "Bora X1?vou te amassar so para vo\xEA ficar ligado"
+  - "Ja amassei dois s\xF3 hoje,um tal de Tio Charuto e  um tal de LS"
+  - Eai vai querer encarar mesmo?
   secondDialogue:
-  - "To entrando no Clash,n\xE3o vale arregar agora n\xE3o"
+  - "To entrando no Clash,n\xE3o vale arregar agora"
   thirdDialogue:
   - ...
-  typingSpeed: 0.0922
+  typingSpeed: 0.0923
   mira: {fileID: 1144069570}
+  dialogueColor: {r: 0, g: 0, b: 1, a: 1}
   interactDistance: 3
   zoomFOV: 35
   zoomSpeed: 21
@@ -50669,7 +50671,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -34.504807, y: -239.2}
+  m_AnchoredPosition: {x: -34.504807, y: -216.5}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1856601643

@@ -4,7 +4,7 @@ using TMPro;
 
 public class NPCInteractTMP : MonoBehaviour
 {
-    [Header("Referências")]
+    [Header("Cleinte e Player")]
     [SerializeField] LookAtFunction lookAtScript;
     [SerializeField] Transform player;
     [SerializeField] FirstPersonController player1;
@@ -19,6 +19,8 @@ public class NPCInteractTMP : MonoBehaviour
     [SerializeField] float typingSpeed = 0.05f;
     [Header("Mira")]
     [SerializeField] GameObject mira;
+    [Header("Cor dialogo")]
+    [SerializeField] Color dialogueColor = Color.white;
     [Header("Distancia de interaçao pra falar")]
     [SerializeField] float interactDistance = 5f;
     [Header("Zoom")]
@@ -39,6 +41,8 @@ public class NPCInteractTMP : MonoBehaviour
     {
         if (playerCamera != null)
             originalFOV = playerCamera.fieldOfView;
+
+        textDisplay.color = dialogueColor;
     }
 
     void Update()
