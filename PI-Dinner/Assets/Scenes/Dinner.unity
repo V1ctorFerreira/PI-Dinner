@@ -1198,7 +1198,7 @@ GameObject:
   - component: {fileID: 48677157}
   - component: {fileID: 48677156}
   m_Layer: 0
-  m_Name: Alface (2)
+  m_Name: 'Alface '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4966,27 +4966,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.000100000754, y: 0.019999996, z: 0.019999998}
   m_Center: {x: -0.009949998, y: 0.0000000037252903, z: 0}
---- !u!65 &162818608
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 26844663964295138}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.03299315, y: 0.00019999963, z: 0.019999998}
-  m_Center: {x: 0.006496577, y: 0.010000001, z: 0}
 --- !u!65 &162818609
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12097,7 +12076,7 @@ Transform:
   m_GameObject: {fileID: 413461184}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -56.9, y: 0, z: 5}
+  m_LocalPosition: {x: -54.01, y: 0, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -28788,7 +28767,7 @@ MonoBehaviour:
   playerCamera: {fileID: 1577578907}
   maxDistance: 3.5
   cameraOffset: 1
-  throwForce: 4.4
+  throwForce: 5.6
   throwForceFaca: 13
 --- !u!114 &1096095979
 MonoBehaviour:
@@ -33799,8 +33778,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ed330c1718febd47bb9e70cf11a5f84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timeToCook: 7
-  timeToBurn: 12
+  timeToCook: 8
+  timeToBurn: 23
   smokeParticlePrefab: {fileID: 1355830349}
   cookingSound: {fileID: 8300000, guid: 9091a37befad67b419c5dfdccb7532f7, type: 3}
 --- !u!4 &1244575624 stripped
@@ -39968,7 +39947,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 46b951e393c611e4eae47b3fe351a439, type: 3}
       propertyPath: m_Name
-      value: FacaSpawnPortasFacas
+      value: Porta Facas
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -44388,7 +44367,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: ae29b174e8384e842902a4d39f0fe9ad, type: 2}
     - target: {fileID: 919132149155446097, guid: 527efaebf1c12754ca959606a048aee7, type: 3}
       propertyPath: m_Name
-      value: QueijoPacote
+      value: Queijo Pacote
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -49670,7 +49649,7 @@ Light:
   serializedVersion: 11
   m_Type: 2
   m_Color: {r: 0.74509805, g: 0.5568628, b: 0.2784314, a: 1}
-  m_Intensity: 8.36
+  m_Intensity: 2.92
   m_Range: 13.9
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -52395,7 +52374,7 @@ MonoBehaviour:
   fadeImage: {fileID: 1565884527}
   startFadeDistance: 30
   maxFadeDistance: 34.2
-  maxDarkness: 0.877
+  maxDarkness: 0.921
 --- !u!4 &1910962873
 Transform:
   m_ObjectHideFlags: 0
@@ -53516,7 +53495,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Carne
+  m_text: 'Carne
+
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cde67b7abe7a8a947810e32651a79c27, type: 2}
   m_sharedMaterial: {fileID: -3682395927060135320, guid: cde67b7abe7a8a947810e32651a79c27, type: 2}
@@ -53581,7 +53563,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -60.92018, w: 0}
+  m_margin: {x: 0, y: 0, z: -181.88663, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -58253,7 +58235,8 @@ GameObject:
   - component: {fileID: 3089292270557130553}
   - component: {fileID: 7184499553915539365}
   - component: {fileID: 8839853224666193637}
-  - component: {fileID: 162818608}
+  - component: {fileID: 8839853224666193638}
+  - component: {fileID: 8839853224666193639}
   m_Layer: 0
   m_Name: Cube.045
   m_TagString: Untagged
@@ -59059,7 +59042,7 @@ GameObject:
   - component: {fileID: 1192090178}
   - component: {fileID: 1192090179}
   m_Layer: 0
-  m_Name: CarnePacote
+  m_Name: Carne Pacote
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63245,6 +63228,48 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &8839853224666193638
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26844663964295138}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.019600002, y: 0.00020000004, z: 0.019999998}
+  m_Center: {x: 0.013000006, y: 0.010000476, z: 3.0223607e-16}
+--- !u!65 &8839853224666193639
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26844663964295138}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.00606851, y: 0.00020000004, z: 0.019999998}
+  m_Center: {x: -0.006965757, y: 0.010000126, z: 3.0221167e-16}
 --- !u!1 &8856137840976119659
 GameObject:
   m_ObjectHideFlags: 0

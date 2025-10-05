@@ -1,4 +1,5 @@
 using UnityEngine;
+
 public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
 {
     public enum State { Raw, Cooked, Burned }
@@ -81,5 +82,18 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
         if (player != null) player.TryPickUp(this);
     }
 
-    public string GetInteractionText() => "Fatia Carne";
+    public string GetInteractionText()
+    {
+        switch (CurrentState)
+        {
+            case State.Raw:
+                return "Carne Crua";
+            case State.Cooked:
+                return "Carne Grelhada";
+            case State.Burned:
+                return "Carne Queimada";
+            default:
+                return "Carne";
+        }
+    }
 }
