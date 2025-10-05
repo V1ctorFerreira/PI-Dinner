@@ -30,6 +30,8 @@ public class NPCInteractTMP : MonoBehaviour
     [SerializeField] Transform destinationPoint;
     [Header("Velocidade dele")]
     [SerializeField] float walkSpeed = 2f;
+    [Header("Som Escrita")]
+    [SerializeField] AudioSource typingAudio;
 
     private bool canInteract = true;
     private int talkCount = 0;
@@ -43,6 +45,9 @@ public class NPCInteractTMP : MonoBehaviour
             originalFOV = playerCamera.fieldOfView;
 
         textDisplay.color = dialogueColor;
+
+        if(typingAudio != null)
+            typingAudio.loop = true;
     }
 
     void Update()
@@ -116,11 +121,17 @@ public class NPCInteractTMP : MonoBehaviour
         foreach (string line in currentDialogue)
         {
             textDisplay.text = "";
+
+            if (typingAudio != null)
+                typingAudio.Play();
+
             foreach (char c in line)
             {
                 textDisplay.text += c;
                 yield return new WaitForSeconds(typingSpeed);
             }
+            if (typingAudio != null)
+                typingAudio.Stop();
 
             yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
         }

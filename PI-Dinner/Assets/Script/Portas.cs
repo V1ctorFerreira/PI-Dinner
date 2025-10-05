@@ -8,22 +8,21 @@ public class Porta : MonoBehaviour, IInteragivel
     [Header("Tipo da Porta")]
     [SerializeField] private TypeDoor type = TypeDoor.Normal;
     [SerializeField] private SideDoor side = SideDoor.Left;
-
     [Header("Rotacaoo da Porta Normal")]
     [SerializeField] private float openRotation = 90f;
     [SerializeField] private float closedRotation = 0f;
-
     [Header("Posicao da Porta Freezer")]
     [SerializeField] private Vector3 openOffsetEsquerda = new Vector3(-0.5f, 0, 0);
     [SerializeField] private Vector3 openOffsetDireita = new Vector3(0.5f, 0, 0);
-
     private Vector3 closedPosition;
     [Header("Tempo de abrir")]
     [SerializeField] private float speed = 2f;
-
     [Header("Balanco da porta trancada")]
     [SerializeField] private float shakeAngle = 15f;
     [SerializeField] private float shakeSpeed = 8f;
+    [Header("Som do FreezerRotation")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip freezerSound;
 
     [SerializeField] private bool requireKeyToLock = true;
 
@@ -109,8 +108,22 @@ public class Porta : MonoBehaviour, IInteragivel
         return isOpen ? "Fechar" : "Abrir";
     }
 
-    private void Open() => isOpen = true;
-    private void Close() => isOpen = false;
+    private void Open()
+    {
+        isOpen = true;
+
+        
+        if (type == TypeDoor.FreezerRotation && audioSource != null && freezerSound != null)
+            audioSource.PlayOneShot(freezerSound);
+    }
+    private void Close()
+    {
+        isOpen = false;
+
+        
+        if (type == TypeDoor.FreezerRotation && audioSource != null && freezerSound != null)
+            audioSource.PlayOneShot(freezerSound);
+    }
 
     private void ToggleLock()
     {
