@@ -17682,7 +17682,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 82ba36e863a1ce04da15d907896829b1, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.729
+  m_Volume: 0.724
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -36186,7 +36186,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.784
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -48464,11 +48464,12 @@ MonoBehaviour:
   textDisplay: {fileID: 1856601643}
   firstDialogue:
   - Ei cara se joga Clash Royale?
-  - "Bora X1?vou te amassar so para vo\xEA ficar ligado"
-  - "Ja amassei dois s\xF3 hoje,um tal de Tio Charuto e  um tal de LS"
-  - Eai vai querer encarar mesmo?
+  - "Bora X1?Vou te amassar so para vo\xEA ficar ligado igual o que eu fiz com aqueles
+    dois"
+  - Um foi o Tio Charuto ou melhor dizendo fracote e o outro o LS esse nem teve chance
+  - Eai vai querer me enfrentar?
   secondDialogue:
-  - "To entrando no Clash,n\xE3o vale arregar agora"
+  - "To entrando no Clash,Vamos ver se voce \xE9 melhor ou pior que aqueles doiss"
   thirdDialogue:
   - ...
   typingSpeed: 0.0923
@@ -48530,7 +48531,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 1fe8aa33af07b714ea3b7151fdb550ab, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.792
+  m_Volume: 0.787
   m_Pitch: 1
   Loop: 0
   Mute: 0
