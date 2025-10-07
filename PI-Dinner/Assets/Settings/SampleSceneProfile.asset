@@ -222,10 +222,10 @@ MonoBehaviour:
     m_Value: 10
   intensity:
     m_OverrideState: 1
-    m_Value: 0.075
+    m_Value: 0.8
   response:
     m_OverrideState: 1
-    m_Value: 0.897
+    m_Value: 1
   texture:
     m_OverrideState: 1
-    m_Value: {fileID: 2800000, guid: ab0a5fbed64bd9646808479a5164384f, type: 3}
+    m_Value: {fileID: 2800000, guid: 106bf83e0773ad943b41364736f10867, type: 3}
