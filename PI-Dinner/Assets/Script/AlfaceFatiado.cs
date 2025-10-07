@@ -32,7 +32,7 @@ public class AlfaceFatiado : MonoBehaviour, IPegavel, IInteragivel
         if (IsHeld)
         {
            
-            transform.rotation = Quaternion.Euler(-0.2f, 0f, 0f);
+            transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
         }
     }
 
