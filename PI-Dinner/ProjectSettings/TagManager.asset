@@ -10,6 +10,8 @@ TagManager:
   - Queijo
   - Carne
   - Lixeira
+  - Salsicha
+  - Pao
   layers:
   - Default
   - TransparentFX
