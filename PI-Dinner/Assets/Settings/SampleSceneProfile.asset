@@ -166,7 +166,7 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: -0.5
+    m_Value: -0.4
   contrast:
     m_OverrideState: 1
     m_Value: 58
@@ -219,13 +219,13 @@ MonoBehaviour:
   active: 1
   type:
     m_OverrideState: 1
-    m_Value: 3
+    m_Value: 10
   intensity:
     m_OverrideState: 1
-    m_Value: 0.45
+    m_Value: 0.075
   response:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0.897
   texture:
-    m_OverrideState: 0
-    m_Value: {fileID: 0}
+    m_OverrideState: 1
+    m_Value: {fileID: 2800000, guid: ab0a5fbed64bd9646808479a5164384f, type: 3}
