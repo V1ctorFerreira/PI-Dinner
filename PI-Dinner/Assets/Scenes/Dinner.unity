@@ -19032,11 +19032,11 @@ Light:
   m_Color: {r: 0.8113208, g: 0.7705403, b: 0.13394445, a: 1}
   m_Intensity: 4
   m_Range: 14.4
-  m_SpotAngle: 179
-  m_InnerSpotAngle: 117.97725
+  m_SpotAngle: 119.33333
+  m_InnerSpotAngle: 58.31058
   m_CookieSize: 10
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -21917,11 +21917,11 @@ Light:
   m_Color: {r: 0.8113208, g: 0.7705403, b: 0.13394445, a: 1}
   m_Intensity: 4
   m_Range: 14.4
-  m_SpotAngle: 179
-  m_InnerSpotAngle: 117.97725
+  m_SpotAngle: 103.06061
+  m_InnerSpotAngle: 42.037857
   m_CookieSize: 10
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -49898,12 +49898,12 @@ MonoBehaviour:
   - ...
   typingSpeed: 0.0918
   mira: {fileID: 1144069570}
-  dialogueColor: {r: 0, g: 0, b: 1, a: 1}
+  dialogueColor: {r: 0.856181, g: 0.8584906, b: 0.22272164, a: 1}
   interactDistance: 3
-  zoomFOV: 36
-  zoomSpeed: 21
+  zoomFOV: 34
+  zoomSpeed: 23
   destinationPoint: {fileID: 1148510363}
-  walkSpeed: 1.6
+  walkSpeed: 1.5
   typingAudio: {fileID: 1760055404}
 --- !u!114 &1760055402
 MonoBehaviour:
@@ -52873,11 +52873,11 @@ Light:
   m_Color: {r: 0.8113208, g: 0.7705403, b: 0.13394445, a: 1}
   m_Intensity: 4
   m_Range: 14.4
-  m_SpotAngle: 179
-  m_InnerSpotAngle: 117.97725
+  m_SpotAngle: 123.401535
+  m_InnerSpotAngle: 62.378765
   m_CookieSize: 10
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
