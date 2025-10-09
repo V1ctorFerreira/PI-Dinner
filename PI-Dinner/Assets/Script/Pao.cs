@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Pao : MonoBehaviour, IPegavel, IInteragivel
 {
-    public enum BreadType { Cima, Baixo, HotDog }
+    public enum BreadType { Hamburguer, HotDog }
 
     [Header("Qual é o Pão")]
     [SerializeField] private BreadType breadType;
@@ -16,6 +16,8 @@ public class Pao : MonoBehaviour, IPegavel, IInteragivel
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        if (rb == null)
+            rb = gameObject.AddComponent<Rigidbody>();
     }
 
     public void SetHeld(bool held)
@@ -26,22 +28,19 @@ public class Pao : MonoBehaviour, IPegavel, IInteragivel
 
     private void LateUpdate()
     {
-        if (IsHeld)
+        if (!IsHeld) return;
+
+        switch (breadType)
         {
-            switch (breadType)
-            {
-                case BreadType.Cima:
-                    transform.rotation = Quaternion.Euler(90f, 0f, 180f);
-                    break;
+            case BreadType.Hamburguer:
+               
+                transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+                break;
 
-                case BreadType.Baixo:
-                    transform.rotation = Quaternion.Euler(-91.018f, 0.01899719f, 179.981f);
-                    break;
-
-                case BreadType.HotDog:
-                    transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
-                    break;
-            }
+            case BreadType.HotDog:
+                
+                transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
+                break;
         }
     }
 
@@ -57,9 +56,8 @@ public class Pao : MonoBehaviour, IPegavel, IInteragivel
     {
         return breadType switch
         {
-            BreadType.Cima => "Pão Superior",
-            BreadType.Baixo => "Pão Inferior",
-            BreadType.HotDog => "Pão",
+            BreadType.Hamburguer => "Pão Hambúrguer",
+            BreadType.HotDog => "Pão de Hot Dog",
             _ => "Pão"
         };
     }
