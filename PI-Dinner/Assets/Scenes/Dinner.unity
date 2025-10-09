@@ -2182,7 +2182,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Version: 4
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_LightLayerMask: 1
   m_RenderingLayers: 1
   m_CustomShadowLayers: 0
@@ -2208,7 +2208,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -4545,8 +4545,8 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -0.5, y: 0, z: 0}
   openOffsetDireita: {x: 0.5, y: 0, z: 0}
   speed: 2
-  shakeAngle: 5
-  shakeSpeed: 22
+  shakeAngle: 4
+  shakeSpeed: 23
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   requireKeyToLock: 1
@@ -18905,7 +18905,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Version: 4
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_LightLayerMask: 1
   m_RenderingLayers: 1
   m_CustomShadowLayers: 0
@@ -18932,7 +18932,7 @@ Light:
   m_CookieSize: 10
   m_Shadows:
     m_Type: 2
-    m_Resolution: -1
+    m_Resolution: 128
     m_CustomResolution: -1
     m_Strength: 1
     m_Bias: 0.05
@@ -21790,7 +21790,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Version: 4
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_LightLayerMask: 1
   m_RenderingLayers: 1
   m_CustomShadowLayers: 0
@@ -21987,7 +21987,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Version: 4
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_LightLayerMask: 1
   m_RenderingLayers: 1
   m_CustomShadowLayers: 0
@@ -22007,7 +22007,7 @@ Light:
   serializedVersion: 11
   m_Type: 2
   m_Color: {r: 0.74509805, g: 0.5568628, b: 0.2784314, a: 1}
-  m_Intensity: 8.63
+  m_Intensity: 8.65
   m_Range: 13.9
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -22019,7 +22019,7 @@ Light:
     m_Strength: 1
     m_Bias: 0.05
     m_NormalBias: 0.4
-    m_NearPlane: 0.2
+    m_NearPlane: 0.56
     m_CullingMatrixOverride:
       e00: 1
       e01: 0
@@ -43932,7 +43932,7 @@ PrefabInstance:
     - target: {fileID: 4459864850019384736, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: -2439076717266925074, guid: 5a81c0ebd6ca8f2488106267fb30e555, type: 3}
     - target: {fileID: 4459864850019384737, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_Material
       value: 
@@ -43999,15 +43999,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850190357392, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.86886746
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850190357392, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.86886746
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850190357392, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.86886746
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850190357395, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_Sprite
@@ -50232,7 +50232,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
   m_Shadows:
-    m_Type: 0
+    m_Type: 1
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -51243,8 +51243,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cde67b7abe7a8a947810e32651a79c27, type: 2}
-  m_sharedMaterial: {fileID: -3682395927060135320, guid: cde67b7abe7a8a947810e32651a79c27, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: dd218eb2e9be308429b2bd49b2ae122a, type: 2}
+  m_sharedMaterial: {fileID: -4501937126703940219, guid: dd218eb2e9be308429b2bd49b2ae122a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -51829,7 +51829,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Version: 4
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_LightLayerMask: 1
   m_RenderingLayers: 1
   m_CustomShadowLayers: 0
@@ -54043,8 +54043,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 37.22
-  m_fontSizeBase: 37.22
+  m_fontSize: 34.94
+  m_fontSizeBase: 34.94
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
