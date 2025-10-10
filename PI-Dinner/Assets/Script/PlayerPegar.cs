@@ -15,6 +15,7 @@ public class PlayerPegar : MonoBehaviour
     {
         UpdateCrosshair();
 
+       
         if (Input.GetButtonDown("Fire1"))
         {
             Ray ray = new Ray(playerCamera.position, playerCamera.forward);
@@ -23,6 +24,12 @@ public class PlayerPegar : MonoBehaviour
                 if (hit.collider.TryGetComponent(out IInteragivel interactable))
                     interactable.Interact();
             }
+        }
+
+       
+        if (Input.GetButtonDown("Fire2"))
+        {
+            DropItem();
         }
     }
 
@@ -65,6 +72,7 @@ public class PlayerPegar : MonoBehaviour
 
     public void TryPickUp(IPegavel item)
     {
+      
         if (heldItem == null)
         {
             heldItem = item;
@@ -83,40 +91,78 @@ public class PlayerPegar : MonoBehaviour
                 rb.isKinematic = false;
                 rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             }
+
+           
+            if (ItemSegurando.Instance != null)
+                ItemSegurando.Instance.Appear();
         }
         else
         {
-          
-            if (heldItem is InTray inTray)
-            {
-                inTray.bandeja.LiberarSlot(inTray.slotIndex);
-            }
-
-            heldItem.SetHeld(false);
-
-            Rigidbody rb = heldItem.GetRigidbody();
-            if (rb != null)
-            {
-                rb.useGravity = true;
-                rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
-
-                if (heldItem is Faca faca)
-                {
-                    rb.linearVelocity = playerCamera.forward * throwForceFaca;
-                    faca.MarkThrown();
-                }
-                else
-                {
-                    rb.linearVelocity = playerCamera.forward * throwForce;
-                }
-            }
-
-            if (heldOutline != null)
-                heldOutline.enabled = true;
-
-            heldItem = null;
-            heldOutline = null;
+            PickUpItem();
         }
     }
 
+    private void PickUpItem()
+    {
+        if (heldItem == null) return;
+
+        if (heldItem is InTray inTray)
+            inTray.bandeja.LiberarSlot(inTray.slotIndex);
+
+        heldItem.SetHeld(false);
+
+        Rigidbody rb = heldItem.GetRigidbody();
+        if (rb != null)
+        {
+            rb.useGravity = true;
+            rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
+
+            if (heldItem is Faca faca)
+            {
+                rb.linearVelocity = playerCamera.forward * throwForceFaca;
+                faca.MarkThrown();
+            }
+            else
+            {
+                rb.linearVelocity = playerCamera.forward * throwForce;
+            }
+        }
+
+        if (heldOutline != null)
+            heldOutline.enabled = true;
+
+        heldItem = null;
+        heldOutline = null;
+
+        if (ItemSegurando.Instance != null)
+            ItemSegurando.Instance.Hide();
+    }
+
+    private void DropItem()
+    {
+        if (heldItem == null) return;
+
+        if (heldItem is InTray inTray)
+            inTray.bandeja.LiberarSlot(inTray.slotIndex);
+
+        heldItem.SetHeld(false);
+
+        Rigidbody rb = heldItem.GetRigidbody();
+        if (rb != null)
+        {
+            rb.useGravity = true;
+            rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
+            rb.linearVelocity = Vector3.zero; 
+        }
+
+        if (heldOutline != null)
+            heldOutline.enabled = true;
+
+        heldItem = null;
+        heldOutline = null;
+
+       
+        if (ItemSegurando.Instance != null)
+            ItemSegurando.Instance.Hide();
+    }
 }
