@@ -20697,7 +20697,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 41.2, y: 0}
+  m_AnchoredPosition: {x: 17.49, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &686534064
@@ -50397,9 +50397,9 @@ MonoBehaviour:
   dayText: {fileID: 686534064}
   textoDia: DIA 1
   tempoFadeIn: 1.3
-  tempoFadeOut: 1.4
-  tempoExibicao: 1.7
-  velocidadeDigitar: 0.53
+  tempoFadeOut: 1.5
+  tempoExibicao: 1.72
+  velocidadeDigitar: 0.62
 --- !u!1 &1790612305
 GameObject:
   m_ObjectHideFlags: 0
