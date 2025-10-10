@@ -7,7 +7,10 @@ public class DiaIntro : MonoBehaviour
     [Header("Painel,Text,Som")]
     [SerializeField] private CanvasGroup fadeCanvas; 
     [SerializeField] private TextMeshProUGUI dayText;
-   // [SerializeField] private AudioSource typingSound;
+    // [SerializeField] private AudioSource typingSound;
+
+    [Header("Player")]
+    [SerializeField] FirstPersonController player;
 
     [Header("Feed Config")]
     [SerializeField] private string textoDia = "DIA 1";
@@ -25,6 +28,8 @@ public class DiaIntro : MonoBehaviour
     {
         
         fadeCanvas.alpha = 1f;
+       player.playerCanMove = false;
+       player.cameraCanMove = false;
         dayText.text = "";
 
        
@@ -52,6 +57,9 @@ public class DiaIntro : MonoBehaviour
         }
 
         fadeCanvas.gameObject.SetActive(false);
+        player.playerCanMove = true;
+        player.cameraCanMove = true;
+        
     }
 }
 
