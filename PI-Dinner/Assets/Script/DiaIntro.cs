@@ -1,0 +1,57 @@
+using System.Collections;
+using UnityEngine;
+using TMPro;
+using UnityEngine.UI;
+public class DiaIntro : MonoBehaviour
+{
+    [Header("Painel,Text,Som")]
+    [SerializeField] private CanvasGroup fadeCanvas; 
+    [SerializeField] private TextMeshProUGUI dayText;
+   // [SerializeField] private AudioSource typingSound;
+
+    [Header("Feed Config")]
+    [SerializeField] private string textoDia = "DIA 1";
+    [SerializeField] private float tempoFadeIn = 1.5f;
+    [SerializeField] private float tempoFadeOut = 1.5f;
+    [SerializeField] private float tempoExibicao = 2f;
+    [SerializeField] private float velocidadeDigitar = 0.1f;
+
+    void Start()
+    {
+        StartCoroutine(IntroSequence());
+    }
+
+    IEnumerator IntroSequence()
+    {
+        
+        fadeCanvas.alpha = 1f;
+        dayText.text = "";
+
+       
+        yield return new WaitForSeconds(0.5f);
+
+        
+      //  if (typingSound != null) typingSound.Play();
+        foreach (char c in textoDia)
+        {
+            dayText.text += c;
+            yield return new WaitForSeconds(velocidadeDigitar);
+        }
+      //  if (typingSound != null) typingSound.Stop();
+
+        
+        yield return new WaitForSeconds(tempoExibicao);
+
+        
+        float t = 0f;
+        while (t < tempoFadeOut)
+        {
+            t += Time.deltaTime;
+            fadeCanvas.alpha = 1 - (t / tempoFadeOut);
+            yield return null;
+        }
+
+        fadeCanvas.gameObject.SetActive(false);
+    }
+}
+
