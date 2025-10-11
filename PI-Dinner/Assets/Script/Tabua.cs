@@ -191,9 +191,11 @@ public class Tabua : MonoBehaviour
         hamburguer.transform.rotation = Quaternion.identity;
 
         foreach (var ingredient in ingredients)
+        {
             ingredient.transform.SetParent(hamburguer.transform, true);
-           
-
+            if (ingredient.TryGetComponent<Collider>(out var col)) col.enabled = false;
+            if (ingredient.TryGetComponent<Rigidbody>(out var rb)) Destroy(rb);
+        }
 
         var hbScript = hamburguer.AddComponent<Hamburguer>();
         if (player != null) hbScript.SetPlayer(player);
@@ -225,6 +227,7 @@ public class Tabua : MonoBehaviour
         buildingHotDog = false;
         topBread = null;
     }
+
 
     private void CompleteHotDog()
     {
