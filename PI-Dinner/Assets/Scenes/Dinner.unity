@@ -34773,7 +34773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.033633
+      value: -20.033634
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalPosition.y
@@ -34781,7 +34781,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.202013
+      value: -15.07
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       propertyPath: m_LocalRotation.w
@@ -43198,7 +43198,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384740, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: maxLookAngle
-      value: 70
+      value: 73
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384740, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: crosshairImage
@@ -47851,7 +47851,7 @@ MonoBehaviour:
   zoomFOV: 33
   zoomSpeed: 23
   destinationPoint: {fileID: 1148510363}
-  walkSpeed: 1.5
+  walkSpeed: 1.41
   typingAudio: {fileID: 1760055404}
 --- !u!114 &1760055402
 MonoBehaviour:
@@ -52178,11 +52178,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Distancia
   player: {fileID: 583417244}
+  player2: {fileID: 1096095980}
   targetPoint: {fileID: 543450651818902080}
   fadeImage: {fileID: 1565884527}
   startFadeDistance: 30
   maxFadeDistance: 34.2
   maxDarkness: 0.921
+  moveSpeed: 4.2
+  stopDistance: 18
+  rotationSpeed: 2.1
 --- !u!4 &1910962873
 Transform:
   m_ObjectHideFlags: 0
