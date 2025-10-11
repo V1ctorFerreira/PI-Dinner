@@ -62415,9 +62415,9 @@ MonoBehaviour:
   alfaceRotation: {x: -180, y: 0, z: 0}
   paoHotDogRotation: {x: -90, y: 0, z: 90}
   salsichaRotation: {x: -90, y: 0, z: 0}
-  maxLettuce: 4
-  maxMeat: 3
-  maxCheese: 4
+  maxLettuce: 2
+  maxMeat: 2
+  maxCheese: 2
 --- !u!1 &8513859189047830774
 GameObject:
   m_ObjectHideFlags: 0

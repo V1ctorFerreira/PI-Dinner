@@ -183,6 +183,8 @@ public class Tabua : MonoBehaviour
 
     private void CompleteHamburguer()
     {
+        
+        ingredients.RemoveAll(i => i == null);
         if (ingredients.Count == 0) return;
 
         GameObject hamburguer = new GameObject("HamburguerPronto");
@@ -190,34 +192,63 @@ public class Tabua : MonoBehaviour
         hamburguer.transform.position = basePoint.position;
         hamburguer.transform.rotation = Quaternion.identity;
 
+       
         foreach (var ingredient in ingredients)
         {
             ingredient.transform.SetParent(hamburguer.transform, true);
-            if (ingredient.TryGetComponent<Collider>(out var col)) col.enabled = false;
-            if (ingredient.TryGetComponent<Rigidbody>(out var rb)) Destroy(rb);
+
+            if (ingredient.TryGetComponent<Collider>(out var col))
+                col.enabled = false;
+
+           
+            if (ingredient.TryGetComponent<Rigidbody>(out var rb))
+                Destroy(rb);
         }
 
+       
         var hbScript = hamburguer.AddComponent<Hamburguer>();
-        if (player != null) hbScript.SetPlayer(player);
+        if (player != null)
+            hbScript.SetPlayer(player);
 
+       
         var sphere = hamburguer.AddComponent<SphereCollider>();
-        Bounds bounds = new Bounds(ingredients[0].transform.position, Vector3.zero);
+        Bounds bounds = new Bounds(Vector3.zero, Vector3.zero);
+        bool firstBoundsSet = false;
         foreach (var ing in ingredients)
-            if (ing.TryGetComponent<Renderer>(out var rend))
-                bounds.Encapsulate(rend.bounds);
+        {
+            if (ing != null && ing.TryGetComponent<Renderer>(out var rend))
+            {
+                if (!firstBoundsSet)
+                {
+                    bounds = new Bounds(rend.bounds.center, rend.bounds.size);
+                    firstBoundsSet = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(rend.bounds);
+                }
+            }
+        }
         sphere.center = hamburguer.transform.InverseTransformPoint(bounds.center);
         sphere.radius = Mathf.Max(bounds.extents.x, bounds.extents.y, bounds.extents.z);
 
-        var rbHamburguer = hamburguer.AddComponent<Rigidbody>();
-        rbHamburguer.isKinematic = true;
-        rbHamburguer.useGravity = false;
+        
+        Rigidbody rbHamburguer = hamburguer.GetComponent<Rigidbody>();
+        if (rbHamburguer == null)
+        {
+            rbHamburguer = hamburguer.AddComponent<Rigidbody>();
+            rbHamburguer.isKinematic = true;
+            rbHamburguer.useGravity = false;
+        }
 
+       
         var outline = hamburguer.AddComponent<Outline>();
         outline.OutlineMode = Outline.Mode.OutlineAll;
         outline.OutlineColor = Color.white;
         outline.OutlineWidth = 10f;
         outline.enabled = false;
 
+       
         Destroy(hamburguerPreview);
         hamburguerPreview = null;
         ingredients.Clear();
@@ -229,8 +260,11 @@ public class Tabua : MonoBehaviour
     }
 
 
+
     private void CompleteHotDog()
     {
+       
+        ingredients.RemoveAll(i => i == null);
         if (ingredients.Count == 0) return;
 
         GameObject hotdog = new GameObject("HotDogPronto");
@@ -238,27 +272,57 @@ public class Tabua : MonoBehaviour
         hotdog.transform.position = ingredients[0].transform.position;
         hotdog.transform.rotation = Quaternion.identity;
 
+ 
         foreach (var ingredient in ingredients)
+        {
             ingredient.transform.SetParent(hotdog.transform, true);
 
+           
+            if (ingredient.TryGetComponent<Rigidbody>(out var rb))
+                Destroy(rb);
+
+           
+            if (ingredient.TryGetComponent<Collider>(out var col))
+                col.enabled = false;
+        }
+
+     
         var hdScript = hotdog.AddComponent<CachorroQuente>();
-        if (player != null) hdScript.SetPlayer(player);
+        if (player != null)
+            hdScript.SetPlayer(player);
 
-        var box = hotdog.AddComponent<BoxCollider>();
-        box.size = new Vector3(0.09f, 0.15f, 0.19f);
+       
+        var box = hotdog.GetComponent<BoxCollider>();
+        if (box == null)
+        {
+            box = hotdog.AddComponent<BoxCollider>();
+            box.size = new Vector3(0.09f, 0.15f, 0.19f);
+        }
 
-        var rbHotDog = hotdog.AddComponent<Rigidbody>();
-        rbHotDog.isKinematic = false;
+       
+        Rigidbody rbHotDog = hotdog.GetComponent<Rigidbody>();
+        if (rbHotDog == null)
+        {
+            rbHotDog = hotdog.AddComponent<Rigidbody>();
+            rbHotDog.isKinematic = false;
+        }
 
-        var outline = hotdog.AddComponent<Outline>();
-        outline.OutlineMode = Outline.Mode.OutlineAll;
-        outline.OutlineColor = Color.white;
-        outline.OutlineWidth = 10f;
-        outline.enabled = false;
-                
+    
+        var outline = hotdog.GetComponent<Outline>();
+        if (outline == null)
+        {
+            outline = hotdog.AddComponent<Outline>();
+            outline.OutlineMode = Outline.Mode.OutlineAll;
+            outline.OutlineColor = Color.white;
+            outline.OutlineWidth = 10f;
+            outline.enabled = false;
+        }
+
+        
         ingredients.Clear();
         buildingHotDog = false;
         Destroy(hamburguerPreview);
         hamburguerPreview = null;
     }
+
 }
