@@ -4,10 +4,12 @@ using UnityEngine;
 
 public class Tabua : MonoBehaviour
 {
+    [Header("Tabua")]
     [SerializeField] private Transform basePoint;
     [SerializeField] private float ingredientHeight = 0.025f;
     [SerializeField] private PlayerPegar player;
 
+    [Header("Rotações dos Ingredientes")]
     [SerializeField] private Vector3 paoHamburguerRotation;
     [SerializeField] private Vector3 carneRotation;
     [SerializeField] private Vector3 queijoRotation;
@@ -15,6 +17,7 @@ public class Tabua : MonoBehaviour
     [SerializeField] private Vector3 paoHotDogRotation;
     [SerializeField] private Vector3 salsichaRotation;
 
+    [Header("Limites de Ingredientes")]
     [SerializeField] private int maxLettuce = 4;
     [SerializeField] private int maxMeat = 3;
     [SerializeField] private int maxCheese = 4;
@@ -25,6 +28,13 @@ public class Tabua : MonoBehaviour
     private int cheeseCount = 0;
     private bool buildingHotDog = false;
     private GameObject hamburguerPreview;
+
+  
+    private Transform topBread;
+    private Transform bottomBread;
+    private Vector3 topBreadClosedPos;
+    private Vector3 topBreadOpenPos;
+    private bool isBreadOpen = false;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -45,6 +55,7 @@ public class Tabua : MonoBehaviour
             {
                 canAdd = true;
                 rotation = paoHamburguerRotation;
+                SetupHamburguerBread(bread);
             }
         }
         else if (other.CompareTag("Carne") && meatCount < maxMeat)
@@ -105,12 +116,63 @@ public class Tabua : MonoBehaviour
         ingredient.transform.localRotation = Quaternion.Euler(rotation);
     }
 
+    private void SetupHamburguerBread(Pao bread)
+    {
+        
+        topBread = bread.transform.Find("Topo");
+        bottomBread = bread.transform.Find("Base");
+
+        if (topBread == null || bottomBread == null)
+        {
+           
+            return;
+        }
+
+       
+        topBreadClosedPos = topBread.localPosition;
+        topBreadOpenPos = topBreadClosedPos + new Vector3(1.6f, 0f, 0f); 
+
+      
+        StartCoroutine(MoveBreadTop(topBreadClosedPos, topBreadOpenPos, 0.5f));
+        isBreadOpen = true;
+
+       
+        var click = topBread.gameObject.AddComponent<PaoTopoClick>();
+        click.Setup(this);
+    }
+
+    public void FecharHamburguer()
+    {
+        if (topBread == null || !isBreadOpen) return;
+
+        StartCoroutine(MoveBreadTop(topBread.localPosition, topBreadClosedPos, 0.5f));
+        isBreadOpen = false;
+
+       
+        StartCoroutine(FinishAfterDelay(0.6f));
+    }
+
+    private IEnumerator MoveBreadTop(Vector3 from, Vector3 to, float duration)
+    {
+        float t = 0f;
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            if (topBread != null)
+                topBread.localPosition = Vector3.Lerp(from, to, t / duration);
+            yield return null;
+        }
+        if (topBread != null)
+            topBread.localPosition = to;
+    }
+
     private void TryCompleteHamburguer()
     {
         bool temPao = ingredients.Exists(i => i.GetComponent<Pao>() != null && i.GetComponent<Pao>().GetTipo() == Pao.BreadType.Hamburguer);
         bool temIngrediente = ingredients.Exists(i => !i.CompareTag("Pao"));
 
-        if (temPao && temIngrediente) StartCoroutine(FinishAfterDelay(0.5f));
+        if (temPao && temIngrediente && !isBreadOpen)
+            StartCoroutine(FinishAfterDelay(0.5f));
     }
 
     private IEnumerator FinishAfterDelay(float delay)
@@ -124,11 +186,14 @@ public class Tabua : MonoBehaviour
         if (ingredients.Count == 0) return;
 
         GameObject hamburguer = new GameObject("HamburguerPronto");
+        hamburguer.layer = LayerMask.NameToLayer("HeldItem");
         hamburguer.transform.position = basePoint.position;
         hamburguer.transform.rotation = Quaternion.identity;
 
         foreach (var ingredient in ingredients)
             ingredient.transform.SetParent(hamburguer.transform, true);
+           
+
 
         var hbScript = hamburguer.AddComponent<Hamburguer>();
         if (player != null) hbScript.SetPlayer(player);
@@ -142,7 +207,8 @@ public class Tabua : MonoBehaviour
         sphere.radius = Mathf.Max(bounds.extents.x, bounds.extents.y, bounds.extents.z);
 
         var rbHamburguer = hamburguer.AddComponent<Rigidbody>();
-        rbHamburguer.isKinematic = false;
+        rbHamburguer.isKinematic = true;
+        rbHamburguer.useGravity = false;
 
         var outline = hamburguer.AddComponent<Outline>();
         outline.OutlineMode = Outline.Mode.OutlineAll;
@@ -157,6 +223,7 @@ public class Tabua : MonoBehaviour
         meatCount = 0;
         cheeseCount = 0;
         buildingHotDog = false;
+        topBread = null;
     }
 
     private void CompleteHotDog()
@@ -164,6 +231,7 @@ public class Tabua : MonoBehaviour
         if (ingredients.Count == 0) return;
 
         GameObject hotdog = new GameObject("HotDogPronto");
+        hotdog.layer = LayerMask.NameToLayer("HeldItem");
         hotdog.transform.position = ingredients[0].transform.position;
         hotdog.transform.rotation = Quaternion.identity;
 
@@ -174,11 +242,6 @@ public class Tabua : MonoBehaviour
         if (player != null) hdScript.SetPlayer(player);
 
         var box = hotdog.AddComponent<BoxCollider>();
-        Bounds bounds = new Bounds(ingredients[0].transform.position, Vector3.zero);
-        foreach (var ing in ingredients)
-            if (ing.TryGetComponent<Renderer>(out var rend))
-                bounds.Encapsulate(rend.bounds);
-        box.center = hotdog.transform.InverseTransformPoint(bounds.center);
         box.size = new Vector3(0.09f, 0.15f, 0.19f);
 
         var rbHotDog = hotdog.AddComponent<Rigidbody>();
@@ -189,7 +252,7 @@ public class Tabua : MonoBehaviour
         outline.OutlineColor = Color.white;
         outline.OutlineWidth = 10f;
         outline.enabled = false;
-
+                
         ingredients.Clear();
         buildingHotDog = false;
         Destroy(hamburguerPreview);
