@@ -2,20 +2,26 @@ using UnityEngine;
 
 public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
 {
-    public enum State { Raw, Cooked, Burned }
+    public enum State { Raw, Cooked, Burned, Spoiled }
     public State CurrentState = State.Raw;
 
     [Header("Player pegar")]
     [SerializeField] private PlayerPegar player;
 
-    [Header("Materiais da salsicha")]
+    [Header("Materiais")]
     [SerializeField] private Material rawMaterial;
     [SerializeField] private Material cookedMaterial;
     [SerializeField] private Material burnedMaterial;
 
+    [Header("Estragar Salsicha")]
+    [SerializeField] private float timeToSpoil = 15f;
+    [SerializeField] private ParticleSystem spoiledParticlesPrefab;
+    private float spoilTimer = 0f;
+    private bool onGrill = false;
+    private ParticleSystem spoiledParticleInstance;
+
     private MeshRenderer meshRenderer;
     private Rigidbody rb;
-
     public bool IsHeld { get; private set; }
 
     private void Awake()
@@ -25,19 +31,42 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
         UpdateMaterial();
     }
 
-    private void UpdateMaterial()
+    private void Update()
     {
-        switch (CurrentState)
+        if (!onGrill && CurrentState == State.Raw)
         {
-            case State.Raw:
-                meshRenderer.material = rawMaterial;
-                break;
-            case State.Cooked:
-                meshRenderer.material = cookedMaterial;
-                break;
-            case State.Burned:
-                meshRenderer.material = burnedMaterial;
-                break;
+            spoilTimer += Time.deltaTime;
+            if (spoilTimer >= timeToSpoil)
+                Spoil();
+        }
+
+      
+        if (spoiledParticleInstance != null)
+            spoiledParticleInstance.transform.position = transform.position + Vector3.up * 0.05f;
+    }
+
+    public void EnterGrill()
+    {
+        onGrill = true;
+
+        if (CurrentState != State.Spoiled)
+            spoilTimer = 0f;
+    }
+
+    public void ExitGrill()
+    {
+        onGrill = false;
+    }
+
+    private void Spoil()
+    {
+        if (CurrentState == State.Spoiled) return;
+
+        CurrentState = State.Spoiled;
+        if (spoiledParticlesPrefab != null && spoiledParticleInstance == null)
+        {
+            spoiledParticleInstance = Instantiate(spoiledParticlesPrefab, transform.position + Vector3.up * 0.05f, Quaternion.identity);
+            spoiledParticleInstance.Play();
         }
     }
 
@@ -59,18 +88,25 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
         }
     }
 
+    private void UpdateMaterial()
+    {
+        switch (CurrentState)
+        {
+            case State.Raw: meshRenderer.material = rawMaterial; break;
+            case State.Cooked: meshRenderer.material = cookedMaterial; break;
+            case State.Burned: meshRenderer.material = burnedMaterial; break;
+            case State.Spoiled: break; 
+        }
+    }
+
     public void SetHeld(bool held)
     {
         IsHeld = held;
+        rb.isKinematic = held;
         if (held)
         {
-            rb.isKinematic = true;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
-        }
-        else
-        {
-            rb.isKinematic = false;
         }
     }
 
@@ -86,14 +122,11 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
     {
         switch (CurrentState)
         {
-            case State.Raw:
-                return "Salsicha Crua";
-            case State.Cooked:
-                return "Salsicha Grelhada";
-            case State.Burned:
-                return "Salsicha Queimada";
-            default:
-                return "Salsicha";
+            case State.Raw: return "Salsicha Crua";
+            case State.Cooked: return "Salsicha Grelhada";
+            case State.Burned: return "Salsicha Queimada";
+            case State.Spoiled: return "Salsicha Estragada";
+            default: return "Salsicha";
         }
     }
 }

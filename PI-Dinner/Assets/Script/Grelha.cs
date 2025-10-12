@@ -8,7 +8,7 @@ public class Grelha : MonoBehaviour, IInteragivel
     [SerializeField] private float timeToCook = 5f;
     [SerializeField] private float timeToBurn = 10f;
 
-    [Header("Partícula de fumaça")]
+    [Header("Partículas")]
     [SerializeField] private ParticleSystem smokeParticlePrefab;
 
     [Header("Som Assando")]
@@ -25,7 +25,7 @@ public class Grelha : MonoBehaviour, IInteragivel
 
     private void Awake()
     {
-        audioSource = gameObject.GetComponent<AudioSource>();
+        audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
             audioSource = gameObject.AddComponent<AudioSource>();
 
@@ -42,6 +42,7 @@ public class Grelha : MonoBehaviour, IInteragivel
             return;
         }
 
+        
         for (int i = 0; i < meats.Count; i++)
         {
             timers[i] += Time.deltaTime;
@@ -60,7 +61,7 @@ public class Grelha : MonoBehaviour, IInteragivel
                     audioSource.PlayOneShot(cookingSound);
             }
 
-            if (state == CarneFatiada.State.Burned)
+            if (state == CarneFatiada.State.Burned || state == CarneFatiada.State.Spoiled)
             {
                 if (smokeParticles[i].isPlaying)
                     smokeParticles[i].Stop();
@@ -78,6 +79,7 @@ public class Grelha : MonoBehaviour, IInteragivel
             }
         }
 
+        
         for (int i = 0; i < sausages.Count; i++)
         {
             sausageTimers[i] += Time.deltaTime;
@@ -96,7 +98,7 @@ public class Grelha : MonoBehaviour, IInteragivel
                     audioSource.PlayOneShot(cookingSound);
             }
 
-            if (state == Salsicha.State.Burned)
+            if (state == Salsicha.State.Burned || state == Salsicha.State.Spoiled)
             {
                 if (sausageSmoke[i].isPlaying)
                     sausageSmoke[i].Stop();
@@ -118,25 +120,17 @@ public class Grelha : MonoBehaviour, IInteragivel
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.TryGetComponent(out CarneFatiada carne))
-        {
             PlaceMeat(carne);
-        }
         else if (collision.gameObject.TryGetComponent(out Salsicha salsicha))
-        {
             PlaceSausage(salsicha);
-        }
     }
 
     private void OnCollisionExit(Collision collision)
     {
         if (collision.gameObject.TryGetComponent(out CarneFatiada carne))
-        {
             RemoveMeat(carne);
-        }
         else if (collision.gameObject.TryGetComponent(out Salsicha salsicha))
-        {
             RemoveSausage(salsicha);
-        }
     }
 
     private void PlaceMeat(CarneFatiada meat)
@@ -144,13 +138,11 @@ public class Grelha : MonoBehaviour, IInteragivel
         if (!meats.Contains(meat))
         {
             meats.Add(meat);
+            meat.EnterGrill(); 
             ParticleSystem smoke = smokeParticlePrefab != null ? Instantiate(smokeParticlePrefab) : null;
             if (smoke != null) smoke.Stop();
             smokeParticles.Add(smoke);
             timers.Add(0f);
-
-            if (cookingSound != null && !audioSource.isPlaying)
-                audioSource.Play();
         }
     }
 
@@ -159,16 +151,13 @@ public class Grelha : MonoBehaviour, IInteragivel
         int index = meats.IndexOf(meat);
         if (index >= 0)
         {
-            if (smokeParticles[index] != null && smokeParticles[index].isPlaying)
+            meat.ExitGrill();
+            if (smokeParticles[index] != null)
                 smokeParticles[index].Stop();
-
             meats.RemoveAt(index);
             smokeParticles.RemoveAt(index);
             timers.RemoveAt(index);
         }
-
-        if (meats.Count == 0 && sausages.Count == 0 && audioSource.isPlaying)
-            audioSource.Stop();
     }
 
     private void PlaceSausage(Salsicha salsicha)
@@ -176,13 +165,11 @@ public class Grelha : MonoBehaviour, IInteragivel
         if (!sausages.Contains(salsicha))
         {
             sausages.Add(salsicha);
+            salsicha.EnterGrill();
             sausageTimers.Add(0f);
             ParticleSystem smoke = smokeParticlePrefab != null ? Instantiate(smokeParticlePrefab) : null;
             if (smoke != null) smoke.Stop();
             sausageSmoke.Add(smoke);
-
-            if (cookingSound != null && !audioSource.isPlaying)
-                audioSource.Play();
         }
     }
 
@@ -191,22 +178,16 @@ public class Grelha : MonoBehaviour, IInteragivel
         int index = sausages.IndexOf(salsicha);
         if (index >= 0)
         {
+            salsicha.ExitGrill();
             if (sausageSmoke[index] != null)
                 sausageSmoke[index].Stop();
-
             sausages.RemoveAt(index);
             sausageSmoke.RemoveAt(index);
             sausageTimers.RemoveAt(index);
         }
-
-        if (meats.Count == 0 && sausages.Count == 0 && audioSource.isPlaying)
-            audioSource.Stop();
     }
 
     public void Interact() { }
 
-    public string GetInteractionText()
-    {
-        return "Grelha";
-    }
+    public string GetInteractionText() => "Grelha";
 }
