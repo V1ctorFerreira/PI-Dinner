@@ -93,7 +93,7 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         if (!IsHeld && wasThrown && !stuck)
         {
             if (collision.gameObject == player.gameObject) return;
-            if (collision.gameObject.GetComponent<InTray>() != null) return;
+           
 
             if (collision.gameObject.TryGetComponent<CarneBurguer>(out _) ||
                 collision.gameObject.TryGetComponent<Alface>(out _) ||

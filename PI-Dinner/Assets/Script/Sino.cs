@@ -6,10 +6,6 @@ public class Sino : MonoBehaviour, IInteragivel
     [Header("Tremida")]
     [SerializeField] private float amplitude = 30f;
     [SerializeField] private float duracao = 1f;
-
-    [Header("Bandeja")]
-    [SerializeField] private Bandeja bandeja;
-
     [Header("Som do Sino")]
     [SerializeField] private AudioClip sinoSom;
     private AudioSource audioSource;
@@ -44,10 +40,7 @@ public class Sino : MonoBehaviour, IInteragivel
 
             StartCoroutine(Tremor());
 
-            if (bandeja != null)
-            {
-                bandeja.ClearTray();
-            }
+           
         }
     }
 

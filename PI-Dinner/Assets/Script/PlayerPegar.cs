@@ -106,8 +106,7 @@ public class PlayerPegar : MonoBehaviour
     {
         if (heldItem == null) return;
 
-        if (heldItem is InTray inTray)
-            inTray.bandeja.LiberarSlot(inTray.slotIndex);
+      
 
         heldItem.SetHeld(false);
 
@@ -142,8 +141,7 @@ public class PlayerPegar : MonoBehaviour
     {
         if (heldItem == null) return;
 
-        if (heldItem is InTray inTray)
-            inTray.bandeja.LiberarSlot(inTray.slotIndex);
+       
 
         heldItem.SetHeld(false);
 

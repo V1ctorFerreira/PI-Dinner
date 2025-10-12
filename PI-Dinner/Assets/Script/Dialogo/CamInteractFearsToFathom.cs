@@ -32,6 +32,8 @@ public class NPCInteractTMP : MonoBehaviour
     [SerializeField] float walkSpeed = 2f;
     [Header("Som Escrita")]
     [SerializeField] AudioSource typingAudio;
+    [Header("Sino para tocar quando chegar")]
+    [SerializeField] private Sino sino;
 
     private bool canInteract = true;
     private int talkCount = 0;
@@ -93,8 +95,14 @@ public class NPCInteractTMP : MonoBehaviour
             targetDir.y = 0;
             if (targetDir != Vector3.zero)
                 transform.rotation = Quaternion.LookRotation(targetDir);
+
+            if (sino != null)
+            {
+                sino.Interact();
+            }
         }
     }
+
 
     IEnumerator StartDialogue()
     {
