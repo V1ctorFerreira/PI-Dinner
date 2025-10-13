@@ -7,8 +7,11 @@ public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
 
     [Header("Carne Crua")]
     [SerializeField] private GameObject meatSlicePrefab;
-    [Header("Quantas carne crua que vai aparecer")]
-    [Header("Força pra dar um pulinho ao fatiar")]
+
+    [Header("Particula  carne estragada")]
+    [SerializeField] private ParticleSystem spoiledParticlesPrefab;
+
+    [Header("Corte")]
     [SerializeField] private int sliceCount = 2;
     [SerializeField] private float initialForce = 1f;
 
@@ -26,24 +29,21 @@ public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
     public void SetHeld(bool held)
     {
         IsHeld = held;
-       
         rb.isKinematic = held;
     }
 
     private void LateUpdate()
     {
         if (IsHeld)
-        {
-            
             transform.rotation = Quaternion.Euler(heldRotation);
-        }
     }
 
     public Rigidbody GetRigidbody() => rb;
 
     public void Interact()
     {
-        if (player != null) player.TryPickUp(this);
+        if (player != null)
+            player.TryPickUp(this);
     }
 
     public string GetInteractionText() => "Carne Embalada";
@@ -56,8 +56,10 @@ public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
 
     private void CutMeat(Vector3 impactPoint, Vector3 impactNormal)
     {
+        
         gameObject.SetActive(false);
 
+       
         for (int i = 0; i < sliceCount; i++)
         {
             Vector3 spawnPos = impactPoint + Random.insideUnitSphere * 0.05f;
@@ -65,9 +67,19 @@ public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
 
             GameObject slice = Instantiate(meatSlicePrefab, spawnPos, spawnRot);
 
-            
+            if (slice.TryGetComponent(out CarneFatiada carneFatiada))
+            {
+                
+                carneFatiada.ResetCarneEstado();
 
-            if (slice.TryGetComponent<Rigidbody>(out Rigidbody sliceRb))
+               
+                carneFatiada.InjectPlayer(player);
+
+             
+                carneFatiada.SetSpoiledParticlePrefab(spoiledParticlesPrefab);
+            }
+
+            if (slice.TryGetComponent(out Rigidbody sliceRb))
             {
                 sliceRb.AddForce(
                     impactNormal * initialForce + Random.insideUnitSphere * (initialForce * 0.3f),
@@ -76,6 +88,7 @@ public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
             }
         }
 
+        
         Destroy(gameObject, 0.1f);
     }
 }

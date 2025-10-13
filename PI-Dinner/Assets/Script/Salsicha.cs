@@ -33,6 +33,7 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
 
     private void Update()
     {
+        
         if (!onGrill && CurrentState == State.Raw)
         {
             spoilTimer += Time.deltaTime;
@@ -40,7 +41,7 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
                 Spoil();
         }
 
-      
+       
         if (spoiledParticleInstance != null)
             spoiledParticleInstance.transform.position = transform.position + Vector3.up * 0.05f;
     }
@@ -48,21 +49,19 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
     public void EnterGrill()
     {
         onGrill = true;
-
         if (CurrentState != State.Spoiled)
             spoilTimer = 0f;
     }
 
-    public void ExitGrill()
-    {
-        onGrill = false;
-    }
+    public void ExitGrill() => onGrill = false;
 
     private void Spoil()
     {
         if (CurrentState == State.Spoiled) return;
 
         CurrentState = State.Spoiled;
+        UpdateMaterial();
+
         if (spoiledParticlesPrefab != null && spoiledParticleInstance == null)
         {
             spoiledParticleInstance = Instantiate(spoiledParticlesPrefab, transform.position + Vector3.up * 0.05f, Quaternion.identity);
@@ -95,7 +94,7 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
             case State.Raw: meshRenderer.material = rawMaterial; break;
             case State.Cooked: meshRenderer.material = cookedMaterial; break;
             case State.Burned: meshRenderer.material = burnedMaterial; break;
-            case State.Spoiled: break; 
+            case State.Spoiled: break;
         }
     }
 
@@ -120,13 +119,20 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
 
     public string GetInteractionText()
     {
-        switch (CurrentState)
+        return CurrentState switch
         {
-            case State.Raw: return "Salsicha Crua";
-            case State.Cooked: return "Salsicha Grelhada";
-            case State.Burned: return "Salsicha Queimada";
-            case State.Spoiled: return "Salsicha Estragada";
-            default: return "Salsicha";
-        }
+            State.Raw => "Salsicha Crua",
+            State.Cooked => "Salsicha Grelhada",
+            State.Burned => "Salsicha Queimada",
+            State.Spoiled => "Salsicha Estragada",
+            _ => "Salsicha"
+        };
     }
+
+  
+    public void InjectPlayer(PlayerPegar playerRef) => player = playerRef;
+    public void SetSpoiledParticlePrefab(ParticleSystem prefab) => spoiledParticlesPrefab = prefab;
+
+  
+    public void ResetSpoilTimer() => spoilTimer = 0f;
 }

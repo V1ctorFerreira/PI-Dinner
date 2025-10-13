@@ -8,7 +8,7 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
     [Header("Player Pegar")]
     [SerializeField] private PlayerPegar player;
 
-    [Header("Mesh das carnes")]
+    [Header("Meshes e Materiais")]
     [SerializeField] private Mesh rawMesh;
     [SerializeField] private Mesh cookedMesh;
     [SerializeField] private Mesh burnedMesh;
@@ -17,6 +17,7 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
     [Header("Estragar Carne")]
     [SerializeField] private float timeToSpoil = 15f;
     [SerializeField] private ParticleSystem spoiledParticlesPrefab;
+
     private float spoilTimer = 0f;
     private bool onGrill = false;
     private ParticleSystem spoiledParticleInstance;
@@ -39,6 +40,7 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
 
     private void Update()
     {
+       
         if (!onGrill && CurrentState == State.Raw)
         {
             spoilTimer += Time.deltaTime;
@@ -46,7 +48,7 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
                 Spoil();
         }
 
-     
+       
         if (spoiledParticleInstance != null)
             spoiledParticleInstance.transform.position = transform.position + Vector3.up * 0.05f;
     }
@@ -54,25 +56,25 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
     public void EnterGrill()
     {
         onGrill = true;
-
-       
         if (CurrentState != State.Spoiled)
             spoilTimer = 0f;
     }
 
-    public void ExitGrill()
-    {
-        onGrill = false;
-    }
+    public void ExitGrill() => onGrill = false;
 
     private void Spoil()
     {
         if (CurrentState == State.Spoiled) return;
 
         CurrentState = State.Spoiled;
+
         if (spoiledParticlesPrefab != null && spoiledParticleInstance == null)
         {
-            spoiledParticleInstance = Instantiate(spoiledParticlesPrefab, transform.position + Vector3.up * 0.05f, Quaternion.identity);
+            spoiledParticleInstance = Instantiate(
+                spoiledParticlesPrefab,
+                transform.position + Vector3.up * 0.05f,
+                Quaternion.identity
+            );
             spoiledParticleInstance.Play();
         }
     }
@@ -103,24 +105,53 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
                 if (rawMesh != null) meshFilter.mesh = rawMesh;
                 meshRenderer.material = originalMaterial;
                 break;
+
             case State.Cooked:
                 if (cookedMesh != null) meshFilter.mesh = cookedMesh;
                 meshRenderer.material = originalMaterial;
                 break;
+
             case State.Burned:
                 if (burnedMesh != null) meshFilter.mesh = burnedMesh;
                 if (burnedMaterial != null) meshRenderer.material = burnedMaterial;
                 break;
+
             case State.Spoiled:
                
                 break;
         }
     }
 
+
+
+    public void ResetCarneEstado()
+    {
+        CurrentState = State.Raw;
+        spoilTimer = 0f;
+        onGrill = false;
+        UpdateMesh();
+
+        if (spoiledParticleInstance != null)
+            Destroy(spoiledParticleInstance.gameObject);
+    }
+
+    public void InjectPlayer(PlayerPegar playerRef)
+    {
+        player = playerRef;
+    }
+
+    public void SetSpoiledParticlePrefab(ParticleSystem prefab)
+    {
+        spoiledParticlesPrefab = prefab;
+    }
+
+    
+
     public void SetHeld(bool held)
     {
         IsHeld = held;
         rb.isKinematic = held;
+
         if (held)
         {
             rb.linearVelocity = Vector3.zero;
@@ -132,18 +163,19 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
 
     public void Interact()
     {
-        if (player != null) player.TryPickUp(this);
+        if (player != null)
+            player.TryPickUp(this);
     }
 
     public string GetInteractionText()
     {
-        switch (CurrentState)
+        return CurrentState switch
         {
-            case State.Raw: return "Carne Crua";
-            case State.Cooked: return "Carne Grelhada";
-            case State.Burned: return "Carne Queimada";
-            case State.Spoiled: return "Carne Estragada";
-            default: return "Carne";
-        }
+            State.Raw => "Carne Crua",
+            State.Cooked => "Carne Grelhada",
+            State.Burned => "Carne Queimada",
+            State.Spoiled => "Carne Estragada",
+            _ => "Carne"
+        };
     }
 }

@@ -8,6 +8,9 @@ public class SalsichaPacote : MonoBehaviour, IPegavel, IInteragivel
     [Header("Salsicha crua")]
     [SerializeField] private GameObject sausagePrefab;
 
+    [Header("Particula  Estragar")]
+    [SerializeField] private ParticleSystem spoiledParticlesPrefab;
+
     [Header("Quantidade de salsichas que vai sair ao cortar")]
     [SerializeField] private int sliceCount = 3;
 
@@ -41,7 +44,8 @@ public class SalsichaPacote : MonoBehaviour, IPegavel, IInteragivel
 
     public void Interact()
     {
-        if (player != null) player.TryPickUp(this);
+        if (player != null)
+            player.TryPickUp(this);
     }
 
     public string GetInteractionText() => "Salsicha Embalada";
@@ -62,6 +66,14 @@ public class SalsichaPacote : MonoBehaviour, IPegavel, IInteragivel
             Quaternion spawnRot = Random.rotation;
 
             GameObject slice = Instantiate(sausagePrefab, spawnPos, spawnRot);
+
+           
+            if (slice.TryGetComponent<Salsicha>(out Salsicha sausage))
+            {
+                sausage.InjectPlayer(player);
+                sausage.SetSpoiledParticlePrefab(spoiledParticlesPrefab);
+                sausage.ResetSpoilTimer();
+            }
 
             if (slice.TryGetComponent<Rigidbody>(out Rigidbody sliceRb))
             {
