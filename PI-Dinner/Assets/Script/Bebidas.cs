@@ -13,6 +13,11 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
     [Header("Partícula vidro quebrado")]
     [SerializeField] private ParticleSystem brokenGlass;
 
+    [Header("Áudio ao cair")]
+    [SerializeField] private AudioClip somRefrigerante;
+    [SerializeField] private AudioClip somAgua;
+    [SerializeField] private AudioClip somCerveja;
+
     private Rigidbody rb;
     public bool IsHeld { get; private set; }
 
@@ -24,7 +29,6 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
     public void SetHeld(bool held)
     {
         IsHeld = held;
-
         rb.isKinematic = held;
     }
 
@@ -32,7 +36,6 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
     {
         if (IsHeld)
         {
-           
             transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
         }
     }
@@ -58,29 +61,47 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
 
     private void OnCollisionEnter(Collision collision)
     {
-       
-        if (type == TypeDrink.Cerveja && !IsHeld)
+        if (!IsHeld && collision.gameObject.CompareTag("Chao"))
         {
-            
-            if (collision.gameObject.CompareTag("Chao"))
+            PlaySound();
+
+            if (type == TypeDrink.Cerveja)
             {
-                Quebrar();
+                Broken();
             }
         }
     }
 
-    private void Quebrar()
+    private void PlaySound()
     {
-        
+        AudioClip clip = null;
+
+        switch (type)
+        {
+            case TypeDrink.Refrigerante: clip = somRefrigerante; break;
+            case TypeDrink.Agua: clip = somAgua; break;
+            case TypeDrink.Cerveja: clip = somCerveja; break;
+        }
+
+        if (clip != null)
+        {
+            
+            GameObject tempAudio = new GameObject("SomBebida");
+            tempAudio.transform.position = transform.position;
+            AudioSource a = tempAudio.AddComponent<AudioSource>();
+            a.PlayOneShot(clip);
+            Destroy(tempAudio, clip.length); 
+        }
+    }
+
+    private void Broken()
+    {
         if (brokenGlass != null)
         {
             ParticleSystem ps = Instantiate(brokenGlass, transform.position, Quaternion.identity);
-
-            
             Destroy(ps.gameObject, ps.main.duration + ps.main.startLifetime.constantMax);
         }
 
-      
         Destroy(gameObject);
     }
 }
