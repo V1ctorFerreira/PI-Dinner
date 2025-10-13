@@ -127,7 +127,7 @@ public class Tabua : MonoBehaviour
         if (topBread == null || bottomBread == null) return;
 
         topBreadClosedPos = topBread.localPosition;
-        topBreadOpenPos = topBreadClosedPos + new Vector3(1.6f, 0f, 0f);
+        topBreadOpenPos = topBreadClosedPos + new Vector3(3f, -0.32f, 0f);
 
         StartCoroutine(MoveBreadTop(topBreadClosedPos, topBreadOpenPos, 0.5f));
         isBreadOpen = true;

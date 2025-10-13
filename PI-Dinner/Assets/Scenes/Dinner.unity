@@ -7968,7 +7968,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: 0.25
+  anisotropy: -0.811
   scattering: 1
   radius: 0.2
 --- !u!1 &237668530
@@ -16362,7 +16362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: 0.25
+  anisotropy: -0.433
   scattering: 1
   radius: 0.2
 --- !u!1 &549304689
@@ -19108,7 +19108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: 0.25
+  anisotropy: -0.433
   scattering: 1
   radius: 0.2
 --- !u!1 &658776316
@@ -33178,7 +33178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: 0.25
+  anisotropy: -0.682
   scattering: 1
   radius: 0.2
 --- !u!114 &1229165916
@@ -45736,7 +45736,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Version: 4
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_LightLayerMask: 1
   m_RenderingLayers: 1
   m_CustomShadowLayers: 0
@@ -45765,7 +45765,7 @@ Light:
     m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.193
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -52418,7 +52418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: 0.25
+  anisotropy: -0.532
   scattering: 1
   radius: 0.2
 --- !u!1 &1910962871
@@ -52458,7 +52458,7 @@ MonoBehaviour:
   maxFadeDistance: 34.2
   maxDarkness: 0.921
   moveSpeed: 4.2
-  stopDistance: 18
+  stopDistance: 21
   rotationSpeed: 2.1
 --- !u!4 &1910962873
 Transform:
@@ -52956,7 +52956,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Version: 4
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 0
   m_LightLayerMask: 1
   m_RenderingLayers: 1
   m_CustomShadowLayers: 0
@@ -52982,10 +52982,10 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.495
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -54826,7 +54826,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: 0.25
+  anisotropy: -0.522
   scattering: 1
   radius: 0.2
 --- !u!1 &1988306606
