@@ -7969,7 +7969,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: -0.811
+  anisotropy: -0.11
   scattering: 1
   radius: 0.2
 --- !u!1 &237668530
@@ -33072,7 +33072,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: -0.682
+  anisotropy: -0.35
   scattering: 1
   radius: 0.2
 --- !u!114 &1229165916
@@ -52221,7 +52221,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: -0.532
+  anisotropy: -0.21
   scattering: 1
   radius: 0.2
 --- !u!1 &1910962871
@@ -52261,7 +52261,7 @@ MonoBehaviour:
   maxFadeDistance: 34.2
   maxDarkness: 0.921
   moveSpeed: 4.2
-  stopDistance: 21
+  stopDistance: 23
   rotationSpeed: 2.1
 --- !u!4 &1910962873
 Transform:
@@ -54629,7 +54629,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c8bca95f7c947b4db5fb152a0d693d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  anisotropy: -0.522
+  anisotropy: -0.03
   scattering: 1
   radius: 0.2
 --- !u!1 &1988306606
