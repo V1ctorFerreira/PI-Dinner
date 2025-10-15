@@ -50,14 +50,17 @@ public class Telefone : MonoBehaviour, IInteragivel
 
     public string GetInteractionText()
     {
-        return "Atender";
+      
+        if (hasAnswered)
+            return "Telefone";
+        else
+            return "Atender";
     }
 
     private IEnumerator AtenderTelefone()
     {
         canInteract = false;
 
-       
         string[] currentDialogue = (dialogueCount == 0) ? firstDialogue : secondDialogue;
 
         foreach (string line in currentDialogue)
@@ -76,18 +79,20 @@ public class Telefone : MonoBehaviour, IInteragivel
             if (typingAudio != null)
                 typingAudio.Stop();
 
-          
             yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
         }
 
         textDisplay.text = "";
         dialogueCount++;
 
-        
+      
         if (!hasAnswered && npcScript != null)
         {
             npcScript.enabled = true;
             hasAnswered = true;
+
+          
+            Crosshair.SetNormal();
         }
 
         canInteract = true;
