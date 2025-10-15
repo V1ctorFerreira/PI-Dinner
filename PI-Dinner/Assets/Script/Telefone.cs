@@ -17,8 +17,12 @@ public class Telefone : MonoBehaviour, IInteragivel
     [Header("Distância de interação")]
     [SerializeField] private float interactDistance = 3f;
 
-    [Header("Som de digitação")]
+    [Header("Sons")]
     [SerializeField] private AudioSource typingAudio;
+    [SerializeField] private AudioSource ringAudio; 
+
+    [Header("Tempo pra comecar tocar")]
+    [SerializeField] private float ringDelay = 5f; 
 
     [Header("Cliente")]
     [SerializeField] private NPCInteractTMP npcScript;
@@ -26,6 +30,7 @@ public class Telefone : MonoBehaviour, IInteragivel
     private bool canInteract = true;
     private bool hasAnswered = false;
     private int dialogueCount = 0;
+    private bool isRinging = false;
 
     private void Start()
     {
@@ -36,6 +41,21 @@ public class Telefone : MonoBehaviour, IInteragivel
 
         if (npcScript != null)
             npcScript.enabled = false;
+
+     
+        StartCoroutine(AutoRingTelefone());
+    }
+
+    private IEnumerator AutoRingTelefone()
+    {
+        yield return new WaitForSeconds(ringDelay);
+
+        if (ringAudio != null)
+        {
+            ringAudio.loop = true;  
+            ringAudio.Play();
+            isRinging = true;
+        }
     }
 
     public void Interact()
@@ -44,17 +64,20 @@ public class Telefone : MonoBehaviour, IInteragivel
 
         if (Vector3.Distance(player.position, transform.position) <= interactDistance)
         {
+            
+            if (isRinging && ringAudio != null)
+            {
+                ringAudio.Stop();
+                isRinging = false;
+            }
+
             StartCoroutine(AtenderTelefone());
         }
     }
 
     public string GetInteractionText()
     {
-      
-        if (hasAnswered)
-            return "Telefone";
-        else
-            return "Atender";
+        return hasAnswered ? "Telefone" : "Atender";
     }
 
     private IEnumerator AtenderTelefone()
@@ -79,19 +102,17 @@ public class Telefone : MonoBehaviour, IInteragivel
             if (typingAudio != null)
                 typingAudio.Stop();
 
+          
             yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
         }
 
         textDisplay.text = "";
         dialogueCount++;
 
-      
         if (!hasAnswered && npcScript != null)
         {
             npcScript.enabled = true;
             hasAnswered = true;
-
-          
             Crosshair.SetNormal();
         }
 
