@@ -29047,9 +29047,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: aef4a1e8a84cf7041a3d92d9f6cb6db9, type: 3}
+  m_Resource: {fileID: 8300000, guid: 1da436920c1a27247bd3fabfd65c04a6, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.743
+  m_Volume: 0.761
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -34831,7 +34831,7 @@ MonoBehaviour:
   timeToCook: 8
   timeToBurn: 23
   smokeParticlePrefab: {fileID: 1355830349}
-  cookingSound: {fileID: 8300000, guid: 9091a37befad67b419c5dfdccb7532f7, type: 3}
+  cookingSound: {fileID: 8300000, guid: b0df46cc306186346b1d8ab02b89bdb6, type: 3}
   player: {fileID: 583417244}
   maxHearingDistance: 3.3
   minVolume: 0.05
@@ -62769,7 +62769,7 @@ MonoBehaviour:
   interactDistance: 1.5
   typingAudio: {fileID: 2064186659}
   ringAudio: {fileID: 1060821477}
-  ringDelay: 18
+  ringDelay: 16
   npcScript: {fileID: 1760055401}
 --- !u!114 &5334037119862960450
 MonoBehaviour:
