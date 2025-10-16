@@ -15,6 +15,11 @@ public class Grelha : MonoBehaviour, IInteragivel
     [SerializeField] private AudioClip cookingSound;
     private AudioSource audioSource;
 
+    [Header("Som Distancia")]
+    [SerializeField] private Transform player;
+    [SerializeField] private float maxHearingDistance = 10f;
+    [SerializeField] private float minVolume = 0.05f;        
+
     private List<CarneFatiada> meats = new List<CarneFatiada>();
     private List<ParticleSystem> smokeParticles = new List<ParticleSystem>();
     private List<float> timers = new List<float>();
@@ -35,6 +40,8 @@ public class Grelha : MonoBehaviour, IInteragivel
 
     private void Update()
     {
+        AtualizarVolumeComDistancia();
+
         if (meats.Count == 0 && sausages.Count == 0)
         {
             if (audioSource.isPlaying)
@@ -42,7 +49,6 @@ public class Grelha : MonoBehaviour, IInteragivel
             return;
         }
 
-        
         for (int i = 0; i < meats.Count; i++)
         {
             timers[i] += Time.deltaTime;
@@ -58,7 +64,10 @@ public class Grelha : MonoBehaviour, IInteragivel
                     smokeParticles[i].Play();
 
                 if (!audioSource.isPlaying && cookingSound != null)
-                    audioSource.PlayOneShot(cookingSound);
+                {
+                    audioSource.clip = cookingSound;
+                    audioSource.Play();
+                }
             }
 
             if (state == CarneFatiada.State.Burned || state == CarneFatiada.State.Spoiled)
@@ -79,7 +88,7 @@ public class Grelha : MonoBehaviour, IInteragivel
             }
         }
 
-        
+       
         for (int i = 0; i < sausages.Count; i++)
         {
             sausageTimers[i] += Time.deltaTime;
@@ -95,7 +104,10 @@ public class Grelha : MonoBehaviour, IInteragivel
                     sausageSmoke[i].Play();
 
                 if (!audioSource.isPlaying && cookingSound != null)
-                    audioSource.PlayOneShot(cookingSound);
+                {
+                    audioSource.clip = cookingSound;
+                    audioSource.Play();
+                }
             }
 
             if (state == Salsicha.State.Burned || state == Salsicha.State.Spoiled)
@@ -115,6 +127,18 @@ public class Grelha : MonoBehaviour, IInteragivel
                 sausageTimers[i] = 0f;
             }
         }
+    }
+
+    private void AtualizarVolumeComDistancia()
+    {
+        if (player == null || audioSource == null || !audioSource.isPlaying)
+            return;
+
+        float distance = Vector3.Distance(player.position, transform.position);
+        float normalized = Mathf.Clamp01(distance / maxHearingDistance);
+
+       
+        audioSource.volume = Mathf.Lerp(1f, minVolume, normalized);
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -138,7 +162,7 @@ public class Grelha : MonoBehaviour, IInteragivel
         if (!meats.Contains(meat))
         {
             meats.Add(meat);
-            meat.EnterGrill(); 
+            meat.EnterGrill();
             ParticleSystem smoke = smokeParticlePrefab != null ? Instantiate(smokeParticlePrefab) : null;
             if (smoke != null) smoke.Stop();
             smokeParticles.Add(smoke);

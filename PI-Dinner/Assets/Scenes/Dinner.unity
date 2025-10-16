@@ -34832,6 +34832,9 @@ MonoBehaviour:
   timeToBurn: 23
   smokeParticlePrefab: {fileID: 1355830349}
   cookingSound: {fileID: 8300000, guid: 9091a37befad67b419c5dfdccb7532f7, type: 3}
+  player: {fileID: 583417244}
+  maxHearingDistance: 3.3
+  minVolume: 0.05
 --- !u!4 &1244575624 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bcf8fa897b5cbe041b5ebd04131cbfe9, type: 3}
@@ -41785,7 +41788,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1461427348
 Transform:
   m_ObjectHideFlags: 0
