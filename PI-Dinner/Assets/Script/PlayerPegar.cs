@@ -163,4 +163,8 @@ public class PlayerPegar : MonoBehaviour
         if (ItemSegurando.Instance != null)
             ItemSegurando.Instance.Hide();
     }
+    public bool IsHoldingItem()
+    {
+        return heldItem != null;
+    }
 }

@@ -5,33 +5,42 @@ using TMPro;
 public class NPCInteractTMP : MonoBehaviour
 {
     [Header("Cleinte e Player")]
-    [SerializeField] LookAtFunction lookAtScript;
-    [SerializeField] Transform player;
-    [SerializeField] FirstPersonController player1;
-    [SerializeField] Camera playerCamera;
-    [SerializeField] Transform npcFacePoint;
-    [SerializeField] Animator anim;
+    [SerializeField] private LookAtFunction lookAtScript;
+    [SerializeField] private Transform player;
+    [SerializeField] private FirstPersonController player1;
+    [SerializeField] private Camera playerCamera;
+    [SerializeField] private Transform npcFacePoint;
+    [SerializeField] private Animator anim;
+
     [Header("Texto fala cliente")]
-    [SerializeField] TextMeshProUGUI textDisplay;
-    [TextArea][SerializeField] string[] firstDialogue;
-    [TextArea][SerializeField] string[] secondDialogue;
-    [TextArea][SerializeField] string[] thirdDialogue;
-    [SerializeField] float typingSpeed = 0.05f;
+    [SerializeField] private TextMeshProUGUI textDisplay;
+    [TextArea][SerializeField] private string[] firstDialogue;
+    [TextArea][SerializeField] private string[] secondDialogue;
+    [TextArea][SerializeField] private string[] thirdDialogue;
+    [SerializeField] private float typingSpeed = 0.05f;
+
     [Header("Mira")]
-    [SerializeField] GameObject mira;
+    [SerializeField] private GameObject mira;
+
     [Header("Cor dialogo")]
-    [SerializeField] Color dialogueColor = Color.white;
+    [SerializeField] private Color dialogueColor = Color.white;
+
     [Header("Distancia de interaçao pra falar")]
-    [SerializeField] float interactDistance = 5f;
+    [SerializeField] private float interactDistance = 5f;
+
     [Header("Zoom")]
-    [SerializeField] float zoomFOV = 30f;
-    [SerializeField] float zoomSpeed = 8f;
+    [SerializeField] private float zoomFOV = 30f;
+    [SerializeField] private float zoomSpeed = 8f;
+
     [Header("Local do cliente ir")]
-    [SerializeField] Transform destinationPoint;
+    [SerializeField] private Transform destinationPoint;
+
     [Header("Velocidade dele")]
-    [SerializeField] float walkSpeed = 2f;
+    [SerializeField] private float walkSpeed = 2f;
+
     [Header("Som Escrita")]
-    [SerializeField] AudioSource typingAudio;
+    [SerializeField] private AudioSource typingAudio;
+
     [Header("Sino para tocar quando chegar")]
     [SerializeField] private Sino sino;
 
@@ -48,25 +57,32 @@ public class NPCInteractTMP : MonoBehaviour
 
         textDisplay.color = dialogueColor;
 
-        if(typingAudio != null)
+        if (typingAudio != null)
             typingAudio.loop = true;
     }
 
     void Update()
     {
+       
         if (!reachedPoint)
         {
             MoveToPoint();
             return;
         }
 
+       
         if (!canInteract) return;
 
+      
         Ray ray = new Ray(player.position, player.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             if (hit.collider == this.GetComponent<Collider>())
             {
+                
+                PlayerPegar playerPegar = player1.GetComponent<PlayerPegar>();
+                if (playerPegar != null && playerPegar.IsHoldingItem()) return;
+
                 if (Input.GetButtonDown("Fire1"))
                 {
                     canInteract = false;
@@ -103,7 +119,6 @@ public class NPCInteractTMP : MonoBehaviour
         }
     }
 
-
     IEnumerator StartDialogue()
     {
         lookAtScript.IKActive = true;
@@ -138,6 +153,7 @@ public class NPCInteractTMP : MonoBehaviour
                 textDisplay.text += c;
                 yield return new WaitForSeconds(typingSpeed);
             }
+
             if (typingAudio != null)
                 typingAudio.Stop();
 
