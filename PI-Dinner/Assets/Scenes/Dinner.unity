@@ -49079,7 +49079,7 @@ MonoBehaviour:
   typingSpeed: 0.0915
   mira: {fileID: 1144069570}
   dialogueColor: {r: 0.856181, g: 0.8584906, b: 0.22272164, a: 1}
-  interactDistance: 1.9
+  interactDistance: 2.5
   zoomFOV: 33
   zoomSpeed: 23
   destinationPoint: {fileID: 1148510363}
@@ -49117,12 +49117,12 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 2.6640403, z: 2.33}
-  m_Center: {x: 0, y: 0.8320199, z: 0}
+  m_Size: {x: 1, y: 2.6640403, z: 1.4979804}
+  m_Center: {x: -2.7088154e-14, y: 0.8320199, z: -0.41600996}
 --- !u!82 &1760055404
 AudioSource:
   m_ObjectHideFlags: 0

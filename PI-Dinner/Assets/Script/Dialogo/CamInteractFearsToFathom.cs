@@ -73,8 +73,8 @@ public class NPCInteractTMP : MonoBehaviour
        
         if (!canInteract) return;
 
-      
-        Ray ray = new Ray(player.position, player.forward);
+
+        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             if (hit.collider == this.GetComponent<Collider>())
