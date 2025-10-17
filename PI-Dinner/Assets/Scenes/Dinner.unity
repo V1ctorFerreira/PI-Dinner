@@ -49076,16 +49076,20 @@ MonoBehaviour:
   - "To entrando no Clash,Vamos ver se voce \xE9 melhor ou pior que aqueles doiss"
   thirdDialogue:
   - ...
-  typingSpeed: 0.0915
+  afterDrinkDialogue:
+  - Vlw amigao
+  typingSpeed: 0.0856
   mira: {fileID: 1144069570}
-  dialogueColor: {r: 0.856181, g: 0.8584906, b: 0.22272164, a: 1}
-  interactDistance: 2.5
-  zoomFOV: 33
-  zoomSpeed: 23
+  dialogueColor: {r: 1, g: 1, b: 1, a: 1}
+  interactDistance: 5
+  zoomFOV: 30
+  zoomSpeed: 22
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.41
   typingAudio: {fileID: 1760055404}
   sino: {fileID: 8897240365942051200}
+  exitPoint: {fileID: 2078916664}
+  pedidoDoCliente: 0
 --- !u!114 &1760055402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62765,7 +62769,7 @@ MonoBehaviour:
   - tchau flw,depois entrar no Clash
   secondDialogue:
   - ...
-  typingSpeed: 0.0818
+  typingSpeed: 0.0715
   dialogueColor: {r: 0.6132076, g: 0.6132076, b: 0.6132076, a: 1}
   interactDistance: 1.5
   typingAudio: {fileID: 2064186659}

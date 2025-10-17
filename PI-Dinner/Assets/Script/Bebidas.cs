@@ -25,6 +25,10 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
     {
         rb = GetComponent<Rigidbody>();
     }
+    public TypeDrink GetTypeDrink()
+    {
+        return type;
+    }
 
     public void SetHeld(bool held)
     {
