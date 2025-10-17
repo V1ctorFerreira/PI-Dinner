@@ -6,6 +6,7 @@ public class Telefone : MonoBehaviour, IInteragivel
 {
     [Header("Player")]
     [SerializeField] private Transform player;
+    [SerializeField] FirstPersonController player4;
 
     [Header("Diálogo Telefone")]
     [SerializeField] private TextMeshProUGUI textDisplay;
@@ -72,6 +73,7 @@ public class Telefone : MonoBehaviour, IInteragivel
             }
 
             StartCoroutine(AtenderTelefone());
+           
         }
     }
 
@@ -83,6 +85,7 @@ public class Telefone : MonoBehaviour, IInteragivel
     private IEnumerator AtenderTelefone()
     {
         canInteract = false;
+        player4.playerCanMove = false;
 
         string[] currentDialogue = (dialogueCount == 0) ? firstDialogue : secondDialogue;
 
@@ -117,5 +120,6 @@ public class Telefone : MonoBehaviour, IInteragivel
         }
 
         canInteract = true;
+        player4.playerCanMove = true;
     }
 }

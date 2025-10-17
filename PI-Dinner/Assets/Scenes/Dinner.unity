@@ -62757,6 +62757,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 583417244}
+  player4: {fileID: 1096095980}
   textDisplay: {fileID: 2100566600}
   firstDialogue:
   - "Fala chefe,como tu esta campe\xE3o,tu certo?"
