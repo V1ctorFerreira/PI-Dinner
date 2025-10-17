@@ -34834,7 +34834,7 @@ MonoBehaviour:
   cookingSound: {fileID: 8300000, guid: b0df46cc306186346b1d8ab02b89bdb6, type: 3}
   player: {fileID: 583417244}
   maxHearingDistance: 3.3
-  minVolume: 0.05
+  minVolume: 0.082
 --- !u!4 &1244575624 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bcf8fa897b5cbe041b5ebd04131cbfe9, type: 3}
