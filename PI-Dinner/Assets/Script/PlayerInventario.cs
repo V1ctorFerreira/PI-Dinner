@@ -16,6 +16,10 @@ public class PlayerInventario : MonoBehaviour
         HasKey = true;
        
     }
+    public void PickMoney()
+    {
+       
+    }
 
     public void RemoveKey()
     {

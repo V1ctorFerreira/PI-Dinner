@@ -45,11 +45,15 @@ public class NPCInteractTMP : MonoBehaviour
     [Header("Sino para tocar quando chegar")]
     [SerializeField] private Sino sino;
 
-    [Header("Ponto de saída após receber bebida")]
+    [Header("Saida Cliente")]
     [SerializeField] private Transform exitPoint;
 
     [Header("Pedido do cliente")]
     [SerializeField] private Bebidas.TypeDrink pedidoDoCliente;
+
+    [Header("Dinheiro Cliente")]
+    [SerializeField] private GameObject dinheiroPrefab;
+    [SerializeField] private Transform posicaoEntregaDinheiro;
 
     private bool canInteract = true;
     private int talkCount = 0;
@@ -113,14 +117,43 @@ public class NPCInteractTMP : MonoBehaviour
         foreach (Collider c in hits)
         {
             Bebidas drink = c.GetComponent<Bebidas>();
-            if (drink != null && !receivedCorrectDrink && drink.GetInteractionText() == pedidoDoCliente.ToString())
+            if (drink != null && !receivedCorrectDrink)
             {
-                receivedCorrectDrink = true;
-                Destroy(drink.gameObject);
-                StartCoroutine(DialogueAfterDrink());
-                break;
+               
+                if (drink.GetInteractionText().ToLower() == pedidoDoCliente.ToString().ToLower())
+                {
+                    receivedCorrectDrink = true;
+                    Destroy(drink.gameObject);
+
+
+                    if (dinheiroPrefab != null && posicaoEntregaDinheiro != null)
+                    {
+                        StartCoroutine(DeliverMoney());
+                    }
+
+
+                    StartCoroutine(DelayedAfterDrinkDialogue());
+                    break;
+                }
             }
         }
+    }
+
+    IEnumerator DelayedAfterDrinkDialogue()
+    {
+        yield return new WaitForSeconds(3f); 
+        StartCoroutine(DialogueAfterDrink());
+    }
+    IEnumerator DeliverMoney()
+    {
+       
+        if (anim != null)
+            anim.SetTrigger("GiveMoney");
+
+        yield return new WaitForSeconds(1.2f);
+
+       
+        Instantiate(dinheiroPrefab, posicaoEntregaDinheiro.position, posicaoEntregaDinheiro.rotation);
     }
 
     void MoveToPoint(Transform point)
