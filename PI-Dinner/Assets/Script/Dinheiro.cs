@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Dinheiro : MonoBehaviour,IInteragivel
+public class Dinheiro : MonoBehaviour, IInteragivel
 {
     [Header("Tag Player")]
     [SerializeField] private string playerTag = "Player";
@@ -12,7 +12,11 @@ public class Dinheiro : MonoBehaviour,IInteragivel
             PlayerInventario.Instance.PickMoney();
         }
 
-       
+        if (NPCManager.Instance != null)
+        {
+           NPCManager.Instance.ChamarProximoCliente();
+        }
+
         gameObject.SetActive(false);
     }
 
