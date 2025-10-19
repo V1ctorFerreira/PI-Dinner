@@ -1,10 +1,13 @@
-using System.Collections;
+﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
+public enum TipoComida { Hamburguer, CachorroQuente }
+
 public class NPCInteractTMP : MonoBehaviour
 {
-    [Header("Cleinte e Player")]
+    [Header("Cliente e Player")]
     [SerializeField] private LookAtFunction lookAtScript;
     [SerializeField] private Transform player;
     [SerializeField] private FirstPersonController player1;
@@ -17,51 +20,55 @@ public class NPCInteractTMP : MonoBehaviour
     [TextArea][SerializeField] private string[] firstDialogue;
     [TextArea][SerializeField] private string[] secondDialogue;
     [TextArea][SerializeField] private string[] thirdDialogue;
-    [TextArea][SerializeField] private string[] afterDrinkDialogue;
+    [TextArea][SerializeField] private string[] afterOrderDialogue;
     [SerializeField] private float typingSpeed = 0.05f;
 
     [Header("Mira")]
-    [SerializeField] private GameObject mira;
+    [SerializeField] private GameObject crosshair;
 
-    [Header("Cor dialogo")]
+    [Header("Cor diálogo")]
     [SerializeField] private Color dialogueColor = Color.white;
 
-    [Header("Distancia de intera�ao pra falar")]
+    [Header("Distância de interação")]
     [SerializeField] private float interactDistance = 5f;
 
-    [Header("Zoom")]
+    [Header("Zoom da câmera")]
     [SerializeField] private float zoomFOV = 30f;
     [SerializeField] private float zoomSpeed = 8f;
 
-    [Header("Local do cliente ir")]
+    [Header("Destino do cliente")]
     [SerializeField] private Transform destinationPoint;
-
-    [Header("Velocidade dele")]
     [SerializeField] private float walkSpeed = 2f;
 
-    [Header("Som Escrita")]
+    [Header("Som da escrita")]
     [SerializeField] private AudioSource typingAudio;
 
-    [Header("Sino para tocar quando chegar")]
-    [SerializeField] private Sino sino;
+    [Header("Sino")]
+    [SerializeField] private Sino bell;
 
-    [Header("Saida Cliente")]
+    [Header("Saída do cliente")]
     [SerializeField] private Transform exitPoint;
 
-    [Header("Pedido do cliente")]
-    [SerializeField] private Bebidas.TypeDrink pedidoDoCliente;
+    [Header("Pedido do Cliente")]
+    [SerializeField] private TipoComida foodType;
+    [SerializeField] private string[] requiredIngredients;
+    [SerializeField] private string[] forbiddenIngredients;
+    [SerializeField] private Bebidas.TypeDrink desiredDrink;
 
     [Header("Dinheiro Cliente")]
-    [SerializeField] private GameObject dinheiroPrefab;
-    [SerializeField] private Transform posicaoEntregaDinheiro;
+    [SerializeField] private GameObject moneyPrefab;
+    [SerializeField] private Transform moneySpawnPoint;
 
     private bool canInteract = true;
     private int talkCount = 0;
     private float originalFOV;
     private Quaternion originalRot;
     private bool reachedPoint = false;
-    private bool receivedCorrectDrink = false;
+
+    private bool receivedFood = false;
+    private bool receivedDrink = false;
     private bool leaving = false;
+    private bool finalDialogueRunning = false;
 
     void Start()
     {
@@ -90,17 +97,17 @@ public class NPCInteractTMP : MonoBehaviour
             return;
         }
 
-        if (!canInteract) return;
+        if (!canInteract || finalDialogueRunning) return;
 
-        DetectDrinkThrow();
+        DetectOrderItems();
 
         Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             if (hit.collider == this.GetComponent<Collider>())
             {
-                PlayerPegar playerPegar = player1.GetComponent<PlayerPegar>();
-                if (playerPegar != null && playerPegar.IsHoldingItem()) return;
+                PlayerPegar playerPickup = player1.GetComponent<PlayerPegar>();
+                if (playerPickup != null && playerPickup.IsHoldingItem()) return;
 
                 if (Input.GetButtonDown("Fire1"))
                 {
@@ -111,49 +118,87 @@ public class NPCInteractTMP : MonoBehaviour
         }
     }
 
-    void DetectDrinkThrow()
+    void DetectOrderItems()
     {
         Collider[] hits = Physics.OverlapSphere(transform.position, 1.5f);
         foreach (Collider c in hits)
         {
             Bebidas drink = c.GetComponent<Bebidas>();
-            if (drink != null && !receivedCorrectDrink)
+            if (drink != null && !receivedDrink)
             {
-               
-                if (drink.GetInteractionText().ToLower() == pedidoDoCliente.ToString().ToLower())
+                if (drink.GetInteractionText().ToLower() == desiredDrink.ToString().ToLower())
                 {
-                    receivedCorrectDrink = true;
+                    receivedDrink = true;
                     Destroy(drink.gameObject);
+                }
+            }
 
+            Hamburguer burger = c.GetComponent<Hamburguer>();
+            CachorroQuente hotdog = c.GetComponent<CachorroQuente>();
+            CarneFatiada meat = c.GetComponent<CarneFatiada>();
+            Salsicha sausage = c.GetComponent<Salsicha>();
 
-                    if (dinheiroPrefab != null && posicaoEntregaDinheiro != null)
-                    {
-                        StartCoroutine(DeliverMoney());
-                    }
+            if (!receivedFood && (burger != null || hotdog != null || meat != null || sausage != null))
+            {
+                bool correctOrder = false;
 
+                if (foodType == TipoComida.Hamburguer && burger != null)
+                    correctOrder = CheckIngredients(burger.gameObject);
+                else if (foodType == TipoComida.CachorroQuente && hotdog != null)
+                    correctOrder = CheckIngredients(hotdog.gameObject);
+                else if (foodType == TipoComida.Hamburguer && meat != null)
+                    correctOrder = meat.CurrentState == CarneFatiada.State.Cooked;
+                else if (foodType == TipoComida.CachorroQuente && sausage != null)
+                    correctOrder = sausage.CurrentState == Salsicha.State.Cooked;
 
-                    StartCoroutine(DelayedAfterDrinkDialogue());
-                    break;
+                if (correctOrder)
+                {
+                    receivedFood = true;
+                    Destroy(c.gameObject);
                 }
             }
         }
+
+        if (receivedFood && receivedDrink && !leaving && !finalDialogueRunning)
+        {
+            finalDialogueRunning = true;
+            StartCoroutine(AfterOrderSequence());
+
+            receivedFood = false;
+            receivedDrink = false;
+        }
     }
 
-    IEnumerator DelayedAfterDrinkDialogue()
+    private bool CheckIngredients(GameObject food)
     {
-        yield return new WaitForSeconds(3f); 
-        StartCoroutine(DialogueAfterDrink());
+        List<string> names = new List<string>();
+        foreach (Transform child in food.transform)
+            names.Add(child.gameObject.name.ToLower());
+
+        foreach (string required in requiredIngredients)
+        {
+            if (!names.Exists(n => n.Contains(required.ToLower())))
+                return false;
+        }
+
+        foreach (string forbidden in forbiddenIngredients)
+        {
+            if (names.Exists(n => n.Contains(forbidden.ToLower())))
+                return false;
+        }
+
+        return true;
     }
-    IEnumerator DeliverMoney()
+
+    IEnumerator AfterOrderSequence()
     {
-       
         if (anim != null)
             anim.SetTrigger("GiveMoney");
 
         yield return new WaitForSeconds(1.2f);
+        Instantiate(moneyPrefab, moneySpawnPoint.position, moneySpawnPoint.rotation);
 
-       
-        Instantiate(dinheiroPrefab, posicaoEntregaDinheiro.position, posicaoEntregaDinheiro.rotation);
+        yield return DialogueAfterOrder();
     }
 
     void MoveToPoint(Transform point)
@@ -172,14 +217,13 @@ public class NPCInteractTMP : MonoBehaviour
             anim.SetBool("isWalking", false);
             reachedPoint = true;
 
-           
             Vector3 targetDir = point.forward;
             targetDir.y = 0;
             if (targetDir != Vector3.zero)
                 transform.rotation = Quaternion.LookRotation(targetDir);
 
-            if (sino != null && point == destinationPoint)
-                sino.Interact();
+            if (bell != null && point == destinationPoint)
+                bell.Interact();
         }
     }
 
@@ -190,59 +234,31 @@ public class NPCInteractTMP : MonoBehaviour
         else if (talkCount == 1) currentDialogue = secondDialogue;
         else currentDialogue = thirdDialogue;
 
-        lookAtScript.IKActive = true;
-        player1.playerCanMove = false;
-        player1.cameraCanMove = false;
-        mira.SetActive(false);
-
-        originalRot = playerCamera.transform.rotation;
-        StartCoroutine(LookAtTarget(npcFacePoint.position));
-        yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, zoomFOV));
-        yield return new WaitForSeconds(0.2f);
-
-        foreach (string line in currentDialogue)
-        {
-            textDisplay.text = "";
-            if (typingAudio != null && typingAudio.clip != null) typingAudio.Play();
-
-            foreach (char c in line)
-            {
-                textDisplay.text += c;
-                yield return new WaitForSeconds(typingSpeed);
-            }
-
-            if (typingAudio != null && typingAudio.isPlaying) typingAudio.Stop();
-            yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
-        }
-
-        textDisplay.text = "";
+        yield return DialogueRoutine(currentDialogue);
         talkCount++;
-
-        lookAtScript.IKActive = false;
-        player1.playerCanMove = true;
-        player1.cameraCanMove = true;
-        mira.SetActive(true);
-
-        yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, originalFOV));
-        StartCoroutine(RestoreOriginalRotation());
-
         canInteract = true;
     }
 
-    IEnumerator DialogueAfterDrink()
+    IEnumerator DialogueAfterOrder()
     {
-        canInteract = false;
+        yield return DialogueRoutine(afterOrderDialogue);
+        leaving = true;
+        anim.SetBool("isWalking", true);
+    }
+
+    IEnumerator DialogueRoutine(string[] lines)
+    {
         lookAtScript.IKActive = true;
         player1.playerCanMove = false;
         player1.cameraCanMove = false;
-        mira.SetActive(false);
+        crosshair.SetActive(false);
 
         originalRot = playerCamera.transform.rotation;
         StartCoroutine(LookAtTarget(npcFacePoint.position));
         yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, zoomFOV));
         yield return new WaitForSeconds(0.2f);
 
-        foreach (string line in afterDrinkDialogue)
+        foreach (string line in lines)
         {
             textDisplay.text = "";
             if (typingAudio != null && typingAudio.clip != null) typingAudio.Play();
@@ -254,26 +270,17 @@ public class NPCInteractTMP : MonoBehaviour
             }
 
             if (typingAudio != null && typingAudio.isPlaying) typingAudio.Stop();
-
-           
             yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
         }
 
         textDisplay.text = "";
         lookAtScript.IKActive = false;
-
-       
         player1.playerCanMove = true;
         player1.cameraCanMove = true;
-        mira.SetActive(true);
+        crosshair.SetActive(true);
 
-      
         yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, originalFOV));
         StartCoroutine(RestoreOriginalRotation());
-
-       
-        leaving = true;
-        anim.SetBool("isWalking", true);
     }
 
     IEnumerator RestoreOriginalRotation()

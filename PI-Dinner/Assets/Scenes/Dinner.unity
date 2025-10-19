@@ -49277,10 +49277,10 @@ MonoBehaviour:
   - "To entrando no Clash,Vamos ver se voce \xE9 melhor ou pior que aqueles doiss"
   thirdDialogue:
   - ...
-  afterDrinkDialogue:
-  - "Vlw amig\xE3o"
+  afterOrderDialogue:
+  - "vlw amig\xE3o"
   typingSpeed: 0.0862
-  mira: {fileID: 1144069570}
+  crosshair: {fileID: 1144069570}
   dialogueColor: {r: 0.8018868, g: 0.7591008, b: 0.17021184, a: 1}
   interactDistance: 3.3
   zoomFOV: 37
@@ -49288,11 +49288,17 @@ MonoBehaviour:
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.41
   typingAudio: {fileID: 1760055404}
-  sino: {fileID: 8897240365942051200}
+  bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  pedidoDoCliente: 0
-  dinheiroPrefab: {fileID: 922598195}
-  posicaoEntregaDinheiro: {fileID: 1091525243}
+  foodType: 0
+  requiredIngredients:
+  - Carne
+  - Queijo
+  forbiddenIngredients:
+  - Alface
+  desiredDrink: 0
+  moneyPrefab: {fileID: 922598195}
+  moneySpawnPoint: {fileID: 1091525243}
 --- !u!114 &1760055402
 MonoBehaviour:
   m_ObjectHideFlags: 0
