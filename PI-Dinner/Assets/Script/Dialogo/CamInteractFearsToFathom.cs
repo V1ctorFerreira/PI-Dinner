@@ -59,6 +59,9 @@ public class NPCInteractTMP : MonoBehaviour
     [SerializeField] private GameObject moneyPrefab;
     [SerializeField] private Transform moneySpawnPoint;
 
+    [Header("Quadro dos Pedido")]
+    [SerializeField] private QuadroPedido quadro; 
+
     private bool canInteract = true;
     private int talkCount = 0;
     private float originalFOV;
@@ -163,7 +166,6 @@ public class NPCInteractTMP : MonoBehaviour
         {
             finalDialogueRunning = true;
             StartCoroutine(AfterOrderSequence());
-
             receivedFood = false;
             receivedDrink = false;
         }
@@ -236,6 +238,13 @@ public class NPCInteractTMP : MonoBehaviour
 
         yield return DialogueRoutine(currentDialogue);
         talkCount++;
+
+        if (quadro != null)
+        {
+            quadro.gameObject.SetActive(true);
+            quadro.AtualizarPedido(foodType.ToString(), requiredIngredients, desiredDrink.ToString());
+        }
+
         canInteract = true;
     }
 
