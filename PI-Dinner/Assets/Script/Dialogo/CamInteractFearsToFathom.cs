@@ -133,6 +133,9 @@ public class NPCInteractTMP : MonoBehaviour
                 {
                     receivedDrink = true;
                     Destroy(drink.gameObject);
+
+                    if (quadro != null)
+                        quadro.MarcarBebidaEntregue(); 
                 }
             }
 
@@ -158,6 +161,9 @@ public class NPCInteractTMP : MonoBehaviour
                 {
                     receivedFood = true;
                     Destroy(c.gameObject);
+
+                    if (quadro != null)
+                        quadro.MarcarComidaEntregue();
                 }
             }
         }
@@ -201,6 +207,9 @@ public class NPCInteractTMP : MonoBehaviour
         Instantiate(moneyPrefab, moneySpawnPoint.position, moneySpawnPoint.rotation);
 
         yield return DialogueAfterOrder();
+
+        if (quadro != null)
+            quadro.LimparQuadro();
     }
 
     void MoveToPoint(Transform point)
