@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
 {
-    public enum TypeDrink { Refrigerante, Agua, Cerveja }
+    public enum TypeDrink { Refrigerante, Água, Cerveja }
 
     [Header("Bebida")]
     [SerializeField] private TypeDrink type;
@@ -57,7 +57,7 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
         switch (type)
         {
             case TypeDrink.Refrigerante: return "Refrigerante";
-            case TypeDrink.Agua: return "Água";
+            case TypeDrink.Água: return "Água";
             case TypeDrink.Cerveja: return "Cerveja";
             default: return "Bebida";
         }
@@ -83,7 +83,7 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
         switch (type)
         {
             case TypeDrink.Refrigerante: clip = somRefrigerante; break;
-            case TypeDrink.Agua: clip = somAgua; break;
+            case TypeDrink.Água: clip = somAgua; break;
             case TypeDrink.Cerveja: clip = somCerveja; break;
         }
 
