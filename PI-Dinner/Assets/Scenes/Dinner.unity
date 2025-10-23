@@ -55486,7 +55486,7 @@ MonoBehaviour:
   textoDia: DIA 1
   tempoFadeOut: 1.43
   tempoExibicao: 1.67
-  velocidadeDigitar: 0.63
+  velocidadeDigitar: 0.65
 --- !u!82 &1785347787
 AudioSource:
   m_ObjectHideFlags: 0
