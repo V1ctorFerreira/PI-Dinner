@@ -29,7 +29,7 @@ Material:
   m_InvalidKeywords: []
   m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_DoubleSidedGI: 1
   m_CustomRenderQueue: 1977
   stringTagMap:
     RenderType: Opaque
@@ -105,8 +105,8 @@ Material:
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _Cull: 2
-    - _Cutoff: 0.5
+    - _Cull: 0
+    - _Cutoff: 0.708
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
@@ -130,9 +130,9 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.2236116, g: 0.6320754, b: 0.25167856, a: 1}
-    - _Color: {r: 0.22361156, g: 0.6320754, b: 0.25167853, a: 1}
-    - _EmissionColor: {r: 0.00008506764, g: 0.00008506764, b: 0.00008506764, a: 1}
+    - _BaseColor: {r: 0.112678766, g: 1, b: 0, a: 1}
+    - _Color: {r: 0.112678744, g: 1, b: 0, a: 1}
+    - _EmissionColor: {r: 0.00073146424, g: 0.00073146424, b: 0.00073146424, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

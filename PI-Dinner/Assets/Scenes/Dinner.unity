@@ -49815,6 +49815,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCManager
   clientes:
+  - {fileID: 7023580492927741583}
   - {fileID: 1760055399}
   - {fileID: 1791082803}
   - {fileID: 1064481598}
@@ -55520,6 +55521,7 @@ Transform:
   - {fileID: 1791082802}
   - {fileID: 977600246}
   - {fileID: 500863166}
+  - {fileID: 7652483910636565557}
   - {fileID: 426939597}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -66967,12 +66969,12 @@ GameObject:
   - component: {fileID: 7652483910636565561}
   - component: {fileID: 7652483910636565562}
   m_Layer: 0
-  m_Name: Cliente6
+  m_Name: Cliente5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7052827577721567040
 Transform:
   m_ObjectHideFlags: 0
@@ -67384,16 +67386,16 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7023580492927741583}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7138618, z: 0, w: 0.70028657}
-  m_LocalPosition: {x: 5.37, y: 0.26, z: 20.48049}
-  m_LocalScale: {x: 3.2000003, y: 3.2000003, z: 3.2000003}
+  m_LocalRotation: {x: -0, y: 0.7138618, z: -0, w: 0.70028657}
+  m_LocalPosition: {x: -8.663633, y: -1.9154427, z: -10.728523}
+  m_LocalScale: {x: 3.3, y: 3.3, z: 3.3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6083390229794822628}
   - {fileID: 2028617298613157488}
   - {fileID: 2766133068630332577}
   - {fileID: 199830979}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1906413333}
   m_LocalEulerAnglesHint: {x: 0, y: 91.1, z: 0}
 --- !u!95 &7652483910636565558
 Animator:
@@ -67405,7 +67407,7 @@ Animator:
   m_GameObject: {fileID: 7023580492927741583}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 33218504f38f9a745a27a27fe039ea4b, type: 2}
+  m_Controller: {fileID: 9100000, guid: d1f89f3ccf6f1b4499b2121e65e1b50f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -67436,11 +67438,14 @@ MonoBehaviour:
   npcFacePoint: {fileID: 199830979}
   anim: {fileID: 7652483910636565558}
   textDisplay: {fileID: 1856601643}
-  firstDialogue: []
-  secondDialogue: []
+  firstDialogue:
+  - Oi amigo
+  secondDialogue:
+  - dwdwd
   thirdDialogue:
   - ...
-  afterOrderDialogue: []
+  afterOrderDialogue:
+  - Vlw ai!
   typingSpeed: 0.0862
   crosshair: {fileID: 1144069570}
   dialogueColor: {r: 0.5471698, g: 0.26148933, b: 0.018066937, a: 1}
@@ -67454,8 +67459,8 @@ MonoBehaviour:
   exitPoint: {fileID: 629025276}
   foodType: 0
   requiredIngredients:
-  - Alface
   - Carne
+  - Alface
   forbiddenIngredients:
   - Queijo
   desiredDrink: 0
@@ -69239,4 +69244,3 @@ SceneRoots:
   - {fileID: 135541115}
   - {fileID: 1769861356}
   - {fileID: 956018368}
-  - {fileID: 7652483910636565557}

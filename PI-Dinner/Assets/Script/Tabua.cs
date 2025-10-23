@@ -100,7 +100,7 @@ public class Tabua : MonoBehaviour
     {
         if (hamburguerPreview == null)
         {
-            hamburguerPreview = new GameObject("MontagemHamburguer");
+            hamburguerPreview = new GameObject("MontagemHambúrguer");
             hamburguerPreview.transform.position = basePoint.position;
         }
 
@@ -178,7 +178,7 @@ public class Tabua : MonoBehaviour
         ingredients.RemoveAll(i => i == null);
         if (ingredients.Count == 0) return;
 
-        GameObject hamburguer = new GameObject("HamburguerPronto");
+        GameObject hamburguer = new GameObject("HambúrguerPronto");
         hamburguer.layer = LayerMask.NameToLayer("HeldItem");
         hamburguer.transform.position = basePoint.position;
         hamburguer.transform.rotation = Quaternion.identity;
