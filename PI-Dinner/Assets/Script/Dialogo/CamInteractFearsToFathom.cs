@@ -5,7 +5,7 @@ using TMPro;
 
 public enum TipoComida { Hambúrguer, CachorroQuente }
 
-public class NPCInteractTMP : MonoBehaviour
+public class NPCInteractTMP : MonoBehaviour,IInteragivel
 {
     [Header("Cliente e Player")]
     [SerializeField] private LookAtFunction lookAtScript;
@@ -25,14 +25,17 @@ public class NPCInteractTMP : MonoBehaviour
 
     [Header("Mira")]
     [SerializeField] private GameObject crosshair;
+        
+    [Header("Motrar Fala")]
+    [SerializeField] GameObject falaCliente;
 
-    [Header("Cor diálogo")]
+    [Header("Cor dialogo")]
     [SerializeField] private Color dialogueColor = Color.white;
 
     [Header("Distância de interação")]
     [SerializeField] private float interactDistance = 5f;
 
-    [Header("Zoom da câmera")]
+    [Header("Zoom da camera")]
     [SerializeField] private float zoomFOV = 30f;
     [SerializeField] private float zoomSpeed = 8f;
 
@@ -270,6 +273,7 @@ public class NPCInteractTMP : MonoBehaviour
         player1.playerCanMove = false;
         player1.cameraCanMove = false;
         crosshair.SetActive(false);
+        falaCliente.SetActive(false);
 
         originalRot = playerCamera.transform.rotation;
         StartCoroutine(LookAtTarget(npcFacePoint.position));
@@ -296,6 +300,7 @@ public class NPCInteractTMP : MonoBehaviour
         player1.playerCanMove = true;
         player1.cameraCanMove = true;
         crosshair.SetActive(true);
+        falaCliente.SetActive(true);
 
         yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, originalFOV));
         StartCoroutine(RestoreOriginalRotation());
@@ -339,5 +344,13 @@ public class NPCInteractTMP : MonoBehaviour
             playerCamera.transform.rotation = Quaternion.Slerp(startRot, targetRot, t);
             yield return null;
         }
+    }
+    public void Interact()
+    {
+
+    }
+    public string GetInteractionText()
+    {
+        return "Falar";
     }
 }
