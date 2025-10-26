@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
 {
@@ -15,7 +15,7 @@ public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
     [SerializeField] private int sliceCount = 2;
     [SerializeField] private float initialForce = 1f;
 
-    [Header("Rotação ao segurar")]
+    [Header("RotaÃ§Ã£o ao segurar")]
     [SerializeField] private Vector3 heldRotation = new Vector3(-0.2f, 0f, 0f);
 
     private Rigidbody rb;
@@ -50,8 +50,14 @@ public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent<Faca>(out _))
-            CutMeat(collision.contacts[0].point, collision.contacts[0].normal);
+        if (collision.gameObject.TryGetComponent<Faca>(out Faca knife))
+        {
+            
+            if (knife.thrownByPlayer)
+            {
+                CutMeat(collision.contacts[0].point, collision.contacts[0].normal);
+            }
+        }
     }
 
     private void CutMeat(Vector3 impactPoint, Vector3 impactNormal)

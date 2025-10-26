@@ -52,8 +52,14 @@ public class SalsichaPacote : MonoBehaviour, IPegavel, IInteragivel
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.TryGetComponent<Faca>(out _))
-            CutSausage(collision.contacts[0].point, collision.contacts[0].normal);
+        if (collision.gameObject.TryGetComponent<Faca>(out Faca knife))
+        {
+
+            if (knife.thrownByPlayer)
+            {
+                CutSausage(collision.contacts[0].point, collision.contacts[0].normal);
+            }
+        }
     }
 
     private void CutSausage(Vector3 impactPoint, Vector3 impactNormal)

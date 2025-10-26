@@ -43,9 +43,14 @@ public class Alface : MonoBehaviour, IPegavel, IInteragivel
     {
         if (collision.gameObject.TryGetComponent<Faca>(out Faca knife))
         {
-            CutLettuce(collision.contacts[0].point, collision.contacts[0].normal);
+
+            if (knife.thrownByPlayer)
+            {
+                CutLettuce(collision.contacts[0].point, collision.contacts[0].normal);
+            }
         }
     }
+
 
     private void CutLettuce(Vector3 impactPoint, Vector3 impactNormal)
     {

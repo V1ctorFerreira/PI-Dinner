@@ -14,9 +14,13 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
     private AudioSource audioSource;
     private Rigidbody rb;
     private Collider col;
+
     public bool IsHeld { get; private set; }
     private bool wasThrown = false;
     private bool stuck = false;
+
+  
+    public bool thrownByPlayer { get; private set; } = false;
 
     private void Awake()
     {
@@ -57,6 +61,7 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         {
             stuck = false;
             wasThrown = false;
+            thrownByPlayer = false; 
             transform.SetParent(null);
             rb.isKinematic = true;
             rb.linearVelocity = Vector3.zero;
@@ -83,6 +88,7 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
     public void MarkThrown()
     {
         wasThrown = true;
+        thrownByPlayer = true; 
         rb.constraints = RigidbodyConstraints.None;
         if (throwSound != null)
             audioSource.PlayOneShot(throwSound);
@@ -93,7 +99,6 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
         if (!IsHeld && wasThrown && !stuck)
         {
             if (collision.gameObject == player.gameObject) return;
-           
 
             if (collision.gameObject.TryGetComponent<CarneBurguer>(out _) ||
                 collision.gameObject.TryGetComponent<Alface>(out _) ||
@@ -124,6 +129,8 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
             transform.position = point + normal * impactDistanceOffset;
             transform.rotation = Quaternion.LookRotation(-normal) * Quaternion.Euler(impactRotationOffset);
             transform.SetParent(collision.transform, true);
+
+            thrownByPlayer = false;
         }
     }
 }
