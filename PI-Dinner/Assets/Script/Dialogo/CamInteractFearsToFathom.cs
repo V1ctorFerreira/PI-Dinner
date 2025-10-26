@@ -283,16 +283,42 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
         foreach (string line in lines)
         {
             textDisplay.text = "";
+            bool skipTyping = false;
+
             if (typingAudio != null && typingAudio.clip != null) typingAudio.Play();
 
-            foreach (char c in line)
+           
+            for (int i = 0; i < line.Length; i++)
             {
-                textDisplay.text += c;
-                yield return new WaitForSeconds(typingSpeed);
+                textDisplay.text += line[i];
+
+                float timer = 0f;
+                while (timer < typingSpeed)
+                {
+                    if (Input.GetButtonDown("Fire1"))
+                    {
+                        textDisplay.text = line;
+                        skipTyping = true;
+                        break;
+                    }
+                    timer += Time.deltaTime;
+                    yield return null;
+                }
+
+                if (skipTyping) break;
             }
 
             if (typingAudio != null && typingAudio.isPlaying) typingAudio.Stop();
+
+           
+            if (skipTyping)
+                yield return new WaitUntil(() => !Input.GetButton("Fire1"));
+
+       
             yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
+
+            
+            yield return null;
         }
 
         textDisplay.text = "";
