@@ -56388,11 +56388,11 @@ PrefabInstance:
     - target: {fileID: -8607487880140503644, guid: 2ff4c8ad2e949a94dbbf6bfe367ac17e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 61c9e346afc396847bd9ddbf9eb43ee9, type: 2}
+      objectReference: {fileID: 2100000, guid: 2d931b73393cdbf45bf4cf6312e7dbbd, type: 2}
     - target: {fileID: -2721964877244243569, guid: 2ff4c8ad2e949a94dbbf6bfe367ac17e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 61c9e346afc396847bd9ddbf9eb43ee9, type: 2}
+      objectReference: {fileID: 2100000, guid: 2d931b73393cdbf45bf4cf6312e7dbbd, type: 2}
     - target: {fileID: 919132149155446097, guid: 2ff4c8ad2e949a94dbbf6bfe367ac17e, type: 3}
       propertyPath: m_Name
       value: Lixeira
