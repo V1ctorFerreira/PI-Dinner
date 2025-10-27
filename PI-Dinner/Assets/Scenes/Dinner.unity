@@ -969,7 +969,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf7179ea092cc494791a1d51770b23da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lixeira
-  maxAngle: 3.9
+  maxAngle: 4.2
   duration: 1
   throwSound: {fileID: 8300000, guid: 5df166a6c6b6cf94e8ae5be6c187d1f4, type: 3}
 --- !u!136 &32605450
@@ -35306,7 +35306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerCamera: {fileID: 1577578907}
-  maxDistance: 3.5
+  maxDistance: 3
   cameraOffset: 1
   throwForce: 5.6
   throwForceFaca: 13
@@ -57558,7 +57558,7 @@ MonoBehaviour:
   textoDia: DIA 1
   tempoFadeOut: 1.43
   tempoExibicao: 1.67
-  velocidadeDigitar: 0.65
+  velocidadeDigitar: 0.66
 --- !u!82 &1785347787
 AudioSource:
   m_ObjectHideFlags: 0
@@ -71530,7 +71530,7 @@ GameObject:
   - component: {fileID: 4047007537461949449}
   - component: {fileID: 4047007537461949450}
   m_Layer: 0
-  m_Name: Radio_01
+  m_Name: Radio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
