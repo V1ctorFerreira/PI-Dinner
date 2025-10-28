@@ -29,7 +29,7 @@ public class Lixeira : MonoBehaviour, IInteragivel
         if (collision.collider.TryGetComponent(out IPegavel throwable))
         {
             Rigidbody rb = throwable.GetRigidbody();
-            if (rb != null && rb.linearVelocity.magnitude > 1f)
+            if (rb != null && rb.linearVelocity.magnitude > 0.7f)
             {
                 Destroy(rb.gameObject);
 
