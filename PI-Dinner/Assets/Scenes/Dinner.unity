@@ -4482,6 +4482,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &130602993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4631,6 +4632,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!65 &131067259
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6024,6 +6026,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!54 &161700893
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6509,6 +6512,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &165216574
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8306,6 +8310,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!1001 &205963991
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18710,6 +18715,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &508527260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21106,6 +21112,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &605547781
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25814,6 +25821,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &755724938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27496,6 +27504,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &810028638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28032,6 +28041,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &838917976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29114,6 +29124,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &866181522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29620,6 +29631,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &880639829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29946,6 +29958,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &885706176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30161,6 +30174,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &903059235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31853,6 +31867,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &964028974
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34361,7 +34376,7 @@ MonoBehaviour:
   requiredIngredients:
   - Salsicha
   forbiddenIngredients: []
-  desiredDrink: 1
+  desiredDrink: 0
   moneyPrefab: {fileID: 426939593}
   moneySpawnPoint: {fileID: 1091525243}
   quadro: {fileID: 1116146482}
@@ -35207,6 +35222,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &1088595265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38046,6 +38062,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &1177336225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38167,6 +38184,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &1187798302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38670,6 +38688,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &1193551855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39245,6 +39264,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &1216861678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40165,6 +40185,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &1230804985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44410,6 +44431,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &1345957111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44797,6 +44819,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &1358879575
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45557,6 +45580,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &1377610709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47305,6 +47329,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &1425915290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50938,6 +50963,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &1562631030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53256,6 +53282,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 8300000, guid: ad225e385c4685d4d8a95261cabbdd28, type: 3}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &1632677953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54489,6 +54516,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &1670249891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55544,6 +55572,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &1703927915
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56675,7 +56704,7 @@ MonoBehaviour:
   zoomFOV: 37
   zoomSpeed: 19
   destinationPoint: {fileID: 1148510363}
-  walkSpeed: 1.13
+  walkSpeed: 2
   typingAudio: {fileID: 1760055404}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
@@ -63314,6 +63343,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 0}
+  somCoco: {fileID: 0}
 --- !u!114 &1951174709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67086,6 +67116,7 @@ MonoBehaviour:
   somRefrigerante: {fileID: 0}
   somAgua: {fileID: 0}
   somCerveja: {fileID: 8300000, guid: d90774a9a2661994b9f5fe8fa07c915d, type: 3}
+  somCoco: {fileID: 0}
 --- !u!114 &2054395894
 MonoBehaviour:
   m_ObjectHideFlags: 0

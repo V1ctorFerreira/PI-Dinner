@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-public enum TipoComida { Hambúrguer, CachorroQuente }
+public enum TipoComida { Hambúrguer, CachorroKQuente }
 
 public class NPCInteractTMP : MonoBehaviour,IInteragivel
 {
@@ -153,11 +153,11 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
 
                 if (foodType == TipoComida.Hambúrguer && burger != null)
                     correctOrder = CheckIngredients(burger.gameObject);
-                else if (foodType == TipoComida.CachorroQuente && hotdog != null)
+                else if (foodType == TipoComida.CachorroKQuente && hotdog != null)
                     correctOrder = CheckIngredients(hotdog.gameObject);
                 else if (foodType == TipoComida.Hambúrguer && meat != null)
                     correctOrder = meat.CurrentState == CarneFatiada.State.Cooked;
-                else if (foodType == TipoComida.CachorroQuente && sausage != null)
+                else if (foodType == TipoComida.CachorroKQuente && sausage != null)
                     correctOrder = sausage.CurrentState == Salsicha.State.Cooked;
 
                 if (correctOrder)

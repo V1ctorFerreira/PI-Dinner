@@ -14,7 +14,7 @@ public class QuadroPedido : MonoBehaviour
 
     public void AtualizarPedido(string comida, string[] ingredientes, string bebida)
     {
-        textoComida.text = comida;
+     
 
         textoIngredientes.text = "\n";
         foreach (string item in ingredientes)
@@ -22,9 +22,13 @@ public class QuadroPedido : MonoBehaviour
             textoIngredientes.text += "- " + item + "\n";
         }
 
-        textoBebida.text = "\n" + bebida;
+        string bebidaTxt = "\n" + bebida;
+        textoBebida.text = bebidaTxt.Replace("_", " ");
+        string comidaTxt = comida;
 
-       
+        textoComida.text = comida.Replace("K", "-");
+        
+        
         if (xComida != null) xComida.SetActive(false);
         if (xBebida != null) xBebida.SetActive(false);
     }
