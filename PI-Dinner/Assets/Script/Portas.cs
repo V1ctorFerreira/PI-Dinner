@@ -20,9 +20,16 @@ public class Porta : MonoBehaviour, IInteragivel
     [Header("Balanco da porta trancada")]
     [SerializeField] private float shakeAngle = 15f;
     [SerializeField] private float shakeSpeed = 8f;
-    [Header("Som do FreezerRotation")]
+    [Header("Som FreezerRotation")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip freezerSound;
+    [Header("Som Porta Normal")]
+    [SerializeField] AudioSource audioPorta;
+    [SerializeField] AudioClip clipPorta;
+    [Header("Som Freezer")]
+    [SerializeField] AudioSource audioFreezer;
+    [SerializeField] AudioClip clipFreezer;
+
 
     [SerializeField] private bool requireKeyToLock = true;
 
@@ -115,6 +122,13 @@ public class Porta : MonoBehaviour, IInteragivel
         
         if (type == TypeDoor.FreezerRotation && audioSource != null && freezerSound != null)
             audioSource.PlayOneShot(freezerSound);
+
+        if (type == TypeDoor.Normal && audioPorta != null && clipPorta != null)
+           audioPorta.PlayOneShot(clipPorta);
+
+        if(type == TypeDoor.Freezer && audioFreezer != null && clipFreezer != null)
+            audioFreezer.PlayOneShot(clipFreezer);
+
     }
     private void Close()
     {
@@ -123,6 +137,13 @@ public class Porta : MonoBehaviour, IInteragivel
         
         if (type == TypeDoor.FreezerRotation && audioSource != null && freezerSound != null)
             audioSource.PlayOneShot(freezerSound);
+
+        if (type == TypeDoor.Normal && audioPorta == null && clipPorta != null)
+            audioPorta.PlayOneShot(clipPorta);
+
+        if (type == TypeDoor.Freezer && audioFreezer == null && clipFreezer != null)
+            audioFreezer.PlayOneShot(clipFreezer);
+          
     }
 
     private void ToggleLock()

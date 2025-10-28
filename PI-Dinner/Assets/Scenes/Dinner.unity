@@ -5621,6 +5621,10 @@ MonoBehaviour:
   shakeSpeed: 23
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
+  audioPorta: {fileID: 0}
+  clipPorta: {fileID: 0}
+  audioFreezer: {fileID: 0}
+  clipFreezer: {fileID: 0}
   requireKeyToLock: 1
 --- !u!65 &157337708
 BoxCollider:
@@ -20916,6 +20920,10 @@ MonoBehaviour:
   shakeSpeed: 8
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
+  audioPorta: {fileID: 0}
+  clipPorta: {fileID: 0}
+  audioFreezer: {fileID: 0}
+  clipFreezer: {fileID: 0}
   requireKeyToLock: 1
 --- !u!1001 &605547775
 PrefabInstance:
@@ -31746,7 +31754,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: f80b663c3b7708641ae1b2fa74a3ff97, type: 2}
+      objectReference: {fileID: 2100000, guid: 428d5eeb6368d5f47bd1ed5fde27aa02, type: 2}
     - target: {fileID: 919132149155446097, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
       propertyPath: m_Name
       value: Chave
@@ -33912,6 +33920,10 @@ MonoBehaviour:
   shakeSpeed: 8
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
+  audioPorta: {fileID: 0}
+  clipPorta: {fileID: 0}
+  audioFreezer: {fileID: 0}
+  clipFreezer: {fileID: 0}
   requireKeyToLock: 1
 --- !u!65 &1047950637
 BoxCollider:
@@ -33975,6 +33987,10 @@ MonoBehaviour:
   shakeSpeed: 8
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
+  audioPorta: {fileID: 0}
+  clipPorta: {fileID: 0}
+  audioFreezer: {fileID: 0}
+  clipFreezer: {fileID: 0}
   requireKeyToLock: 1
 --- !u!65 &1047950640
 BoxCollider:
@@ -43325,6 +43341,10 @@ MonoBehaviour:
   shakeSpeed: 2
   audioSource: {fileID: 1330476688}
   freezerSound: {fileID: 8300000, guid: b56dedf6e9de98c4c920ed386d854812, type: 3}
+  audioPorta: {fileID: 0}
+  clipPorta: {fileID: 0}
+  audioFreezer: {fileID: 0}
+  clipFreezer: {fileID: 0}
   requireKeyToLock: 1
 --- !u!114 &1330476680
 MonoBehaviour:
@@ -60504,6 +60524,10 @@ MonoBehaviour:
   shakeSpeed: 8
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
+  audioPorta: {fileID: 0}
+  clipPorta: {fileID: 0}
+  audioFreezer: {fileID: 0}
+  clipFreezer: {fileID: 0}
   requireKeyToLock: 1
 --- !u!1 &1870066192
 GameObject:
