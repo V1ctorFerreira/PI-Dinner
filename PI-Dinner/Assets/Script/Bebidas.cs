@@ -7,13 +7,13 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
     [Header("Bebida")]
     [SerializeField] private TypeDrink type;
 
-    [Header("Código player pegar")]
+    [Header("Codigo player pegar")]
     [SerializeField] private PlayerPegar player;
 
-    [Header("Partícula vidro quebrado")]
+    [Header("Particula vidro quebrado")]
     [SerializeField] private ParticleSystem brokenGlass;
 
-    [Header("Áudio ao cair")]
+    [Header("Audio ao cair")]
     [SerializeField] private AudioClip somRefrigerante;
     [SerializeField] private AudioClip somAgua;
     [SerializeField] private AudioClip somCerveja;
@@ -43,6 +43,9 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
         {
             transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
         }
+
+
+
     }
 
     public Rigidbody GetRigidbody() => rb;

@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using TMPro;
 
-public class QuadroPedido : MonoBehaviour
+public class QuadroPedido : MonoBehaviour,IInteragivel
 {
     [Header("Textos dos Pedidos")]
     [SerializeField] private TextMeshPro textoComida;
@@ -54,5 +54,11 @@ public class QuadroPedido : MonoBehaviour
         if (textoBebida != null) textoBebida.text = "";
 
        
+    }
+    public void Interact() { }
+
+    public string GetInteractionText()
+    {
+        return "Quadro Dos Pedido";
     }
 }

@@ -32,7 +32,7 @@ public class Crosshair : MonoBehaviour
         if (instance != null)
         {
            
-            if (text != "Grelha" && text != "Lixeira" && text != "Rádio")
+            if (text != "Grelha" && text != "Lixeira" && text != "Rádio" && text != "Quadro Dos Pedido")
             {
                 instance.crosshair.sprite = instance.interactSprite;
             }
