@@ -39,14 +39,33 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
 
     private void LateUpdate()
     {
-        if (IsHeld)
+        if (!IsHeld) return;
+
+        switch (type)
         {
-            transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
+            case TypeDrink.Água:
+
+                transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
+                break;
+
+            case TypeDrink.Cerveja:
+
+                transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
+                break;
+
+            case TypeDrink.Refrigerante:
+
+                transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
+                break;
+
+
+            case TypeDrink.Água_Coco:
+
+                transform.rotation = Quaternion.Euler(0, 0f, 0f);
+                break;
         }
-
-
-
     }
+
 
     public Rigidbody GetRigidbody() => rb;
 
