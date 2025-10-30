@@ -5627,9 +5627,8 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 157337713}
-  clipPorta: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
-  audioFreezer: {fileID: 0}
-  clipFreezer: {fileID: 0}
+  clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
+  clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
   requireKeyToLock: 1
 --- !u!65 &157337708
 BoxCollider:
@@ -21027,9 +21026,8 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 0}
-  clipPorta: {fileID: 0}
-  audioFreezer: {fileID: 0}
-  clipFreezer: {fileID: 0}
+  clipPortaAbrindo: {fileID: 0}
+  clipPortaFechando: {fileID: 0}
   requireKeyToLock: 1
 --- !u!1001 &605547775
 PrefabInstance:
@@ -34048,9 +34046,8 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 0}
-  clipPorta: {fileID: 0}
-  audioFreezer: {fileID: 0}
-  clipFreezer: {fileID: 8300000, guid: b288dbd9dbdc9a8459674286d253621a, type: 3}
+  clipPortaAbrindo: {fileID: 0}
+  clipPortaFechando: {fileID: 0}
   requireKeyToLock: 1
 --- !u!65 &1047950637
 BoxCollider:
@@ -34115,9 +34112,8 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 0}
-  clipPorta: {fileID: 0}
-  audioFreezer: {fileID: 0}
-  clipFreezer: {fileID: 8300000, guid: b288dbd9dbdc9a8459674286d253621a, type: 3}
+  clipPortaAbrindo: {fileID: 0}
+  clipPortaFechando: {fileID: 0}
   requireKeyToLock: 1
 --- !u!65 &1047950640
 BoxCollider:
@@ -43475,9 +43471,8 @@ MonoBehaviour:
   audioSource: {fileID: 1330476688}
   freezerSound: {fileID: 8300000, guid: b56dedf6e9de98c4c920ed386d854812, type: 3}
   audioPorta: {fileID: 0}
-  clipPorta: {fileID: 0}
-  audioFreezer: {fileID: 0}
-  clipFreezer: {fileID: 0}
+  clipPortaAbrindo: {fileID: 0}
+  clipPortaFechando: {fileID: 0}
   requireKeyToLock: 1
 --- !u!114 &1330476680
 MonoBehaviour:
@@ -60669,9 +60664,8 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 0}
-  clipPorta: {fileID: 0}
-  audioFreezer: {fileID: 0}
-  clipFreezer: {fileID: 0}
+  clipPortaAbrindo: {fileID: 0}
+  clipPortaFechando: {fileID: 0}
   requireKeyToLock: 1
 --- !u!1 &1870066192
 GameObject:
