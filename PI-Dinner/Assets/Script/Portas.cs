@@ -26,9 +26,7 @@ public class Porta : MonoBehaviour, IInteragivel
     [Header("Som Porta Normal")]
     [SerializeField] AudioSource audioPorta;
     [SerializeField] AudioClip clipPorta;
-    [Header("Som Freezer")]
-    [SerializeField] AudioSource audioFreezer;
-    [SerializeField] AudioClip clipFreezer;
+   
 
 
     [SerializeField] private bool requireKeyToLock = true;
@@ -126,8 +124,7 @@ public class Porta : MonoBehaviour, IInteragivel
         if (type == TypeDoor.Normal && audioPorta != null && clipPorta != null)
            audioPorta.PlayOneShot(clipPorta);
 
-        if(type == TypeDoor.Freezer && audioFreezer != null && clipFreezer != null)
-            audioFreezer.PlayOneShot(clipFreezer);
+       
 
     }
     private void Close()
@@ -141,8 +138,7 @@ public class Porta : MonoBehaviour, IInteragivel
         if (type == TypeDoor.Normal && audioPorta == null && clipPorta != null)
             audioPorta.PlayOneShot(clipPorta);
 
-        if (type == TypeDoor.Freezer && audioFreezer == null && clipFreezer != null)
-            audioFreezer.PlayOneShot(clipFreezer);
+        
           
     }
 
