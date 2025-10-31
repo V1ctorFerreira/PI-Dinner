@@ -86,6 +86,7 @@ public class Telefone : MonoBehaviour, IInteragivel
     {
         canInteract = false;
         player4.playerCanMove = false;
+        player4.cameraCanMove = false;
 
        
         yield return new WaitUntil(() => !Input.GetButton("Fire1"));
@@ -148,6 +149,7 @@ public class Telefone : MonoBehaviour, IInteragivel
 
         canInteract = true;
         player4.playerCanMove = true;
+        player4.cameraCanMove = true;
     }
 
 
