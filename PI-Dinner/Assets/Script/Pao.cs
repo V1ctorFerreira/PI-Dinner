@@ -57,7 +57,7 @@ public class Pao : MonoBehaviour, IPegavel, IInteragivel
         return breadType switch
         {
             BreadType.Hamburguer => "Pão Hambúrguer",
-            BreadType.HotDog => "Pão Cachorro Quente",
+            BreadType.HotDog => "Pão Cachorro-Quente",
             _ => "Pão"
         };
     }

@@ -969,8 +969,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf7179ea092cc494791a1d51770b23da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lixeira
-  maxAngle: 4.2
-  duration: 1
+  maxAngle: 4.21
+  duration: 1.1
   throwSound: {fileID: 8300000, guid: 5df166a6c6b6cf94e8ae5be6c187d1f4, type: 3}
 --- !u!136 &32605450
 CapsuleCollider:
@@ -10883,7 +10883,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.15802161, y: -0.007}
+  m_AnchoredPosition: {x: -0.15728, y: -0.007}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &287313037
@@ -10908,8 +10908,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 175f245a08d83e6408621017092b52a3, type: 2}
+  m_sharedMaterial: {fileID: 8551250685027400458, guid: 175f245a08d83e6408621017092b52a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10971,7 +10971,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 4.525057, y: 2.5610106, z: 14.518515, w: 2.2838438}
+  m_margin: {x: 4.525057, y: 2.5610106, z: 15.050602, w: 2.2838438}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -11005,7 +11005,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 8551250685027400458, guid: 175f245a08d83e6408621017092b52a3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -31091,8 +31091,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 175f245a08d83e6408621017092b52a3, type: 2}
+  m_sharedMaterial: {fileID: 8551250685027400458, guid: 175f245a08d83e6408621017092b52a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -31154,7 +31154,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 4.525057, y: 2.5610106, z: 14.616984, w: 2.2838}
+  m_margin: {x: 4.525057, y: 2.5610106, z: 15.108285, w: 2.2838}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -31188,7 +31188,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 8551250685027400458, guid: 175f245a08d83e6408621017092b52a3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -31219,7 +31219,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 940960405}
   m_LocalRotation: {x: 0.00000041093173, y: 0.7071067, z: 0.7071068, w: 0.00000041093165}
-  m_LocalPosition: {x: 0, y: 0, z: 0.009999999}
+  m_LocalPosition: {x: 0, y: 0, z: 0.0083}
   m_LocalScale: {x: 0.03036437, y: 0.029940128, z: 0.07061342}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -31227,7 +31227,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.16643, y: -0.007}
+  m_AnchoredPosition: {x: -0.166, y: -0.007}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &943936785
@@ -42161,7 +42161,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1276681380}
   m_LocalRotation: {x: 0.00000041093173, y: 0.7071067, z: 0.7071068, w: 0.00000041093165}
-  m_LocalPosition: {x: 0, y: 0, z: 0.010999998}
+  m_LocalPosition: {x: 0, y: 0, z: 0.01}
   m_LocalScale: {x: 0.03036437, y: 0.029940128, z: 0.07061342}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -42194,8 +42194,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 175f245a08d83e6408621017092b52a3, type: 2}
+  m_sharedMaterial: {fileID: 8551250685027400458, guid: 175f245a08d83e6408621017092b52a3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -42219,8 +42219,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.48
-  m_fontSizeBase: 0.48
+  m_fontSize: 0.45
+  m_fontSizeBase: 0.45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -42291,7 +42291,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  - {fileID: 8551250685027400458, guid: 175f245a08d83e6408621017092b52a3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -48596,38 +48596,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1460802964}
   m_Mesh: {fileID: 4583407886439279732, guid: e089e40f3529dce458919d336efd2087, type: 3}
---- !u!1 &1461427347
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1461427348}
-  m_Layer: 0
-  m_Name: TelefoneManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1461427348
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1461427347}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 22.97, y: 2.01, z: 24.02}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 543450653159955643}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1462323085
 GameObject:
   m_ObjectHideFlags: 0
@@ -56811,7 +56779,7 @@ MonoBehaviour:
   zoomFOV: 37
   zoomSpeed: 19
   destinationPoint: {fileID: 1148510363}
-  walkSpeed: 2
+  walkSpeed: 1.22
   typingAudio: {fileID: 1760055404}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
@@ -62202,7 +62170,7 @@ MonoBehaviour:
   startFadeDistance: 30
   maxFadeDistance: 34.2
   maxDarkness: 0.921
-  moveSpeed: 4.2
+  moveSpeed: 4.21
   stopDistance: 23
   rotationSpeed: 2.1
 --- !u!4 &1910962873
@@ -70277,8 +70245,8 @@ Transform:
   m_GameObject: {fileID: 919132148621755905}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.70710576, z: -0, w: 0.7071079}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.12, y: 0.12, z: 0.12}
+  m_LocalPosition: {x: 22.97, y: 2.01, z: 24.02}
+  m_LocalScale: {x: 0.12000003, y: 0.12, z: 0.12000003}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3745622627812673502}
@@ -70286,7 +70254,7 @@ Transform:
   - {fileID: 5680519943920745321}
   - {fileID: 2064186658}
   - {fileID: 1060821476}
-  m_Father: {fileID: 1461427348}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!4 &543450653359698308 stripped
 Transform:
@@ -70472,9 +70440,6 @@ GameObject:
   - component: {fileID: 3745622627812673502}
   - component: {fileID: 5334037119862960448}
   - component: {fileID: 4539702727851224479}
-  - component: {fileID: 5334037119862960449}
-  - component: {fileID: 5334037119862960450}
-  - component: {fileID: 5334037119862960451}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -70621,13 +70586,83 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 543450653159955643}
+  - component: {fileID: 919132148621755906}
+  - component: {fileID: 919132148621755907}
+  - component: {fileID: 919132148621755908}
   m_Layer: 0
-  m_Name: Telefone 2
+  m_Name: TelefoneManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &919132148621755906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919132148621755905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 066d24fb35966ab4d9cf49841c99999d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 583417244}
+  player4: {fileID: 1096095980}
+  textDisplay: {fileID: 2100566600}
+  firstDialogue:
+  - "Fala chefe,como tu esta campe\xE3o,tu certo?"
+  - beleze ai trablha ai lucro em
+  - tchau flw,depois entrar no Clash
+  secondDialogue:
+  - ...
+  typingSpeed: 0.0715
+  dialogueColor: {r: 0.6132076, g: 0.6132076, b: 0.6132076, a: 1}
+  interactDistance: 1.6
+  typingAudio: {fileID: 2064186659}
+  ringAudio: {fileID: 1060821477}
+  ringDelay: 16
+  npcScript: {fileID: 1760055401}
+--- !u!114 &919132148621755907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919132148621755905}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!65 &919132148621755908
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919132148621755905}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.33, y: 4.26, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &919132148660715003
 GameObject:
   m_ObjectHideFlags: 0
@@ -72804,73 +72839,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 832149484735744308}
   m_Mesh: {fileID: -5495902117074765545, guid: fd555ec615bbab04dbf458334a6a3bc6, type: 3}
---- !u!114 &5334037119862960449
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 832149484735744308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 066d24fb35966ab4d9cf49841c99999d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 583417244}
-  player4: {fileID: 1096095980}
-  textDisplay: {fileID: 2100566600}
-  firstDialogue:
-  - "Fala chefe,como tu esta campe\xE3o,tu certo?"
-  - beleze ai trablha ai lucro em
-  - tchau flw,depois entrar no Clash
-  secondDialogue:
-  - ...
-  typingSpeed: 0.0715
-  dialogueColor: {r: 0.6132076, g: 0.6132076, b: 0.6132076, a: 1}
-  interactDistance: 1.5
-  typingAudio: {fileID: 2064186659}
-  ringAudio: {fileID: 1060821477}
-  ringDelay: 16
-  npcScript: {fileID: 1760055401}
---- !u!114 &5334037119862960450
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 832149484735744308}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!65 &5334037119862960451
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 832149484735744308}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.020000007, y: 0.020000007, z: 0.02}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5341627262975676883
 GameObject:
   m_ObjectHideFlags: 0
@@ -76246,7 +76214,7 @@ SceneRoots:
   - {fileID: 1906413333}
   - {fileID: 103386329}
   - {fileID: 1701442610}
-  - {fileID: 1461427348}
+  - {fileID: 543450653159955643}
   - {fileID: 1116146479}
   - {fileID: 832575519}
   - {fileID: 634919086}
