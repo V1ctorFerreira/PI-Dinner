@@ -107,6 +107,7 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
             {
                 wasThrown = false;
                 stuck = true;
+             thrownByPlayer = true;
                 ContactPoint contact = collision.contacts[0];
                 Vector3 impactPoint = contact.point;
                 Vector3 impactNormal = contact.normal;
