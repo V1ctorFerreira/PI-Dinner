@@ -213,6 +213,8 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
 
         if (quadro != null)
             quadro.LimparQuadro();
+
+        NPCManager.Instance.ClienteAtendido(gameObject);
     }
 
     void MoveToPoint(Transform point)

@@ -6,7 +6,7 @@ public class NPCManager : MonoBehaviour
 {
     [Header("Clientes")]
     [SerializeField] private List<GameObject> clientes = new List<GameObject>();
-    [Header("Tempo pro proximo cliente andar")]
+    [Header("Tempo pro próximo cliente andar")]
     [SerializeField] private float delayProximoCliente = 3f;
     private int clienteAtual = -1;
 
@@ -36,6 +36,31 @@ public class NPCManager : MonoBehaviour
         {
             clientes[clienteAtual].SetActive(true);
         }
-        
+        else
+        {
+           
+            GameManager.Instance.CheckClientsFinished();
+        }
+    }
+
+  
+    public void ClienteAtendido(GameObject cliente)
+    {
+        if (clientes.Contains(cliente))
+        {
+            clientes.Remove(cliente);
+
+            if (clientes.Count == 0)
+            {
+               
+                GameManager.Instance.CheckClientsFinished();
+            }
+        }
+    }
+
+   
+    public bool AllClientsServed()
+    {
+        return clientes.Count == 0;
     }
 }
