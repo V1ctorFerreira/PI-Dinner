@@ -9,6 +9,7 @@ public class NPCManager : MonoBehaviour
     [Header("Tempo pro próximo cliente andar")]
     [SerializeField] private float delayProximoCliente = 3f;
     private int clienteAtual = -1;
+    private int clientesAtendidos = 0;
 
     public static NPCManager Instance { get; private set; }
 
@@ -50,6 +51,8 @@ public class NPCManager : MonoBehaviour
         {
             clientes.Remove(cliente);
 
+            clientesAtendidos++;
+
             if (clientes.Count == 0)
             {
                
@@ -57,8 +60,12 @@ public class NPCManager : MonoBehaviour
             }
         }
     }
+    public int GetClientesAtendidos()
+    {
+        return clientesAtendidos;
+    }
 
-   
+
     public bool AllClientsServed()
     {
         return clientes.Count == 0;
