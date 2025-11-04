@@ -8,8 +8,18 @@ public class PlayerPegar : MonoBehaviour
     [SerializeField] private float throwForce = 3f;
     [SerializeField] private float throwForceFaca = 8f;
 
+    [SerializeField] private AudioClip throwSoundDefault; 
+    private AudioSource audioSource;
+
     private IPegavel heldItem;
     private Outline heldOutline;
+
+    private void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+    }
 
     private void Update()
     {
@@ -124,6 +134,10 @@ public class PlayerPegar : MonoBehaviour
             else
             {
                 rb.linearVelocity = playerCamera.forward * throwForce;
+
+                
+                if (throwSoundDefault != null && audioSource != null)
+                    audioSource.PlayOneShot(throwSoundDefault);
             }
         }
 
