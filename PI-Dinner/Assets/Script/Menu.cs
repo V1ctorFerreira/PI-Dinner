@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Playables;
 using System.Collections;
@@ -15,18 +15,20 @@ public class Menu : MonoBehaviour
     [SerializeField] private PlayableDirector introTimeline;
 
     [Header("Som")]
-    [SerializeField] private AudioSource clickSound;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip moveSound;               
+    [SerializeField] private AudioClip confirmSound;           
 
     [Header("Cena do Jogo")]
     [SerializeField] private string gameSceneName = "GameScene";
 
-    [Header("Bot�es Menu")]
+    [Header("Botões de Menu")]
     [SerializeField] private Button[] menuButtons;
     [SerializeField] private GameObject selectionIndicator;
-    [SerializeField] private float indicatorOffsetX = -120f; 
-    [SerializeField] private float indicatorOffsetY = 5f;   
+    [SerializeField] private float indicatorOffsetX = -120f;
+    [SerializeField] private float indicatorOffsetY = 5f;
 
-    [Header("Cor")]
+    [Header("Cor do Texto")]
     [SerializeField] private Color normalTextColor = Color.white;
     [SerializeField] private Color selectedTextColor = Color.yellow;
 
@@ -36,7 +38,7 @@ public class Menu : MonoBehaviour
 
     private void Start()
     {
-       
+      
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
 
@@ -46,7 +48,6 @@ public class Menu : MonoBehaviour
         if (selectionIndicator)
             selectionIndicator.SetActive(false);
 
-       
         foreach (var btn in menuButtons)
             SetButtonTextColor(btn, normalTextColor);
     }
@@ -97,13 +98,13 @@ public class Menu : MonoBehaviour
         SetButtonTextColor(menuButtons[currentIndex], normalTextColor);
 
         currentIndex += direction;
-
         if (currentIndex < 0) currentIndex = menuButtons.Length - 1;
         else if (currentIndex >= menuButtons.Length) currentIndex = 0;
 
         SelectButton(currentIndex);
 
-        if (clickSound) clickSound.Play();
+        
+        PlaySound(moveSound);
     }
 
     private void SelectButton(int index)
@@ -124,7 +125,6 @@ public class Menu : MonoBehaviour
             RectTransform btnRect = btn.GetComponent<RectTransform>();
             Vector3 buttonPos = btnRect.position;
 
-           
             selectionIndicator.transform.position = new Vector3(
                 buttonPos.x + indicatorOffsetX,
                 buttonPos.y + indicatorOffsetY,
@@ -142,36 +142,40 @@ public class Menu : MonoBehaviour
 
     private void ConfirmSelection()
     {
+       
+        PlaySound(confirmSound);
+
         Button btn = menuButtons[currentIndex];
         if (btn != null)
             btn.onClick.Invoke();
     }
 
+    private void PlaySound(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
+    }
+
     public void PlayGame()
     {
-        if (clickSound) clickSound.Play();
         StartCoroutine(LoadGameScene());
     }
 
     private IEnumerator LoadGameScene()
     {
-        if (clickSound)
-            yield return new WaitForSeconds(clickSound.clip.length);
-
+        yield return new WaitForSeconds(confirmSound != null ? confirmSound.length : 0f);
         SceneManager.LoadScene(gameSceneName);
     }
 
     public void QuitGame()
     {
-        if (clickSound) clickSound.Play();
+        PlaySound(confirmSound);
         StartCoroutine(QuitAfterSound());
     }
 
     private IEnumerator QuitAfterSound()
     {
-        if (clickSound)
-            yield return new WaitForSeconds(clickSound.clip.length);
-
+        yield return new WaitForSeconds(confirmSound != null ? confirmSound.length : 0f);
         Application.Quit();
     }
 }
