@@ -89,7 +89,7 @@ public class Menu : MonoBehaviour
         if (clickSound)
             yield return new WaitForSeconds(clickSound.clip.length);
 
-        Debug.Log("Quitting game...");
+        
         Application.Quit();
     }
 }
