@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 1c5fcdde154d3344e94112241f2fdccc
+guid: ca47020fb2133054c9bb26c3bd8639b3
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -110,23 +110,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Design sem nome_0
+      name: Design sem nome 1_0
       rect:
         serializedVersion: 2
-        x: 117
-        y: 96
-        width: 523
-        height: 300
+        x: 36
+        y: 15
+        width: 1838
+        height: 1046
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f801c8ab49ed97946b6967d13bc0f916
-      internalID: 1267979146
+      spriteID: 792db73e82bed624d97dbcf56009bc6e
+      internalID: 638020084
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 79417a2ab12c8eb48987bd6e8eefcf18
+    spriteID: 70ea7fd98185f0d4c822245e13d4e0d5
     internalID: 0
     vertices: []
     indices: 
@@ -145,7 +145,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Design sem nome_0: 1267979146
+      Design sem nome 1_0: 638020084
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
