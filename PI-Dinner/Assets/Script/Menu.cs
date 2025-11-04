@@ -16,29 +16,33 @@ public class Menu : MonoBehaviour
 
     [Header("Som")]
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip moveSound;               
-    [SerializeField] private AudioClip confirmSound;           
+    [SerializeField] private AudioClip moveSound;
+    [SerializeField] private AudioClip confirmSound;
 
     [Header("Cena do Jogo")]
     [SerializeField] private string gameSceneName = "GameScene";
 
-    [Header("Botões de Menu")]
+    [Header("Botões Menu")]
     [SerializeField] private Button[] menuButtons;
     [SerializeField] private GameObject selectionIndicator;
     [SerializeField] private float indicatorOffsetX = -120f;
     [SerializeField] private float indicatorOffsetY = 5f;
 
-    [Header("Cor do Texto")]
+    [Header("Cor")]
     [SerializeField] private Color normalTextColor = Color.white;
     [SerializeField] private Color selectedTextColor = Color.yellow;
 
+    [Header("Fade")]
+    [SerializeField] private CanvasGroup fadeCanvas;
+    [SerializeField] private float fadeDuration = 1.5f;
+
     private bool introStarted = false;
+    private bool introFinished = false;
     private int currentIndex = 0;
     private bool menuActive = false;
 
     private void Start()
     {
-      
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
 
@@ -50,6 +54,14 @@ public class Menu : MonoBehaviour
 
         foreach (var btn in menuButtons)
             SetButtonTextColor(btn, normalTextColor);
+
+      
+        if (fadeCanvas)
+        {
+            fadeCanvas.alpha = 1f;
+            fadeCanvas.gameObject.SetActive(true);
+            StartCoroutine(FadeIn()); 
+        }
     }
 
     private void Update()
@@ -76,19 +88,38 @@ public class Menu : MonoBehaviour
         introStarted = true;
         pressAnyKeyScreen.SetActive(false);
 
+        introFinished = false;
+
         if (introTimeline)
+        {
             introTimeline.Play();
+            introTimeline.stopped += OnIntroFinished;
+        }
 
-        yield return new WaitUntil(() => introTimeline.state != PlayState.Playing);
-
-        mainMenuPanel.SetActive(true);
-        menuActive = true;
+      
+        yield return new WaitUntil(() => introFinished);
 
        
+        yield return StartCoroutine(FadeOut());
+
+      
+        yield return new WaitForSeconds(0.5f);
+
+       
+        mainMenuPanel.SetActive(true);
+        menuActive = true;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
+        yield return StartCoroutine(FadeIn());
+
         SelectButton(currentIndex);
+    }
+
+    private void OnIntroFinished(PlayableDirector director)
+    {
+        introFinished = true;
+        introTimeline.stopped -= OnIntroFinished;
     }
 
     private void MoveSelection(int direction)
@@ -102,8 +133,6 @@ public class Menu : MonoBehaviour
         else if (currentIndex >= menuButtons.Length) currentIndex = 0;
 
         SelectButton(currentIndex);
-
-        
         PlaySound(moveSound);
     }
 
@@ -142,9 +171,7 @@ public class Menu : MonoBehaviour
 
     private void ConfirmSelection()
     {
-       
         PlaySound(confirmSound);
-
         Button btn = menuButtons[currentIndex];
         if (btn != null)
             btn.onClick.Invoke();
@@ -158,12 +185,13 @@ public class Menu : MonoBehaviour
 
     public void PlayGame()
     {
-        StartCoroutine(LoadGameScene());
+        StartCoroutine(LoadGameSceneWithFade());
     }
 
-    private IEnumerator LoadGameScene()
+    private IEnumerator LoadGameSceneWithFade()
     {
         yield return new WaitForSeconds(confirmSound != null ? confirmSound.length : 0f);
+        yield return StartCoroutine(FadeOut());
         SceneManager.LoadScene(gameSceneName);
     }
 
@@ -177,5 +205,36 @@ public class Menu : MonoBehaviour
     {
         yield return new WaitForSeconds(confirmSound != null ? confirmSound.length : 0f);
         Application.Quit();
+    }
+
+    private IEnumerator FadeIn()
+    {
+        if (fadeCanvas == null) yield break;
+
+        fadeCanvas.gameObject.SetActive(true);
+        float elapsed = 0f;
+        while (elapsed < fadeDuration)
+        {
+            fadeCanvas.alpha = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        fadeCanvas.alpha = 0f;
+        fadeCanvas.gameObject.SetActive(false);
+    }
+
+    private IEnumerator FadeOut()
+    {
+        if (fadeCanvas == null) yield break;
+
+        fadeCanvas.gameObject.SetActive(true);
+        float elapsed = 0f;
+        while (elapsed < fadeDuration)
+        {
+            fadeCanvas.alpha = Mathf.Lerp(0f, 1f, elapsed / fadeDuration);
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+        fadeCanvas.alpha = 1f;
     }
 }
