@@ -63,6 +63,68 @@ MonoBehaviour:
   intensity:
     m_OverrideState: 1
     m_Value: 0.1
+--- !u!114 &-3972388359662791201
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bd3a97acc7ef644da680b9eb611919e, type: 3}
+  m_Name: CathodeRayTubeVolume
+  m_EditorClassIdentifier: com.hauntedpsx.render-pipelines.psx.Runtime::HauntedPSX.RenderPipelines.PSX.Runtime.CathodeRayTubeVolume
+  active: 1
+  isEnabled:
+    m_OverrideState: 1
+    m_Value: 1
+  bloom:
+    m_OverrideState: 0
+    m_Value: 0.0625
+  grateMaskMode:
+    m_OverrideState: 1
+    m_Value: 0
+  grateMaskTexture:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
+    dimension: 1
+  grateMaskScale:
+    m_OverrideState: 1
+    m_Value: 1
+  scanlineSharpness:
+    m_OverrideState: 1
+    m_Value: 0.5
+  imageSharpness:
+    m_OverrideState: 0
+    m_Value: 0.5
+  bloomSharpnessX:
+    m_OverrideState: 0
+    m_Value: 0
+  bloomSharpnessY:
+    m_OverrideState: 0
+    m_Value: 0
+  noiseIntensity:
+    m_OverrideState: 0
+    m_Value: 0.1
+  noiseSaturation:
+    m_OverrideState: 0
+    m_Value: 1
+  grateMaskIntensityMin:
+    m_OverrideState: 0
+    m_Value: 0.25
+  grateMaskIntensityMax:
+    m_OverrideState: 0
+    m_Value: 0.75
+  barrelDistortionX:
+    m_OverrideState: 0
+    m_Value: 0.125
+  barrelDistortionY:
+    m_OverrideState: 0
+    m_Value: 0.33333334
+  vignette:
+    m_OverrideState: 0
+    m_Value: 0.5
 --- !u!114 &-3357603926938260329
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -229,10 +291,10 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: -0.23
+    m_Value: -0.6
   contrast:
     m_OverrideState: 1
-    m_Value: 58
+    m_Value: 12.6
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 0.990566, g: 0.9017889, b: 0.9017889, a: 1}

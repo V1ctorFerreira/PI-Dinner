@@ -51303,6 +51303,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
     - target: {fileID: 4459864850019384740, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
+      propertyPath: bobSpeed
+      value: 2.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459864850019384740, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: enableJump
       value: 0
       objectReference: {fileID: 0}
@@ -56374,7 +56378,7 @@ MonoBehaviour:
   dialogueColor: {r: 0.8018868, g: 0.7591008, b: 0.17021184, a: 1}
   interactDistance: 3.3
   zoomFOV: 37
-  zoomSpeed: 21
+  zoomSpeed: 18
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.22
   typingAudio: {fileID: 1760055404}
