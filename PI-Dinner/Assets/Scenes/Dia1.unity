@@ -18897,7 +18897,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 0e6b2d63e26d55744bdd80f88897e6f4, type: 2}
     - target: {fileID: 919132149155446097, guid: f2d9fe7575cb2d846b6ba009e14d28aa, type: 3}
       propertyPath: m_Name
-      value: QueijoFatia 2
+      value: Queijo
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f2d9fe7575cb2d846b6ba009e14d28aa, type: 3}
       propertyPath: m_Layer
@@ -65151,7 +65151,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 08c402bad7085424ead3323255475454, type: 3}
       propertyPath: m_Name
-      value: LettuceSlice
+      value: Alface
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 08c402bad7085424ead3323255475454, type: 3}
       propertyPath: m_Layer
@@ -74813,7 +74813,7 @@ PrefabInstance:
       objectReference: {fileID: 1989161430}
     - target: {fileID: 8954462003537370560, guid: aaef23b50e7187e49a1efd5207384c3a, type: 3}
       propertyPath: m_Name
-      value: CarneCrua
+      value: Carne
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
