@@ -5586,14 +5586,11 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -0.5, y: 0, z: 0}
   openOffsetDireita: {x: 0.5, y: 0, z: 0}
   speed: 2
-  shakeAngle: 4
-  shakeSpeed: 23
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 157337713}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  requireKeyToLock: 1
 --- !u!65 &157337708
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5629,7 +5626,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMode: 0
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 10
+  outlineWidth: 6.73
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -20816,14 +20813,11 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -1.3, y: 0, z: 0}
   openOffsetDireita: {x: 0, y: 0, z: 0}
   speed: 2
-  shakeAngle: 15
-  shakeSpeed: 8
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 0}
   clipPortaAbrindo: {fileID: 0}
   clipPortaFechando: {fileID: 0}
-  requireKeyToLock: 1
 --- !u!1001 &605547775
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31374,145 +31368,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 953941327}
   m_Mesh: {fileID: 6882987120644314916, guid: 0589dee5583c6cd4e8b9c26b2320919a, type: 3}
---- !u!1001 &956018368
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 17.54
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 1.37
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 26.6
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071067
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 428d5eeb6368d5f47bd1ed5fde27aa02, type: 2}
-    - target: {fileID: 919132149155446097, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      propertyPath: m_Name
-      value: Chave
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 956018371}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 956018370}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 956018375}
-  m_SourcePrefab: {fileID: 100100000, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
---- !u!1 &956018369 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 745150b76a65fd040b57b65c5d069ec8, type: 3}
-  m_PrefabInstance: {fileID: 956018368}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &956018370
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 956018369}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!65 &956018371
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 956018369}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.07559844, y: 0.11543475, z: 0.017458826}
-  m_Center: {x: -0.0033915988, y: 0.0007187774, z: 0.008934147}
---- !u!114 &956018375
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 956018369}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d92e59397db385498dfee5d710fbfdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerTag: Player
 --- !u!1 &964028970 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: aedf3ec17c0329d4e86ed5f4d35d6516, type: 3}
@@ -33751,14 +33606,11 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -1.3, y: 0, z: 0}
   openOffsetDireita: {x: 0, y: 0, z: 0}
   speed: 2
-  shakeAngle: 15
-  shakeSpeed: 8
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 0}
   clipPortaAbrindo: {fileID: 0}
   clipPortaFechando: {fileID: 0}
-  requireKeyToLock: 1
 --- !u!65 &1047950637
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -33817,14 +33669,11 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -0.5, y: 0, z: 0}
   openOffsetDireita: {x: 1.409, y: 0.1, z: -0.058}
   speed: 2
-  shakeAngle: 15
-  shakeSpeed: 8
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 0}
   clipPortaAbrindo: {fileID: 0}
   clipPortaFechando: {fileID: 0}
-  requireKeyToLock: 1
 --- !u!65 &1047950640
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -41947,8 +41796,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.55
-  m_fontSizeBase: 0.55
+  m_fontSize: 0.58
+  m_fontSizeBase: 0.58
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -43194,14 +43043,11 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -0.5, y: 0, z: 0}
   openOffsetDireita: {x: 0.5, y: 0, z: 0}
   speed: 2
-  shakeAngle: 12
-  shakeSpeed: 2
   audioSource: {fileID: 1330476688}
   freezerSound: {fileID: 8300000, guid: 0c8e935f707fa4442a1df3b1027238ac, type: 3}
   audioPorta: {fileID: 0}
   clipPortaAbrindo: {fileID: 0}
   clipPortaFechando: {fileID: 0}
-  requireKeyToLock: 1
 --- !u!114 &1330476680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60456,14 +60302,11 @@ MonoBehaviour:
   openOffsetEsquerda: {x: -0.5, y: 0, z: 0}
   openOffsetDireita: {x: 1.409, y: 0.1, z: -0.058}
   speed: 2
-  shakeAngle: 15
-  shakeSpeed: 8
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 0}
   clipPortaAbrindo: {fileID: 0}
   clipPortaFechando: {fileID: 0}
-  requireKeyToLock: 1
 --- !u!1 &1870066192
 GameObject:
   m_ObjectHideFlags: 0
@@ -75333,7 +75176,6 @@ SceneRoots:
   - {fileID: 1129532209}
   - {fileID: 992693429}
   - {fileID: 1769861356}
-  - {fileID: 956018368}
   - {fileID: 1744461127}
   - {fileID: 4047007537461949448}
   - {fileID: 1691297932}
