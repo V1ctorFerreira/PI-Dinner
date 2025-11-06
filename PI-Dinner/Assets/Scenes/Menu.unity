@@ -671,7 +671,7 @@ PrefabInstance:
     - target: {fileID: -4738793171331680185, guid: 8b012f10e288c9d42afffd44a70bd935, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: c09b2d8203060354ba7d7f8c7df9c5b3, type: 2}
+      objectReference: {fileID: 2100000, guid: aa6b23e2af3c0eb49beed015eb9740ac, type: 2}
     - target: {fileID: -3897284600221751530, guid: 8b012f10e288c9d42afffd44a70bd935, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 
@@ -711,7 +711,7 @@ PrefabInstance:
     - target: {fileID: -2600625675488692632, guid: 8b012f10e288c9d42afffd44a70bd935, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: c09b2d8203060354ba7d7f8c7df9c5b3, type: 2}
+      objectReference: {fileID: 2100000, guid: aa6b23e2af3c0eb49beed015eb9740ac, type: 2}
     - target: {fileID: 919132149155446097, guid: 8b012f10e288c9d42afffd44a70bd935, type: 3}
       propertyPath: m_Name
       value: Vhs
