@@ -137,7 +137,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &199709542
 RectTransform:
   m_ObjectHideFlags: 0
@@ -712,6 +712,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vhs
       objectReference: {fileID: 0}
+    - target: {fileID: 4359687380634839313, guid: 8b012f10e288c9d42afffd44a70bd935, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
     - target: {fileID: 7666846425655380323, guid: 8b012f10e288c9d42afffd44a70bd935, type: 3}
       propertyPath: m_LocalScale.x
       value: 140.4
@@ -842,7 +846,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &704995407
 RectTransform:
   m_ObjectHideFlags: 0
@@ -861,8 +865,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -0.09500122}
+  m_SizeDelta: {x: 0, y: -0.18999733}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &704995408
 MonoBehaviour:
@@ -1206,6 +1210,12 @@ PlayableDirector:
     value: {fileID: 612845357}
   - key: {fileID: -1247189978322791853, guid: b4a2cc8c6445d4d40bc889bca7f48e5c, type: 2}
     value: {fileID: 5414314992717439930}
+  - key: {fileID: 5356442981418402239, guid: b4a2cc8c6445d4d40bc889bca7f48e5c, type: 2}
+    value: {fileID: 6622746361961591108}
+  - key: {fileID: 6418770511417174837, guid: b4a2cc8c6445d4d40bc889bca7f48e5c, type: 2}
+    value: {fileID: 6622746361961591108}
+  - key: {fileID: -6035689712027482781, guid: b4a2cc8c6445d4d40bc889bca7f48e5c, type: 2}
+    value: {fileID: 6622746361961591108}
   m_ExposedReferences:
     m_References: []
 --- !u!1 &1214224208
@@ -2211,9 +2221,9 @@ SceneRoots:
   - {fileID: 1396953833}
   - {fileID: 1027141509}
   - {fileID: 2049070831}
-  - {fileID: 612845355}
   - {fileID: 725400749}
   - {fileID: 2052055044}
   - {fileID: 579528603}
   - {fileID: 1434098091}
   - {fileID: 992900614}
+  - {fileID: 612845355}

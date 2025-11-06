@@ -45,7 +45,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Dither:
-        m_Texture: {fileID: 2800000, guid: 8f1b396bb851f324e8a41ab4b25b5f77, type: 3}
+        m_Texture: {fileID: 2800000, guid: 88a69091d8ef3b1428516743f4ad6688, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -65,7 +65,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Pallete:
-        m_Texture: {fileID: 2800000, guid: 602a988edd71e894285d7da0a14ac8f2, type: 3}
+        m_Texture: {fileID: 2800000, guid: 88a69091d8ef3b1428516743f4ad6688, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:

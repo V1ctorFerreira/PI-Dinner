@@ -8256,7 +8256,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: aedf3ec17c0329d4e86ed5f4d35d6516, type: 3}
       propertyPath: m_Name
-      value: Beer
+      value: Cerveja
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: aedf3ec17c0329d4e86ed5f4d35d6516, type: 3}
       propertyPath: m_Layer
@@ -15335,7 +15335,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4785a14c262922b4ab51345ffc3f857b, type: 3}
       propertyPath: m_Name
-      value: Soda
+      value: Refrigerante
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4785a14c262922b4ab51345ffc3f857b, type: 3}
       propertyPath: m_Layer
@@ -28692,7 +28692,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_Name
-      value: WaterBottle
+      value: "\xC1gua"
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_Layer
