@@ -4030,7 +4030,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 7c188a6c62e27de49855d701165f7cad, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -14327,7 +14327,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 53, y: 7, z: 13.9}
+  m_Size: {x: 53.2, y: 7, z: 14.5}
   m_Center: {x: -15, y: 3, z: 7}
 --- !u!4 &384152619
 Transform:
@@ -21896,11 +21896,11 @@ MonoBehaviour:
   outsideSource: {fileID: 119717495}
   insideSource: {fileID: 2042224896}
   outsideMusic: {fileID: 8300000, guid: c6ca1e24e559df545bec903c98dcbcfc, type: 3}
-  insideMusic: {fileID: 8300000, guid: 7193164751555b34280f8a4e93c27132, type: 3}
+  insideMusic: {fileID: 8300000, guid: a3f468e381fa1324284d75f5d42bf19a, type: 3}
   fadeSpeed: 0.8
   insideDistance: 10.2
   outsideVolume: 0.762
-  insideVolume: 0.733
+  insideVolume: 1
 --- !u!1 &635177026
 GameObject:
   m_ObjectHideFlags: 0
@@ -33798,7 +33798,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 1da436920c1a27247bd3fabfd65c04a6, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.761
+  m_Volume: 0.614
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -35010,6 +35010,7 @@ MonoBehaviour:
   throwForce: 5.6
   throwForceFaca: 13
   throwSoundDefault: {fileID: 8300000, guid: 5f628963ff59c3643a6527a99e53d51d, type: 3}
+  pickupSound: {fileID: 8300000, guid: 9254d2968cc7e774d9dd70ed346bb180, type: 3}
 --- !u!114 &1096095979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66341,9 +66342,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 8f8b575e675506f40b455c3c84817766, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.989
+  m_Volume: 0.889
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -70321,7 +70322,7 @@ MonoBehaviour:
   interactDistance: 1.6
   typingAudio: {fileID: 2064186659}
   ringAudio: {fileID: 1060821477}
-  ringDelay: 7
+  ringDelay: 13
   npcScript: {fileID: 1760055401}
 --- !u!114 &919132148621755907
 MonoBehaviour:

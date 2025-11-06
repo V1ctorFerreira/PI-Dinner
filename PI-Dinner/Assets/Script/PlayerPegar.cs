@@ -8,7 +8,9 @@ public class PlayerPegar : MonoBehaviour
     [SerializeField] private float throwForce = 3f;
     [SerializeField] private float throwForceFaca = 8f;
 
-    [SerializeField] private AudioClip throwSoundDefault; 
+    [Header("Sons")]
+    [SerializeField] private AudioClip throwSoundDefault;
+    [SerializeField] private AudioClip pickupSound;
     private AudioSource audioSource;
 
     private IPegavel heldItem;
@@ -25,7 +27,6 @@ public class PlayerPegar : MonoBehaviour
     {
         UpdateCrosshair();
 
-       
         if (Input.GetButtonDown("Fire1"))
         {
             Ray ray = new Ray(playerCamera.position, playerCamera.forward);
@@ -36,7 +37,6 @@ public class PlayerPegar : MonoBehaviour
             }
         }
 
-       
         if (Input.GetButtonDown("Fire2"))
         {
             DropItem();
@@ -82,7 +82,6 @@ public class PlayerPegar : MonoBehaviour
 
     public void TryPickUp(IPegavel item)
     {
-      
         if (heldItem == null)
         {
             heldItem = item;
@@ -102,7 +101,10 @@ public class PlayerPegar : MonoBehaviour
                 rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             }
 
-           
+            
+            if (pickupSound != null && audioSource != null)
+                audioSource.PlayOneShot(pickupSound);
+
             if (ItemSegurando.Instance != null)
                 ItemSegurando.Instance.Appear();
         }
@@ -115,8 +117,6 @@ public class PlayerPegar : MonoBehaviour
     private void PickUpItem()
     {
         if (heldItem == null) return;
-
-      
 
         heldItem.SetHeld(false);
 
@@ -135,7 +135,7 @@ public class PlayerPegar : MonoBehaviour
             {
                 rb.linearVelocity = playerCamera.forward * throwForce;
 
-                
+               
                 if (throwSoundDefault != null && audioSource != null)
                     audioSource.PlayOneShot(throwSoundDefault);
             }
@@ -155,8 +155,6 @@ public class PlayerPegar : MonoBehaviour
     {
         if (heldItem == null) return;
 
-       
-
         heldItem.SetHeld(false);
 
         Rigidbody rb = heldItem.GetRigidbody();
@@ -164,7 +162,7 @@ public class PlayerPegar : MonoBehaviour
         {
             rb.useGravity = true;
             rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
-            rb.linearVelocity = Vector3.zero; 
+            rb.linearVelocity = Vector3.zero;
         }
 
         if (heldOutline != null)
@@ -173,10 +171,10 @@ public class PlayerPegar : MonoBehaviour
         heldItem = null;
         heldOutline = null;
 
-       
         if (ItemSegurando.Instance != null)
             ItemSegurando.Instance.Hide();
     }
+
     public bool IsHoldingItem()
     {
         return heldItem != null;
