@@ -28,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 20.770395, y: -1.0650159, z: 32.540997}
-  m_LocalScale: {x: 1.1732832, y: 0.42211124, z: 0.12918715}
+  m_LocalScale: {x: 0.45, y: 0.42211124, z: 0.12918715}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -42,7 +42,7 @@ ParticleSystem:
   m_GameObject: {fileID: 7603016478488106439}
   serializedVersion: 8
   lengthInSec: 2.69
-  simulationSpeed: 1
+  simulationSpeed: 0.3
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -665,7 +665,7 @@ ParticleSystem:
     serializedVersion: 6
     enabled: 1
     type: 4
-    angle: 8.7
+    angle: 2.21
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
     radiusThickness: 1
@@ -986,8 +986,8 @@ ParticleSystem:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
-          time: 0.018074036
-          value: 0.62936866
+          time: 0.0030136108
+          value: 0.52222526
           inSlope: 0
           outSlope: 0
           tangentMode: 0
@@ -995,14 +995,14 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 0.37016845
-          value: 0.5718497
-          inSlope: -1.3026991
-          outSlope: -1.3026991
+          time: 0.37920165
+          value: 0.1968497
+          inSlope: -0.6419049
+          outSlope: -0.6419049
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
-          outWeight: 0.23437166
+          outWeight: 0.44044772
         - serializedVersion: 3
           time: 0.8859768
           value: 0.009090908
@@ -1317,24 +1317,24 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.18431373, g: 0.15294118, b: 0.025453908, a: 1}
-        key1: {r: 0.007843138, g: 0.16862746, b: 0, a: 1}
-        key2: {r: 0.15917912, g: 0.38465032, b: 0.020345557, a: 0}
+        key0: {r: 0.06384307, g: 0.13207549, b: 0.06043077, a: 0}
+        key1: {r: 0.43284976, g: 0.6698113, b: 0.43403205, a: 1}
+        key2: {r: 0.16470589, g: 0.33333334, b: 0.24230152, a: 0}
         key3: {r: 0.16470589, g: 0.33333334, b: 0.24230152, a: 0}
         key4: {r: 0.8314096, g: 1, b: 0.7688679, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 29105
-        ctime2: 52814
+        ctime1: 65535
+        ctime2: 65535
         ctime3: 65535
         ctime4: 65535
         ctime5: 0
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 65535
+        atime1: 45296
         atime2: 0
         atime3: 0
         atime4: 0
@@ -1343,7 +1343,7 @@ ParticleSystem:
         atime7: 0
         m_Mode: 0
         m_ColorSpace: 0
-        m_NumColorKeys: 4
+        m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       minGradient:
         serializedVersion: 2
@@ -4786,6 +4786,8 @@ ParticleSystemRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4807,10 +4809,11 @@ ParticleSystemRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_RenderMode: 0
+  m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
@@ -4833,7 +4836,7 @@ ParticleSystemRenderer:
   m_VertexStreams: 00010304
   m_UseCustomTrailVertexStreams: 0
   m_TrailVertexStreams: 00010304
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   m_Mesh1: {fileID: 0}
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
