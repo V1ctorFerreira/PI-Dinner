@@ -64,7 +64,7 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
 
         if (spoiledParticlesPrefab != null && spoiledParticleInstance == null)
         {
-            spoiledParticleInstance = Instantiate(spoiledParticlesPrefab, transform.position + Vector3.up * 0.05f, Quaternion.identity);
+            spoiledParticleInstance = Instantiate(spoiledParticlesPrefab, transform.position + Vector3.up * 0.05f, Quaternion.identity, transform);
             spoiledParticleInstance.Play();
         }
     }

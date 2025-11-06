@@ -73,7 +73,8 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
             spoiledParticleInstance = Instantiate(
                 spoiledParticlesPrefab,
                 transform.position + Vector3.up * 0.05f,
-                Quaternion.identity
+                Quaternion.identity,
+                transform
             );
             spoiledParticleInstance.Play();
         }

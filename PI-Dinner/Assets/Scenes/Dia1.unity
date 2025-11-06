@@ -51200,7 +51200,7 @@ PrefabInstance:
       objectReference: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
     - target: {fileID: 4459864850019384740, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: bobSpeed
-      value: 2.58
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384740, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: enableJump
@@ -71425,6 +71425,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1096095973}
     - target: {fileID: 1020280392864399804, guid: 7ffeb54d58ab0644d86ee9f34a1ed4b0, type: 3}
+      propertyPath: timeToSpoil
+      value: 37
+      objectReference: {fileID: 0}
+    - target: {fileID: 1020280392864399804, guid: 7ffeb54d58ab0644d86ee9f34a1ed4b0, type: 3}
       propertyPath: spoiledParticlesPrefab
       value: 
       objectReference: {fileID: 1989161430}
@@ -74829,6 +74833,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1096095973}
+    - target: {fileID: 7233119344278618173, guid: aaef23b50e7187e49a1efd5207384c3a, type: 3}
+      propertyPath: timeToSpoil
+      value: 37
+      objectReference: {fileID: 0}
     - target: {fileID: 7233119344278618173, guid: aaef23b50e7187e49a1efd5207384c3a, type: 3}
       propertyPath: spoiledParticlesPrefab
       value: 
