@@ -11,6 +11,10 @@ public class Menu : MonoBehaviour
     [SerializeField] private GameObject pressAnyKeyScreen;
     [SerializeField] private GameObject mainMenuPanel;
 
+    [Header("Painel de Dificuldade")]
+    [SerializeField] private GameObject dificuldadePanel;
+    [SerializeField] private Button[] dificuldadeButtons;
+
     [Header("Timeline")]
     [SerializeField] private PlayableDirector introTimeline;
 
@@ -19,10 +23,14 @@ public class Menu : MonoBehaviour
     [SerializeField] private AudioClip moveSound;
     [SerializeField] private AudioClip confirmSound;
 
+    [Header("Músicas")]
+    [SerializeField] private AudioClip introMusic;
+    [SerializeField] private AudioClip menuMusic;
+
     [Header("Cena do Jogo")]
     [SerializeField] private string gameSceneName = "GameScene";
 
-    [Header("Botões Menu")]
+    [Header("Botões Menu Principal")]
     [SerializeField] private Button[] menuButtons;
     [SerializeField] private GameObject selectionIndicator;
     [SerializeField] private float indicatorOffsetX = -120f;
@@ -38,16 +46,21 @@ public class Menu : MonoBehaviour
 
     private bool introStarted = false;
     private bool introFinished = false;
-    private int currentIndex = 0;
     private bool menuActive = false;
+    private bool escolhendoDificuldade = false;
+    private int currentIndex = 0;
+    private bool ignoreNextInput = false;
 
     private void Start()
     {
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
 
-        mainMenuPanel.SetActive(false);
         pressAnyKeyScreen.SetActive(true);
+        mainMenuPanel.SetActive(false);
+
+        if (dificuldadePanel)
+            dificuldadePanel.SetActive(false);
 
         if (selectionIndicator)
             selectionIndicator.SetActive(false);
@@ -55,13 +68,14 @@ public class Menu : MonoBehaviour
         foreach (var btn in menuButtons)
             SetButtonTextColor(btn, normalTextColor);
 
-      
         if (fadeCanvas)
         {
             fadeCanvas.alpha = 1f;
             fadeCanvas.gameObject.SetActive(true);
-            StartCoroutine(FadeIn()); 
+            StartCoroutine(FadeIn());
         }
+
+        PlayMusic(introMusic, true);
     }
 
     private void Update()
@@ -74,20 +88,36 @@ public class Menu : MonoBehaviour
 
         if (menuActive)
         {
-            if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
-                MoveSelection(-1);
-            else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
-                MoveSelection(1);
-            else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
-                ConfirmSelection();
+            if (ignoreNextInput)
+            {
+                if (Input.anyKeyDown == false)
+                    ignoreNextInput = false;
+                return;
+            }
+
+            if (escolhendoDificuldade)
+                NavegarEntreBotoes(dificuldadeButtons, EscolherDificuldade);
+            else
+                NavegarEntreBotoes(menuButtons, ConfirmSelection);
         }
+    }
+
+    private void NavegarEntreBotoes(Button[] botoes, System.Action confirmAction)
+    {
+        if (botoes.Length == 0) return;
+
+        if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
+            MoveSelection(-1, botoes);
+        else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
+            MoveSelection(1, botoes);
+        else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
+            confirmAction.Invoke();
     }
 
     private IEnumerator PlayIntroTimeline()
     {
         introStarted = true;
         pressAnyKeyScreen.SetActive(false);
-
         introFinished = false;
 
         if (introTimeline)
@@ -96,24 +126,19 @@ public class Menu : MonoBehaviour
             introTimeline.stopped += OnIntroFinished;
         }
 
-      
         yield return new WaitUntil(() => introFinished);
-
-       
         yield return StartCoroutine(FadeOut());
-
-      
         yield return new WaitForSeconds(0.5f);
 
-       
         mainMenuPanel.SetActive(true);
         menuActive = true;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        yield return StartCoroutine(FadeIn());
+        PlayMusic(menuMusic, true);
 
-        SelectButton(currentIndex);
+        yield return StartCoroutine(FadeIn());
+        SelectButton(menuButtons, currentIndex);
     }
 
     private void OnIntroFinished(PlayableDirector director)
@@ -122,35 +147,32 @@ public class Menu : MonoBehaviour
         introTimeline.stopped -= OnIntroFinished;
     }
 
-    private void MoveSelection(int direction)
+    private void MoveSelection(int direction, Button[] botoes)
     {
-        if (menuButtons.Length == 0) return;
-
-        SetButtonTextColor(menuButtons[currentIndex], normalTextColor);
+        SetButtonTextColor(botoes[currentIndex], normalTextColor);
 
         currentIndex += direction;
-        if (currentIndex < 0) currentIndex = menuButtons.Length - 1;
-        else if (currentIndex >= menuButtons.Length) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = botoes.Length - 1;
+        else if (currentIndex >= botoes.Length) currentIndex = 0;
 
-        SelectButton(currentIndex);
+        SelectButton(botoes, currentIndex);
         PlaySound(moveSound);
     }
 
-    private void SelectButton(int index)
+    private void SelectButton(Button[] botoes, int index)
     {
-        Button btn = menuButtons[index];
-        if (btn == null) return;
+        if (botoes.Length == 0) return;
 
-        foreach (var b in menuButtons)
+        foreach (var b in botoes)
             SetButtonTextColor(b, normalTextColor);
 
+        Button btn = botoes[index];
         SetButtonTextColor(btn, selectedTextColor);
         btn.Select();
 
         if (selectionIndicator)
         {
             selectionIndicator.SetActive(true);
-
             RectTransform btnRect = btn.GetComponent<RectTransform>();
             Vector3 buttonPos = btnRect.position;
 
@@ -183,8 +205,34 @@ public class Menu : MonoBehaviour
             audioSource.PlayOneShot(clip);
     }
 
+    private void PlayMusic(AudioClip music, bool loop)
+    {
+        if (audioSource == null || music == null) return;
+        audioSource.Stop();
+        audioSource.clip = music;
+        audioSource.loop = loop;
+        audioSource.Play();
+    }
+
     public void PlayGame()
     {
+        dificuldadePanel.SetActive(true);
+        escolhendoDificuldade = true;
+        currentIndex = 0;
+        SelectButton(dificuldadeButtons, currentIndex);
+        ignoreNextInput = true;
+    }
+
+    private void EscolherDificuldade()
+    {
+        PlaySound(confirmSound);
+        Button btn = dificuldadeButtons[currentIndex];
+
+        if (btn.name.ToLower().Contains("normal"))
+            GameSettings.DificuldadeDificil = false;
+        else
+            GameSettings.DificuldadeDificil = true;
+
         StartCoroutine(LoadGameSceneWithFade());
     }
 
@@ -210,7 +258,6 @@ public class Menu : MonoBehaviour
     private IEnumerator FadeIn()
     {
         if (fadeCanvas == null) yield break;
-
         fadeCanvas.gameObject.SetActive(true);
         float elapsed = 0f;
         while (elapsed < fadeDuration)
@@ -226,7 +273,6 @@ public class Menu : MonoBehaviour
     private IEnumerator FadeOut()
     {
         if (fadeCanvas == null) yield break;
-
         fadeCanvas.gameObject.SetActive(true);
         float elapsed = 0f;
         while (elapsed < fadeDuration)
