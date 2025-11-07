@@ -25075,7 +25075,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3a5a8beb6180dd40bc71f0e5a441751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carro
-  nomeCena: Continua
+  nomeCena: Dia2
   fadeCanvas: {fileID: 949492106}
   fadeDuration: 1.7
   somEntrarCarro: {fileID: 8300000, guid: 32f805a139eb123419a8ac8c2beca9b8, type: 3}
