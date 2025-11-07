@@ -32967,7 +32967,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 980459029}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: "OndeCome\xE7ar"
   m_TagString: Untagged
   m_Icon: {fileID: 2974397684917235467, guid: 0000000000000000d000000000000000, type: 0}
@@ -72124,7 +72124,7 @@ GameObject:
   - component: {fileID: 8418640413699137723}
   - component: {fileID: 8482381506175315695}
   - component: {fileID: 8482381506175315696}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Tabua
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75012,7 +75012,7 @@ Transform:
   m_GameObject: {fileID: 2076850631628416436}
   serializedVersion: 2
   m_LocalRotation: {x: 0.025010733, y: -0.7066644, z: 0.7066644, w: 0.025010733}
-  m_LocalPosition: {x: 17.602736, y: 1.03, z: 31.523}
+  m_LocalPosition: {x: 17.602736, y: 1.03, z: 31.45}
   m_LocalScale: {x: 198.77892, y: 55.3, z: 15.470398}
   m_ConstrainProportionsScale: 0
   m_Children:

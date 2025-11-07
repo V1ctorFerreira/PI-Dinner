@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-
+using System.Collections;
 [RequireComponent(typeof(Rigidbody), typeof(Collider))]
 public class Faca : MonoBehaviour, IPegavel, IInteragivel
 {
@@ -87,13 +87,18 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
 
     public void MarkThrown()
     {
-        wasThrown = true;
-        thrownByPlayer = true; 
-        rb.constraints = RigidbodyConstraints.None;
+        StartCoroutine(SetThrownNextFrame());
         if (throwSound != null)
             audioSource.PlayOneShot(throwSound);
     }
 
+    private IEnumerator SetThrownNextFrame()
+    {
+        yield return null; 
+        wasThrown = true;
+        thrownByPlayer = true;
+        rb.constraints = RigidbodyConstraints.None;
+    }
     private void OnCollisionEnter(Collision collision)
     {
         if (!IsHeld && wasThrown && !stuck)

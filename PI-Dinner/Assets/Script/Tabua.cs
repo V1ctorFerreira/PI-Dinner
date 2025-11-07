@@ -38,6 +38,19 @@ public class Tabua : MonoBehaviour
     {
         if (ingredients.Contains(other.gameObject)) return;
 
+     
+        if (player != null && player.IsHoldingItem())
+        {
+            IPegavel held = other.GetComponent<IPegavel>();
+            if (held != null)
+            {
+                
+                player.ForceDropItem();
+            }
+        }
+
+        if (ingredients.Contains(other.gameObject)) return;
+
         Vector3 rotation = Vector3.zero;
         bool canAdd = false;
 

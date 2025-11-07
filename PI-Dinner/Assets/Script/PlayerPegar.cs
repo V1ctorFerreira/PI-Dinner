@@ -179,4 +179,28 @@ public class PlayerPegar : MonoBehaviour
     {
         return heldItem != null;
     }
+    public void ForceDropItem()
+    {
+        if (heldItem == null) return;
+
+        heldItem.SetHeld(false);
+
+        Rigidbody rb = heldItem.GetRigidbody();
+        if (rb != null)
+        {
+            rb.useGravity = true;
+            rb.isKinematic = false;
+            rb.linearVelocity = Vector3.zero;
+        }
+
+        if (heldOutline != null)
+            heldOutline.enabled = true;
+
+        heldItem = null;
+        heldOutline = null;
+
+        if (ItemSegurando.Instance != null)
+            ItemSegurando.Instance.Hide();
+    }
+
 }
