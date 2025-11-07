@@ -20907,7 +20907,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -21513,7 +21513,7 @@ MonoBehaviour:
     assim."
   - "Continue firme,s\xF3 n\xE3o fique por aqui at\xE9 muito tarde\u2026 esse tipo
     de luz que brilha na mata nunca anuncia coisa boa.Boa noite, rapaz."
-  typingSpeed: 0.0862
+  typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.9056604, g: 0.8555079, b: 0.41438237, a: 1}
@@ -25075,7 +25075,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3a5a8beb6180dd40bc71f0e5a441751, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carro
-  nomeCena: Dia2
+  nomeCena: Continua
   fadeCanvas: {fileID: 949492106}
   fadeDuration: 1.7
   somEntrarCarro: {fileID: 8300000, guid: 32f805a139eb123419a8ac8c2beca9b8, type: 3}
@@ -32802,7 +32802,7 @@ MonoBehaviour:
     hein?"
   - "Melhor usar esse talento pra cozinha do que pra machado, n\xE3o acha?"
   - "Brincadeira, claro.Mas \xE9 bom ver gente tentando mudar... antes que seja tarde."
-  typingSpeed: 0.0862
+  typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.068218224, g: 0.5156778, b: 0.6886792, a: 1}
@@ -34978,7 +34978,7 @@ MonoBehaviour:
     aqui.
   - "O clima aqui \xE9  calmo.Gostei disso. Faz bem fugir um pouco da correria de
     vez em quando."
-  typingSpeed: 0.0862
+  typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.735849, g: 0.48940903, b: 0.48940903, a: 1}
@@ -37594,7 +37594,7 @@ MonoBehaviour:
   - ...
   afterOrderDialogue:
   - "A\xED sim!Valeu mesmo, precisava disso."
-  typingSpeed: 0.0862
+  typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.103462085, g: 0.7075472, b: 0.6993641, a: 1}
@@ -52199,7 +52199,7 @@ PrefabInstance:
       objectReference: {fileID: 13400000, guid: 2555e75c618758d42a5714abab2c6de0, type: 2}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 24.66
+      value: 25.8
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalPosition.y
@@ -52207,23 +52207,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 29.1
+      value: 21.2
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.2859374
+      value: 0.6952859
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.9582484
+      value: -0.7187333
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -52231,7 +52231,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -213.23
+      value: -91.9
       objectReference: {fileID: 0}
     - target: {fileID: 4459864850019384738, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -54500,7 +54500,7 @@ MonoBehaviour:
   - ...
   afterOrderDialogue:
   - Vlw ai!
-  typingSpeed: 0.0862
+  typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.120407656, g: 0.49056602, b: 0.053221796, a: 1}
@@ -57385,20 +57385,20 @@ MonoBehaviour:
     cabe\xE7a j\xE1 t\xE1 pedindo socorro. "
   - "Um amigo falou que o lanche daqui ressuscita qualquer um,ent\xE3o vim ver se
     ajuda. T\xF4 precisando de um g\xE1s."
-  - "Ent\xE3o, eu queria um hamb\xFArguer com carne e queijo, sem alface,esu odeio
-    salada  ela estraga o hamb\xFArguer. E um refrigerante para dar uma refrescada."
+  - "Ent\xE3o, eu queria um hamb\xFArguer com carne e queijo, sem alface,odeio salada 
+    ela estraga o hamb\xFArguer. E um refrigerante para dar uma refrescada."
   secondDialogue:
   - "Voc\xEA n\xE3o demora muito para preparar o lanche n\xE9?"
   thirdDialogue:
   - ...
   afterOrderDialogue:
   - "Valeu amigo,agora \xE9 comer e voltar aos estudos."
-  typingSpeed: 0.0862
+  typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.8018868, g: 0.7591008, b: 0.17021184, a: 1}
   interactDistance: 3.3
-  zoomFOV: 37
+  zoomFOV: 40
   zoomSpeed: 18
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.22
@@ -58658,7 +58658,7 @@ MonoBehaviour:
   - ...
   afterOrderDialogue:
   - "Obrigado, rapaz.Fica tranquilo, \xE0s vezes o sil\xEAncio at\xE9 que bom."
-  typingSpeed: 0.0862
+  typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.20754717, g: 0.8301887, b: 0.5664568, a: 1}
@@ -66887,7 +66887,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -71495,17 +71495,21 @@ MonoBehaviour:
   player4: {fileID: 1096095980}
   textDisplay: {fileID: 2100566600}
   firstDialogue:
-  - "Fala chefe,como tu esta campe\xE3o,tu certo?"
-  - beleze ai trablha ai lucro em
-  - tchau flw,depois entrar no Clash
+  - "...Al\xF4?Voc\xEA chegou cedo.Hoje come\xE7a seu novo trabalho.O quiosque \xE9
+    simples:Atende, prepara, entrega e pegue o dinheiro que eles deixarem."
+  - "O quadro de preparos t\xE1 do lado do radio e quadro de como fazer esta perto
+    da lixeira.Faz tudo direito, sem pressa."
+  - "E...n\xE3o precisa se preocupar com o que falam por a\xED.\nTodo mundo merece
+    uma segunda chance, n\xE3o \xE9?"
+  - "Quando atender todo mundo,Pode ir pra casa.\nBom servi\xE7o."
   secondDialogue:
   - ...
-  typingSpeed: 0.0716
-  dialogueColor: {r: 0.745283, g: 0.745283, b: 0.745283, a: 1}
+  typingSpeed: 0.0642
+  dialogueColor: {r: 1, g: 1, b: 1, a: 1}
   interactDistance: 1.6
   typingAudio: {fileID: 2064186659}
   ringAudio: {fileID: 1060821477}
-  ringDelay: 13
+  ringDelay: 11
   npcScript: {fileID: 1760055401}
 --- !u!114 &919132148621755907
 MonoBehaviour:
@@ -73789,7 +73793,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b9f267914b538ed4ca4eeb25be323f8a, type: 2}
+  - {fileID: 2100000, guid: ade16d4654c960f48b1b2d699e69ca5e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -74710,7 +74714,7 @@ MonoBehaviour:
   - ...
   afterOrderDialogue:
   - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
-  typingSpeed: 0.0862
+  typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.5471698, g: 0.26148933, b: 0.018066937, a: 1}
