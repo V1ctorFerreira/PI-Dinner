@@ -26,13 +26,6 @@ public class GameManager : MonoBehaviour
     {
         Instance = this;
     }
-    void Start()
-    {
-        if (GameSettings.DificuldadeDificil)
-        {
-            RenderSettings.fogDensity *= 2.62f; 
-        }
-    }
 
     public void CheckClientsFinished()
     {
@@ -99,5 +92,4 @@ public class GameManager : MonoBehaviour
      
         yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
     }
-
 }
