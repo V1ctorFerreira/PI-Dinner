@@ -42921,6 +42921,7 @@ MonoBehaviour:
   player: {fileID: 583417244}
   maxHearingDistance: 3.3
   minVolume: 0.082
+  progressBarPrefab: {fileID: 4185056714975939204, guid: 75ce7df55c6c5904fb81d4c4a279c1cf, type: 3}
 --- !u!4 &1244575624 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bcf8fa897b5cbe041b5ebd04131cbfe9, type: 3}
@@ -75501,7 +75502,7 @@ PrefabInstance:
       objectReference: {fileID: 1096095973}
     - target: {fileID: 1020280392864399804, guid: 7ffeb54d58ab0644d86ee9f34a1ed4b0, type: 3}
       propertyPath: timeToSpoil
-      value: 37
+      value: 55
       objectReference: {fileID: 0}
     - target: {fileID: 1020280392864399804, guid: 7ffeb54d58ab0644d86ee9f34a1ed4b0, type: 3}
       propertyPath: spoiledParticlesPrefab
@@ -78831,7 +78832,7 @@ PrefabInstance:
       objectReference: {fileID: 1096095973}
     - target: {fileID: 7233119344278618173, guid: aaef23b50e7187e49a1efd5207384c3a, type: 3}
       propertyPath: timeToSpoil
-      value: 37
+      value: 55
       objectReference: {fileID: 0}
     - target: {fileID: 7233119344278618173, guid: aaef23b50e7187e49a1efd5207384c3a, type: 3}
       propertyPath: spoiledParticlesPrefab
