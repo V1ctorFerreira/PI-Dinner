@@ -8,8 +8,10 @@ public class NPCManager : MonoBehaviour
     [SerializeField] private List<GameObject> clientes = new List<GameObject>();
     [Header("Tempo pro próximo cliente andar")]
     [SerializeField] private float delayProximoCliente = 3f;
+
     private int clienteAtual = -1;
     private int clientesAtendidos = 0;
+    private bool chamando = false;
 
     public static NPCManager Instance { get; private set; }
 
@@ -25,49 +27,51 @@ public class NPCManager : MonoBehaviour
 
     public void ChamarProximoCliente()
     {
-        StartCoroutine(ChamarComDelay());
+        if (!chamando)
+            StartCoroutine(ChamarComDelay());
     }
 
     private IEnumerator ChamarComDelay()
     {
+        chamando = true;
         yield return new WaitForSeconds(delayProximoCliente);
 
         clienteAtual++;
         if (clienteAtual < clientes.Count)
         {
-            clientes[clienteAtual].SetActive(true);
+            if (clientes[clienteAtual] != null)
+                clientes[clienteAtual].SetActive(true);
         }
         else
         {
-           
+            GameManager.Instance.CheckClientsFinished();
+        }
+
+        chamando = false;
+    }
+
+    public void ClienteAtendido(GameObject cliente)
+    {
+        clientesAtendidos++;
+
+       
+        if (clienteAtual + 1 < clientes.Count)
+        {
+            ChamarProximoCliente();
+        }
+        else
+        {
             GameManager.Instance.CheckClientsFinished();
         }
     }
 
-  
-    public void ClienteAtendido(GameObject cliente)
-    {
-        if (clientes.Contains(cliente))
-        {
-            clientes.Remove(cliente);
-
-            clientesAtendidos++;
-
-            if (clientes.Count == 0)
-            {
-               
-                GameManager.Instance.CheckClientsFinished();
-            }
-        }
-    }
     public int GetClientesAtendidos()
     {
         return clientesAtendidos;
     }
 
-
     public bool AllClientsServed()
     {
-        return clientes.Count == 0;
+        return clientesAtendidos >= clientes.Count;
     }
 }
