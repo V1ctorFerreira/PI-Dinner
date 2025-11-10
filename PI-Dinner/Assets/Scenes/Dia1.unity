@@ -34992,7 +34992,7 @@ MonoBehaviour:
   typingAudio: {fileID: 1064481603}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  foodType: 1
+  foodType: 2
   requiredIngredients:
   - Salsicha
   forbiddenIngredients: []
@@ -54515,7 +54515,7 @@ MonoBehaviour:
   typingAudio: {fileID: 1658328549}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  foodType: 1
+  foodType: 2
   requiredIngredients:
   - Salsicha
   forbiddenIngredients: []
@@ -57412,7 +57412,7 @@ MonoBehaviour:
   typingAudio: {fileID: 1760055404}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  foodType: 0
+  foodType: 1
   requiredIngredients:
   - Carne
   - Queijo
@@ -58677,7 +58677,7 @@ MonoBehaviour:
   typingAudio: {fileID: 1791082808}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  foodType: 1
+  foodType: 2
   requiredIngredients:
   - Salsicha
   forbiddenIngredients: []
@@ -74733,7 +74733,7 @@ MonoBehaviour:
   typingAudio: {fileID: 7652483910636565562}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  foodType: 0
+  foodType: 2
   requiredIngredients:
   - Carne
   - Alface
