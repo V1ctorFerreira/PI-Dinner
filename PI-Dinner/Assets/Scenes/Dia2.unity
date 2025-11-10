@@ -69609,7 +69609,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.7, y: 3.97, z: 3.29}
+  m_Size: {x: 2.29, y: 3.97, z: 3.29}
   m_Center: {x: 0, y: 1.58, z: 0}
 --- !u!82 &2025169043
 AudioSource:
@@ -69722,7 +69722,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Susto
   requiredClients: 2
   scareNPC: {fileID: 227933701}
-  scareAnimator: {fileID: 0}
+  scareAnimator: {fileID: 227933702}
   scareAnimationTrigger: Susto
   scareSound: {fileID: 2025169043}
   disableAfterSeconds: 1.5
