@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
 {
-    public enum TypeDrink { Refrigerante, Água, Cerveja, Puro_Coco}
+    public enum TypeDrink {Nada, Refrigerante, Água, Cerveja, Puro_Coco}
 
     [Header("Bebida")]
     [SerializeField] private TypeDrink type;

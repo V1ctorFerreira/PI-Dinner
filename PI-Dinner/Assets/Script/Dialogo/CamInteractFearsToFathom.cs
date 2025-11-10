@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-public enum TipoComida { Hambúrguer, CachorroKQuente }
+public enum TipoComida { Nenhum, Hambúrguer, CachorroKQuente }
 
-public class NPCInteractTMP : MonoBehaviour,IInteragivel
+public class NPCInteractTMP : MonoBehaviour, IInteragivel
 {
     [Header("Cliente e Player")]
     [SerializeField] private LookAtFunction lookAtScript;
@@ -25,7 +25,7 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
 
     [Header("Mira")]
     [SerializeField] private GameObject crosshair;
-        
+
     [Header("Motrar Fala")]
     [SerializeField] GameObject falaCliente;
 
@@ -63,7 +63,7 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
     [SerializeField] private Transform moneySpawnPoint;
 
     [Header("Quadro dos Pedido")]
-    [SerializeField] private QuadroPedido quadro; 
+    [SerializeField] private QuadroPedido quadro;
 
     private bool canInteract = true;
     private int talkCount = 0;
@@ -129,8 +129,9 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
         Collider[] hits = Physics.OverlapSphere(transform.position, 1.5f);
         foreach (Collider c in hits)
         {
+            
             Bebidas drink = c.GetComponent<Bebidas>();
-            if (drink != null && !receivedDrink)
+            if (drink != null && !receivedDrink && desiredDrink != Bebidas.TypeDrink.Nada)
             {
                 if (drink.GetInteractionText().ToLower() == desiredDrink.ToString().ToLower())
                 {
@@ -138,7 +139,7 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
                     Destroy(drink.gameObject);
 
                     if (quadro != null)
-                        quadro.MarcarBebidaEntregue(); 
+                        quadro.MarcarBebidaEntregue();
                 }
             }
 
@@ -147,7 +148,7 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
             CarneFatiada meat = c.GetComponent<CarneFatiada>();
             Salsicha sausage = c.GetComponent<Salsicha>();
 
-            if (!receivedFood && (burger != null || hotdog != null || meat != null || sausage != null))
+            if (foodType != TipoComida.Nenhum && !receivedFood && (burger != null || hotdog != null || meat != null || sausage != null))
             {
                 bool correctOrder = false;
 
@@ -171,7 +172,12 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
             }
         }
 
-        if (receivedFood && receivedDrink && !leaving && !finalDialogueRunning)
+       
+        bool foodRequired = foodType != TipoComida.Nenhum;
+        bool drinkRequired = desiredDrink != Bebidas.TypeDrink.Nada;
+        bool orderComplete = (!foodRequired || receivedFood) && (!drinkRequired || receivedDrink);
+
+        if (orderComplete && !leaving && !finalDialogueRunning)
         {
             finalDialogueRunning = true;
             StartCoroutine(AfterOrderSequence());
@@ -289,7 +295,6 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
 
             if (typingAudio != null && typingAudio.clip != null) typingAudio.Play();
 
-           
             for (int i = 0; i < line.Length; i++)
             {
                 textDisplay.text += line[i];
@@ -312,14 +317,10 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
 
             if (typingAudio != null && typingAudio.isPlaying) typingAudio.Stop();
 
-           
             if (skipTyping)
                 yield return new WaitUntil(() => !Input.GetButton("Fire1"));
 
-       
             yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
-
-            
             yield return null;
         }
 
@@ -373,10 +374,9 @@ public class NPCInteractTMP : MonoBehaviour,IInteragivel
             yield return null;
         }
     }
-    public void Interact()
-    {
 
-    }
+    public void Interact() { }
+
     public string GetInteractionText()
     {
         return "Falar";

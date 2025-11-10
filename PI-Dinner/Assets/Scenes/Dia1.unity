@@ -4476,7 +4476,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -4626,7 +4626,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -6080,7 +6080,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -6566,7 +6566,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -8364,7 +8364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -18792,7 +18792,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -21276,7 +21276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -21502,7 +21502,8 @@ MonoBehaviour:
   - "Hehe\u2026 esse ponto aqui sempre me chama aten\xE7\xE3o, sabia?\xC0s vezes,
     quando passo mais tarde,vejo umas luzes estranhas l\xE1 pro fundo da mata."
   - "O povo diz que \xE9 s\xF3 fogo de algum ca\xE7ador, mas eu, que sou velho de
-    ro\xE7a, sei que tem coisa que \xE9 melhor n\xE3o cutucar.o"
+    ro\xE7a, sei que tem coisa que \xE9 melhor n\xE3o cutucar.Mais enfim, queria
+    um Hamb\xFArguer sem alface e uma cerveja para fechar o dias."
   secondDialogue:
   - "Jovem se voc\xEA pudesse acelerar pois quero chegar em casa antes que meu programa
     come\xE7asse"
@@ -21525,12 +21526,13 @@ MonoBehaviour:
   typingAudio: {fileID: 606703061}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  foodType: 0
+  foodType: 1
   requiredIngredients:
   - Carne
   - Queijo
-  forbiddenIngredients: []
-  desiredDrink: 1
+  forbiddenIngredients:
+  - Alface
+  desiredDrink: 3
   moneyPrefab: {fileID: 426939593}
   moneySpawnPoint: {fileID: 1091525243}
   quadro: {fileID: 1116146482}
@@ -26399,7 +26401,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -28006,7 +28008,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -28543,7 +28545,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -29626,7 +29628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -30133,7 +30135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -30460,7 +30462,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -30676,7 +30678,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -32318,7 +32320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -32814,13 +32816,13 @@ MonoBehaviour:
   typingAudio: {fileID: 977600250}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  foodType: 0
+  foodType: 1
   requiredIngredients:
   - Alface
   - Carne
   - Queijo
   forbiddenIngredients: []
-  desiredDrink: 1
+  desiredDrink: 2
   moneyPrefab: {fileID: 426939593}
   moneySpawnPoint: {fileID: 1091525243}
   quadro: {fileID: 1116146482}
@@ -34994,7 +34996,7 @@ MonoBehaviour:
   requiredIngredients:
   - Salsicha
   forbiddenIngredients: []
-  desiredDrink: 0
+  desiredDrink: 1
   moneyPrefab: {fileID: 426939593}
   moneySpawnPoint: {fileID: 1091525243}
   quadro: {fileID: 1116146482}
@@ -35834,7 +35836,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -37606,13 +37608,13 @@ MonoBehaviour:
   typingAudio: {fileID: 1124279990}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  foodType: 0
+  foodType: 1
   requiredIngredients:
   - Carne
   - Alface
   - Queijo
   forbiddenIngredients: []
-  desiredDrink: 1
+  desiredDrink: 2
   moneyPrefab: {fileID: 426939593}
   moneySpawnPoint: {fileID: 1091525243}
   quadro: {fileID: 1116146482}
@@ -38634,7 +38636,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -38756,7 +38758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -39260,7 +39262,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -39836,7 +39838,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -40757,7 +40759,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -45098,7 +45100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -45486,7 +45488,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -46247,7 +46249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -47996,7 +47998,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -51566,7 +51568,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bebidas
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -53895,7 +53897,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 0}
@@ -54517,7 +54519,7 @@ MonoBehaviour:
   requiredIngredients:
   - Salsicha
   forbiddenIngredients: []
-  desiredDrink: 0
+  desiredDrink: 1
   moneyPrefab: {fileID: 426939593}
   moneySpawnPoint: {fileID: 1091525243}
   quadro: {fileID: 1116146482}
@@ -55138,7 +55140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -56267,7 +56269,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -57416,7 +57418,7 @@ MonoBehaviour:
   - Queijo
   forbiddenIngredients:
   - Alface
-  desiredDrink: 0
+  desiredDrink: 1
   moneyPrefab: {fileID: 426939593}
   moneySpawnPoint: {fileID: 1091525243}
   quadro: {fileID: 1116146482}
@@ -58679,7 +58681,7 @@ MonoBehaviour:
   requiredIngredients:
   - Salsicha
   forbiddenIngredients: []
-  desiredDrink: 2
+  desiredDrink: 3
   moneyPrefab: {fileID: 426939593}
   moneySpawnPoint: {fileID: 1091525243}
   quadro: {fileID: 1116146482}
@@ -64105,7 +64107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 0}
   somRefrigerante: {fileID: 8300000, guid: 18d4c035bfd00e443bc2f50226fb76ae, type: 3}
@@ -68048,7 +68050,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd6839c6f7dd624f88b1d4ce0675445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   player: {fileID: 1096095973}
   brokenGlass: {fileID: 46179698500384409, guid: 32c99d02c5afd774284ebdf2a112430c, type: 3}
   somRefrigerante: {fileID: 0}
@@ -74737,7 +74739,7 @@ MonoBehaviour:
   - Alface
   forbiddenIngredients:
   - Queijo
-  desiredDrink: 1
+  desiredDrink: 2
   moneyPrefab: {fileID: 426939593}
   moneySpawnPoint: {fileID: 1091525243}
   quadro: {fileID: 1116146482}
