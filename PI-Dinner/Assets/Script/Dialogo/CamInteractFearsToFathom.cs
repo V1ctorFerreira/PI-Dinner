@@ -21,6 +21,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [TextArea][SerializeField] private string[] secondDialogue;
     [TextArea][SerializeField] private string[] thirdDialogue;
     [TextArea][SerializeField] private string[] afterOrderDialogue;
+    [TextArea][SerializeField] private string[] wrongOrderDialogue; 
     [SerializeField] private float typingSpeed = 0.05f;
 
     [Header("Mira")]
@@ -76,6 +77,9 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     private bool leaving = false;
     private bool finalDialogueRunning = false;
 
+   
+    private bool wrongOrderRunning = false;
+
     void Start()
     {
         if (playerCamera != null)
@@ -103,7 +107,8 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
             return;
         }
 
-        if (!canInteract || finalDialogueRunning) return;
+       
+        if (!canInteract || finalDialogueRunning || wrongOrderRunning) return;
 
         DetectOrderItems();
 
@@ -129,7 +134,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         Collider[] hits = Physics.OverlapSphere(transform.position, 1.5f);
         foreach (Collider c in hits)
         {
-            
+           
             Bebidas drink = c.GetComponent<Bebidas>();
             if (drink != null && !receivedDrink && desiredDrink != Bebidas.TypeDrink.Nada)
             {
@@ -137,12 +142,19 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
                 {
                     receivedDrink = true;
                     Destroy(drink.gameObject);
-
                     if (quadro != null)
                         quadro.MarcarBebidaEntregue();
                 }
+                else
+                {
+                    
+                    Destroy(drink.gameObject);
+                    StartCoroutine(HandleWrongOrder());
+                    return;
+                }
             }
 
+            
             Hamburguer burger = c.GetComponent<Hamburguer>();
             CachorroQuente hotdog = c.GetComponent<CachorroQuente>();
             CarneFatiada meat = c.GetComponent<CarneFatiada>();
@@ -165,14 +177,19 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
                 {
                     receivedFood = true;
                     Destroy(c.gameObject);
-
                     if (quadro != null)
                         quadro.MarcarComidaEntregue();
+                }
+                else
+                {
+                   
+                    Destroy(c.gameObject);
+                    StartCoroutine(HandleWrongOrder());
+                    return;
                 }
             }
         }
 
-       
         bool foodRequired = foodType != TipoComida.Nenhum;
         bool drinkRequired = desiredDrink != Bebidas.TypeDrink.Nada;
         bool orderComplete = (!foodRequired || receivedFood) && (!drinkRequired || receivedDrink);
@@ -184,6 +201,78 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
             receivedFood = false;
             receivedDrink = false;
         }
+    }
+
+   
+    IEnumerator HandleWrongOrder()
+    {
+        wrongOrderRunning = true;
+        
+        lookAtScript.IKActive = true;
+        player1.playerCanMove = false;
+        player1.cameraCanMove = false;
+        crosshair.SetActive(false);
+        falaCliente.SetActive(false);
+
+        originalRot = playerCamera.transform.rotation;
+        StartCoroutine(LookAtTarget(npcFacePoint.position));
+        yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, zoomFOV));
+        yield return new WaitForSeconds(0.2f);
+
+     
+        yield return DialogueRoutineSimple(wrongOrderDialogue);
+
+       
+        lookAtScript.IKActive = false;
+        player1.playerCanMove = true;
+        player1.cameraCanMove = true;
+        crosshair.SetActive(true);
+        falaCliente.SetActive(true);
+
+        yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, originalFOV));
+        StartCoroutine(RestoreOriginalRotation());
+
+        wrongOrderRunning = false;
+    }
+  IEnumerator DialogueRoutineSimple(string[] lines)
+    {
+        foreach (string line in lines)
+        {
+            textDisplay.text = "";
+            bool skipTyping = false;
+
+            if (typingAudio != null && typingAudio.clip != null) typingAudio.Play();
+
+            for (int i = 0; i < line.Length; i++)
+            {
+                textDisplay.text += line[i];
+
+                float timer = 0f;
+                while (timer < typingSpeed)
+                {
+                    if (Input.GetButtonDown("Fire1"))
+                    {
+                        textDisplay.text = line;
+                        skipTyping = true;
+                        break;
+                    }
+                    timer += Time.deltaTime;
+                    yield return null;
+                }
+
+                if (skipTyping) break;
+            }
+
+            if (typingAudio != null && typingAudio.isPlaying) typingAudio.Stop();
+
+            if (skipTyping)
+                yield return new WaitUntil(() => !Input.GetButton("Fire1"));
+
+            yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
+            yield return null;
+        }
+
+        textDisplay.text = "";
     }
 
     private bool CheckIngredients(GameObject food)

@@ -21514,6 +21514,8 @@ MonoBehaviour:
     assim."
   - "Continue firme,s\xF3 n\xE3o fique por aqui at\xE9 muito tarde\u2026 esse tipo
     de luz que brilha na mata nunca anuncia coisa boa.Boa noite, rapaz."
+  wrongOrderDialogue:
+  - "Isso n\xE3o \xE9 o que eu pedi!"
   typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
@@ -32755,6 +32757,8 @@ MonoBehaviour:
     hein?"
   - "Melhor usar esse talento pra cozinha do que pra machado, n\xE3o acha?"
   - "Brincadeira, claro.Mas \xE9 bom ver gente tentando mudar... antes que seja tarde."
+  wrongOrderDialogue:
+  - "Isso n\xE3o \xE9 o que eu pedi!"
   typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
@@ -34931,6 +34935,8 @@ MonoBehaviour:
     aqui.
   - "O clima aqui \xE9  calmo.Gostei disso. Faz bem fugir um pouco da correria de
     vez em quando."
+  wrongOrderDialogue:
+  - "Isso n\xE3o \xE9 o que eu pedi!"
   typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
@@ -37547,6 +37553,8 @@ MonoBehaviour:
   - ...
   afterOrderDialogue:
   - "A\xED sim!Valeu mesmo, precisava disso."
+  wrongOrderDialogue:
+  - "Isso n\xE3o \xE9 o que eu pedi!"
   typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
@@ -54485,6 +54493,8 @@ MonoBehaviour:
   - ...
   afterOrderDialogue:
   - Vlw ai!
+  wrongOrderDialogue:
+  - "Isso n\xE3o \xE9 o que eu pedi!"
   typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
@@ -57382,6 +57392,8 @@ MonoBehaviour:
   - ...
   afterOrderDialogue:
   - "Valeu amigo,agora \xE9 comer e voltar aos estudos."
+  wrongOrderDialogue:
+  - "Isso n\xE3o \xE9 o que eu pedi!"
   typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
@@ -58647,6 +58659,8 @@ MonoBehaviour:
   - ...
   afterOrderDialogue:
   - "Obrigado, rapaz.Fica tranquilo, \xE0s vezes o sil\xEAncio at\xE9 que bom."
+  wrongOrderDialogue:
+  - "Isso n\xE3o \xE9 o que eu pedi!"
   typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
@@ -74703,10 +74717,12 @@ MonoBehaviour:
   - ...
   afterOrderDialogue:
   - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  wrongOrderDialogue:
+  - "Isso n\xE3o \xE9 o que eu pedi!"
   typingSpeed: 0.0648
   crosshair: {fileID: 1144069570}
   falaCliente: {fileID: 1949576972}
-  dialogueColor: {r: 0.5471698, g: 0.26148933, b: 0.018066937, a: 1}
+  dialogueColor: {r: 0.19410689, g: 0.09109115, b: 0.8396226, a: 1}
   interactDistance: 3.5
   zoomFOV: 37
   zoomSpeed: 19
@@ -74715,7 +74731,7 @@ MonoBehaviour:
   typingAudio: {fileID: 7652483910636565562}
   bell: {fileID: 8897240365942051200}
   exitPoint: {fileID: 629025276}
-  foodType: 2
+  foodType: 1
   requiredIngredients:
   - Carne
   - Alface
