@@ -364,7 +364,7 @@ MonoBehaviour:
     m_Value: -0.32
   contrast:
     m_OverrideState: 1
-    m_Value: 3
+    m_Value: 11
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 0.990566, g: 0.864409, b: 0.864409, a: 1}
