@@ -52,19 +52,19 @@ MonoBehaviour:
     m_Value: 0
   threshold:
     m_OverrideState: 1
-    m_Value: 0.82
+    m_Value: 0.41
   intensity:
     m_OverrideState: 1
-    m_Value: 8.52
+    m_Value: 0.48
   scatter:
     m_OverrideState: 1
-    m_Value: 0.493
+    m_Value: 1
   clamp:
-    m_OverrideState: 0
-    m_Value: 65472
+    m_OverrideState: 1
+    m_Value: 0.69
   tint:
-    m_OverrideState: 0
-    m_Value: {r: 1, g: 1, b: 1, a: 1}
+    m_OverrideState: 1
+    m_Value: {r: 1, g: 0.9009434, b: 0.9009434, a: 1}
   highQualityFiltering:
     m_OverrideState: 1
     m_Value: 1
@@ -180,9 +180,9 @@ MonoBehaviour:
     m_Value: {x: 0.5, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.241
+    m_Value: 0.44
   smoothness:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 0.438
   rounded:
     m_OverrideState: 0
@@ -275,9 +275,10 @@ MonoBehaviour:
   - {fileID: -4167791960991434571}
   - {fileID: 6032757924893053081}
   - {fileID: -339710107328067895}
-  - {fileID: 201672004285021021}
   - {fileID: -8899474244019058406}
---- !u!114 &201672004285021021
+  - {fileID: 2094892818682162731}
+  - {fileID: 327720313213953185}
+--- !u!114 &327720313213953185
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
@@ -286,31 +287,65 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 558a8e2b6826cf840aae193990ba9f2e, type: 3}
-  m_Name: ShadowsMidtonesHighlights
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.ShadowsMidtonesHighlights
+  m_Script: {fileID: 11500000, guid: 5485954d14dfb9a4c8ead8edb0ded5b1, type: 3}
+  m_Name: LiftGammaGain
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.LiftGammaGain
   active: 1
-  shadows:
+  lift:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 0.84306425, z: 0.82916373, w: 0}
-  midtones:
+    m_Value: {x: 1, y: 0.98215467, z: 0.967976, w: 0}
+  gamma:
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 1, z: 1, w: -0.17170894}
+  gain:
+    m_OverrideState: 1
+    m_Value: {x: 0.9892589, y: 0.97851765, z: 1, w: 0}
+--- !u!114 &2094892818682162731
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c01700fd266d6914ababb731e09af2eb, type: 3}
+  m_Name: DepthOfField
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.DepthOfField
+  active: 1
+  mode:
+    m_OverrideState: 1
+    m_Value: 2
+  gaussianStart:
     m_OverrideState: 0
-    m_Value: {x: 1, y: 0.93866, z: 0.9442218, w: 0}
-  highlights:
+    m_Value: 10
+  gaussianEnd:
     m_OverrideState: 0
-    m_Value: {x: 1, y: 1, z: 1, w: 0}
-  shadowsStart:
-    m_OverrideState: 0
-    m_Value: 0
-  shadowsEnd:
-    m_OverrideState: 0
-    m_Value: 0.3
-  highlightsStart:
-    m_OverrideState: 0
-    m_Value: 0.55
-  highlightsEnd:
+    m_Value: 30
+  gaussianMaxRadius:
     m_OverrideState: 0
     m_Value: 1
+  highQualitySampling:
+    m_OverrideState: 0
+    m_Value: 0
+  focusDistance:
+    m_OverrideState: 1
+    m_Value: 0.74
+  aperture:
+    m_OverrideState: 0
+    m_Value: 5.6
+  focalLength:
+    m_OverrideState: 1
+    m_Value: 28.47
+  bladeCount:
+    m_OverrideState: 0
+    m_Value: 5
+  bladeCurvature:
+    m_OverrideState: 0
+    m_Value: 1
+  bladeRotation:
+    m_OverrideState: 0
+    m_Value: 0
 --- !u!114 &3370998146079429178
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -325,14 +360,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   active: 1
   postExposure:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: -0.32
   contrast:
     m_OverrideState: 1
-    m_Value: 12.6
+    m_Value: 3
   colorFilter:
     m_OverrideState: 1
-    m_Value: {r: 0.990566, g: 0.9017889, b: 0.9017889, a: 1}
+    m_Value: {r: 0.990566, g: 0.864409, b: 0.864409, a: 1}
   hueShift:
     m_OverrideState: 0
     m_Value: 0
@@ -407,10 +442,10 @@ MonoBehaviour:
   active: 0
   type:
     m_OverrideState: 1
-    m_Value: 10
+    m_Value: 3
   intensity:
     m_OverrideState: 1
-    m_Value: 0.085
+    m_Value: 0.45
   response:
     m_OverrideState: 1
     m_Value: 1
