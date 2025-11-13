@@ -18,7 +18,7 @@ MonoBehaviour:
     m_Value: 1
   _bleed:
     m_OverrideState: 1
-    m_Value: 1.95
+    m_Value: 6.8
   _rocking:
     m_OverrideState: 1
     m_Value: 0.004

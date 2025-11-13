@@ -87,7 +87,7 @@ Material:
     - _SrcBlend: 1
     - _TimeParam: 0.2321114
     - _UVSec: 0
-    - _WobbleFrequency: 0.6
+    - _WobbleFrequency: 0.07
     - _WobbleSpeed: 0
     - _ZWrite: 1
     m_Colors:
