@@ -13,6 +13,8 @@ public class PlayerPegar : MonoBehaviour
     [SerializeField] private AudioClip pickupSound;
     private AudioSource audioSource;
 
+    
+
     private IPegavel heldItem;
     private Outline heldOutline;
 
@@ -142,7 +144,7 @@ public class PlayerPegar : MonoBehaviour
         }
 
         if (heldOutline != null)
-            heldOutline.enabled = true;
+            heldOutline.enabled = false;
 
         heldItem = null;
         heldOutline = null;
@@ -166,7 +168,7 @@ public class PlayerPegar : MonoBehaviour
         }
 
         if (heldOutline != null)
-            heldOutline.enabled = true;
+            heldOutline.enabled = false;
 
         heldItem = null;
         heldOutline = null;
