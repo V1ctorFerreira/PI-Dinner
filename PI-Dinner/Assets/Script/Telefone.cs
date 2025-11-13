@@ -28,6 +28,10 @@ public class Telefone : MonoBehaviour, IInteragivel
     [Header("Cliente")]
     [SerializeField] private NPCInteractTMP npcScript;
 
+
+    [Header("Particula")]
+    [SerializeField] ParticleSystem particle;
+
     private bool canInteract = true;
     private bool hasAnswered = false;
     private int dialogueCount = 0;
@@ -35,6 +39,8 @@ public class Telefone : MonoBehaviour, IInteragivel
 
     private void Start()
     {
+        particle.gameObject.SetActive(true);
+
         textDisplay.color = dialogueColor;
 
         if (typingAudio != null)
@@ -87,8 +93,8 @@ public class Telefone : MonoBehaviour, IInteragivel
         canInteract = false;
         player4.playerCanMove = false;
         player4.cameraCanMove = false;
+        particle.gameObject.SetActive(false);
 
-       
         yield return new WaitUntil(() => !Input.GetButton("Fire1"));
 
         string[] currentDialogue = (dialogueCount == 0) ? firstDialogue : secondDialogue;
