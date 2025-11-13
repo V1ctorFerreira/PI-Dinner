@@ -11,6 +11,12 @@ public class Menu : MonoBehaviour
     [SerializeField] private GameObject pressAnyKeyScreen;
     [SerializeField] private GameObject mainMenuPanel;
 
+    [Header("Idioma")]
+    [SerializeField] private GameObject painelLinguage;
+    [SerializeField] private Button br;
+    [SerializeField] private Button eua;
+     
+
     [Header("Timeline")]
     [SerializeField] private PlayableDirector introTimeline;
 
@@ -43,11 +49,12 @@ public class Menu : MonoBehaviour
 
     private void Start()
     {
-        Cursor.visible = false;
+        Cursor.visible = true;
         Cursor.lockState = CursorLockMode.Locked;
 
         mainMenuPanel.SetActive(false);
         pressAnyKeyScreen.SetActive(true);
+        painelLinguage.SetActive(true);
 
         if (selectionIndicator)
             selectionIndicator.SetActive(false);
@@ -62,6 +69,8 @@ public class Menu : MonoBehaviour
             fadeCanvas.gameObject.SetActive(true);
             StartCoroutine(FadeIn()); 
         }
+
+        
     }
 
     private void Update()
@@ -236,5 +245,10 @@ public class Menu : MonoBehaviour
             yield return null;
         }
         fadeCanvas.alpha = 1f;
+    }
+    public void DesativePainelLinguage()
+    {
+
+        painelLinguage.SetActive(false);
     }
 }

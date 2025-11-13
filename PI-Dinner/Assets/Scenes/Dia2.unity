@@ -23392,7 +23392,7 @@ MonoBehaviour:
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.9056604, g: 0.8555079, b: 0.41438237, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
+  zoomFOV: 43
   zoomSpeed: 19
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.21
@@ -24342,7 +24342,7 @@ MonoBehaviour:
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.7924528, g: 0.3656593, b: 0.1981132, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
+  zoomFOV: 43
   zoomSpeed: 19
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.21
@@ -27099,7 +27099,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DIA 1
+  m_text: DIA 2
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -30419,7 +30419,7 @@ MonoBehaviour:
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.9245283, g: 0.601489, b: 0.2660199, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
+  zoomFOV: 43
   zoomSpeed: 19
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.21
@@ -34707,7 +34707,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5265297461413468236, guid: 70705b4afb740064393ce5b6e6d28dee, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
-      value: 22.5
+      value: 26
       objectReference: {fileID: 0}
     - target: {fileID: 5265297461413468236, guid: 70705b4afb740064393ce5b6e6d28dee, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
@@ -41413,7 +41413,7 @@ MonoBehaviour:
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.7735849, g: 0.41888702, b: 0.09852261, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
+  zoomFOV: 43
   zoomSpeed: 19
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.21
@@ -42648,7 +42648,7 @@ MonoBehaviour:
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.8189244, g: 0.8301887, b: 0.13705944, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
+  zoomFOV: 43
   zoomSpeed: 19
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.21
@@ -59514,7 +59514,7 @@ MonoBehaviour:
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.5702702, g: 0.8207547, b: 0.375534, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
+  zoomFOV: 43
   zoomSpeed: 19
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.21
@@ -63962,7 +63962,7 @@ MonoBehaviour:
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.20754717, g: 0.8301887, b: 0.5664568, a: 1}
   interactDistance: 3.7
-  zoomFOV: 37
+  zoomFOV: 43
   zoomSpeed: 17
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.11
@@ -82079,7 +82079,7 @@ MonoBehaviour:
   falaCliente: {fileID: 1949576972}
   dialogueColor: {r: 0.132921, g: 0.9716981, b: 0.60214096, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
+  zoomFOV: 43
   zoomSpeed: 19
   destinationPoint: {fileID: 1148510363}
   walkSpeed: 1.21
