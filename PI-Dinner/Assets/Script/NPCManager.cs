@@ -6,6 +6,7 @@ public class NPCManager : MonoBehaviour
 {
     [Header("Clientes")]
     [SerializeField] private List<GameObject> clientes = new List<GameObject>();
+
     [Header("Tempo pro próximo cliente andar")]
     [SerializeField] private float delayProximoCliente = 3f;
 
@@ -27,8 +28,10 @@ public class NPCManager : MonoBehaviour
 
     public void ChamarProximoCliente()
     {
-        if (!chamando)
-            StartCoroutine(ChamarComDelay());
+        if (chamando || clienteAtual >= clientes.Count - 1)
+            return;
+
+        StartCoroutine(ChamarComDelay());
     }
 
     private IEnumerator ChamarComDelay()
@@ -54,7 +57,6 @@ public class NPCManager : MonoBehaviour
     {
         clientesAtendidos++;
 
-       
         if (clienteAtual + 1 < clientes.Count)
         {
             ChamarProximoCliente();
