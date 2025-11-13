@@ -64,7 +64,7 @@ public class Porta : MonoBehaviour, IInteragivel
     {
         return isOpen ? "Fechar" : "Abrir";
     }
-
+    [ContextMenu("Open door")]
     private void Open()
     {
         isOpen = true;
@@ -75,7 +75,7 @@ public class Porta : MonoBehaviour, IInteragivel
         if (type == TypeDoor.Normal && audioPorta && clipPortaAbrindo)
             audioPorta.PlayOneShot(clipPortaAbrindo);
     }
-
+    [ContextMenu("Close door")]
     private void Close()
     {
         isOpen = false;

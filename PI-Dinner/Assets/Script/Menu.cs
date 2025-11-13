@@ -15,7 +15,7 @@ public class Menu : MonoBehaviour
     [SerializeField] private GameObject painelLinguage;
     [SerializeField] private Button br;
     [SerializeField] private Button eua;
-     
+    
 
     [Header("Timeline")]
     [SerializeField] private PlayableDirector introTimeline;
