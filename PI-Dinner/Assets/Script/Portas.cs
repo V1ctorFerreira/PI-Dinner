@@ -1,21 +1,15 @@
 ﻿using UnityEngine;
 
-public enum TypeDoor { Normal, Freezer, FreezerRotation }
-public enum SideDoor { Left, Right }
-
+public enum TypeDoor { Normal, FreezerRotation }
 public class Porta : MonoBehaviour, IInteragivel
 {
     [Header("Tipo da Porta")]
     [SerializeField] private TypeDoor type = TypeDoor.Normal;
-    [SerializeField] private SideDoor side = SideDoor.Left;
+   
 
-    [Header("Rotação da Porta Normal")]
+    [Header("Rotação da Porta")]
     [SerializeField] private float openRotation = 90f;
     [SerializeField] private float closedRotation = 0f;
-
-    [Header("Posição da Porta Freezer")]
-    [SerializeField] private Vector3 openOffsetEsquerda = new Vector3(-0.5f, 0, 0);
-    [SerializeField] private Vector3 openOffsetDireita = new Vector3(0.5f, 0, 0);
 
     [Header("Velocidade de abertura/fechamento")]
     [SerializeField] private float speed = 2f;
@@ -27,30 +21,30 @@ public class Porta : MonoBehaviour, IInteragivel
     [SerializeField] private AudioClip clipPortaAbrindo;
     [SerializeField] private AudioClip clipPortaFechando;
 
-    private Vector3 closedPosition;
     private bool isOpen;
-
-    private void Start()
-    {
-        closedPosition = transform.localPosition;
-    }
 
     private void Update()
     {
-        if (type == TypeDoor.Normal || type == TypeDoor.FreezerRotation)
+       
+        if (type == TypeDoor.Normal)
         {
             float target = isOpen ? openRotation : closedRotation;
-            if (side == SideDoor.Right) target = -target;
+           
 
             Vector3 currentRotation = transform.localEulerAngles;
             currentRotation.y = Mathf.LerpAngle(currentRotation.y, target, Time.deltaTime * speed);
             transform.localEulerAngles = currentRotation;
         }
-        else if (type == TypeDoor.Freezer)
+
+       
+        else if (type == TypeDoor.FreezerRotation)
         {
-            Vector3 offset = (side == SideDoor.Left) ? openOffsetEsquerda : openOffsetDireita;
-            Vector3 target = isOpen ? closedPosition + offset : closedPosition;
-            transform.localPosition = Vector3.Lerp(transform.localPosition, target, Time.deltaTime * speed);
+            float target = isOpen ? openRotation : closedRotation;
+           
+
+            Vector3 currentRotation = transform.localEulerAngles;
+            currentRotation.z = Mathf.LerpAngle(currentRotation.z, target, Time.deltaTime * speed);
+            transform.localEulerAngles = currentRotation;
         }
     }
 
@@ -64,6 +58,7 @@ public class Porta : MonoBehaviour, IInteragivel
     {
         return isOpen ? "Fechar" : "Abrir";
     }
+
     [ContextMenu("Open door")]
     private void Open()
     {
@@ -75,6 +70,7 @@ public class Porta : MonoBehaviour, IInteragivel
         if (type == TypeDoor.Normal && audioPorta && clipPortaAbrindo)
             audioPorta.PlayOneShot(clipPortaAbrindo);
     }
+
     [ContextMenu("Close door")]
     private void Close()
     {
