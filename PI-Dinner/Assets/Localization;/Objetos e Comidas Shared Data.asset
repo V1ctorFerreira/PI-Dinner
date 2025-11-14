@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Objetos e Comidas Shared Data
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Objetos e Comidas
-  m_TableCollectionNameGuidString: 00000000000000000000000000000000
+  m_TableCollectionNameGuidString: bdc66bd52eb120240a36b34f87eed728
   m_Entries: []
   m_Metadata:
     m_Items: []
