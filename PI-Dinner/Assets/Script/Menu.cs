@@ -15,7 +15,8 @@ public class Menu : MonoBehaviour
     [SerializeField] private GameObject painelLinguage;
     [SerializeField] private Button br;
     [SerializeField] private Button eua;
-    
+
+    private bool idiomaSelecionado = false;
 
     [Header("Timeline")]
     [SerializeField] private PlayableDirector introTimeline;
@@ -49,11 +50,12 @@ public class Menu : MonoBehaviour
 
     private void Start()
     {
+       
         Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = CursorLockMode.None;
 
         mainMenuPanel.SetActive(false);
-        pressAnyKeyScreen.SetActive(true);
+        pressAnyKeyScreen.SetActive(false);
         painelLinguage.SetActive(true);
 
         if (selectionIndicator)
@@ -67,14 +69,15 @@ public class Menu : MonoBehaviour
         {
             fadeCanvas.alpha = 1f;
             fadeCanvas.gameObject.SetActive(true);
-            StartCoroutine(FadeIn()); 
+            StartCoroutine(FadeIn());
         }
-
-        
     }
 
     private void Update()
     {
+     
+        if (!idiomaSelecionado) return;
+
         if (!introStarted && Input.anyKeyDown)
         {
             StartCoroutine(PlayIntroTimeline());
@@ -85,8 +88,10 @@ public class Menu : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W))
                 MoveSelection(-1);
+
             else if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S))
                 MoveSelection(1);
+
             else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
                 ConfirmSelection();
         }
@@ -105,18 +110,14 @@ public class Menu : MonoBehaviour
             introTimeline.stopped += OnIntroFinished;
         }
 
-      
         yield return new WaitUntil(() => introFinished);
-
-       
         yield return StartCoroutine(FadeOut());
-
-      
         yield return new WaitForSeconds(0.5f);
 
-       
         mainMenuPanel.SetActive(true);
         menuActive = true;
+
+     
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
@@ -222,12 +223,14 @@ public class Menu : MonoBehaviour
 
         fadeCanvas.gameObject.SetActive(true);
         float elapsed = 0f;
+
         while (elapsed < fadeDuration)
         {
             fadeCanvas.alpha = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
             elapsed += Time.deltaTime;
             yield return null;
         }
+
         fadeCanvas.alpha = 0f;
         fadeCanvas.gameObject.SetActive(false);
     }
@@ -238,17 +241,55 @@ public class Menu : MonoBehaviour
 
         fadeCanvas.gameObject.SetActive(true);
         float elapsed = 0f;
+
         while (elapsed < fadeDuration)
         {
             fadeCanvas.alpha = Mathf.Lerp(0f, 1f, elapsed / fadeDuration);
             elapsed += Time.deltaTime;
             yield return null;
         }
+
         fadeCanvas.alpha = 1f;
     }
+
+   
+    private IEnumerator FadeOutLanguagePanel()
+    {
+        CanvasGroup cg = painelLinguage.GetComponent<CanvasGroup>();
+
+        if (cg == null)
+        {
+            cg = painelLinguage.AddComponent<CanvasGroup>();
+            cg.alpha = 1f;
+        }
+
+        float duration = 0.8f;
+        float time = 0f;
+
+        while (time < duration)
+        {
+            cg.alpha = Mathf.Lerp(1f, 0f, time / duration);
+            time += Time.deltaTime;
+            yield return null;
+        }
+
+        cg.alpha = 0f;
+        painelLinguage.SetActive(false);
+    }
+
+   
     public void DesativePainelLinguage()
     {
+        idiomaSelecionado = true;
 
-        painelLinguage.SetActive(false);
+        
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+
+       
+        StartCoroutine(FadeOutLanguagePanel());
+
+       
+        pressAnyKeyScreen.SetActive(true);
     }
 }
