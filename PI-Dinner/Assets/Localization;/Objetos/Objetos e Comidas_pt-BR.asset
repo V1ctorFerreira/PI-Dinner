@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Objetos e Comidas_pt-BR
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: bdc66bd52eb120240a36b34f87eed728, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 5707968512
+    m_Localized: DIA1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8287465472
+    m_Localized: DIA2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10158125056
+    m_Localized: DIA3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 161073377280
+    m_Localized: Telefone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 223442677760
+    m_Localized: 'Dinheiro '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 239246815232
+    m_Localized: Carro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 286994771968
+    m_Localized: Grelha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 318741458944
+    m_Localized: Faca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341457809408
+    m_Localized: Porta faca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 370213957632
+    m_Localized: Sino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 411821453312
+    m_Localized: "R\xE1dio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 433669582848
+    m_Localized: Lixeira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 570135457792
+    m_Localized: Quadro de pedidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2202541797376
+    m_Localized: Abrir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2356527280128
+    m_Localized: Fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2451490516992
+    m_Localized: Atender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2543035396096
+    m_Localized: Falar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2636216053760
+    m_Localized: "P\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2760136765440
+    m_Localized: Alface
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2896170627072
+    m_Localized: 'Queijo '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2977070362624
+    m_Localized: Cerveja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3073480634368
+    m_Localized: Refrigerante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207492841472
+    m_Localized: "\xC1gua"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3257124040704
+    m_Localized: "P\xE3o de hamburguer "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3370806456320
+    m_Localized: "P\xE3o de salsicha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7766088921088
+    m_Localized: Carne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8111707959296
+    m_Localized: Carne estragada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8086470832128
+    m_Localized: Carne queimada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8002756718592
+    m_Localized: Carne grelhada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7964362059776
+    m_Localized: Carne crua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7897894924288
+    m_Localized: Carne embalada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8527216685056
+    m_Localized: Salsicha estragada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8841621712896
+    m_Localized: Salsicha queimada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8816657215488
+    m_Localized: Salsicha Grelhada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8671798538240
+    m_Localized: Salsicha Crua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8581100908544
+    m_Localized: 'Salsicha embalada '
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

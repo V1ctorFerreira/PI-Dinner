@@ -31,38 +31,6 @@ MonoBehaviour:
     m_Key: 'Menu.Continuar '
     m_Metadata:
       m_Items: []
-  - m_Id: 2694030340096
-    m_Key: dia1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2838461198336
-    m_Key: 'dia2 '
-    m_Metadata:
-      m_Items: []
-  - m_Id: 2945608888320
-    m_Key: dia3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3210810535936
-    m_Key: telefone
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3420412489728
-    m_Key: atender
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3562003804160
-    m_Key: carro
-    m_Metadata:
-      m_Items: []
-  - m_Id: 3662000205824
-    m_Key: refrigerante
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4033682649088
-    m_Key: abrir
-    m_Metadata:
-      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

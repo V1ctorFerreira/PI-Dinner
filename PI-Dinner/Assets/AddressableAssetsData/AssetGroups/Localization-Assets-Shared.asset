@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: 24f8f8d071460e94aab4e511aa038752
   m_SerializeEntries:
+  - m_GUID: bdc66bd52eb120240a36b34f87eed728
+    m_Address: Assets/Localization;/Objetos e Comidas Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e14be70b669d7cd49829158084b1e5bb
     m_Address: Assets/Localization;/Menu Shared Data.asset
     m_ReadOnly: 1

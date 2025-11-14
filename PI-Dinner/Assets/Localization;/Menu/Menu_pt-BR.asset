@@ -10,14 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
-  m_Name: Objetos e Comidas_en
+  m_Name: Menu_pt-BR
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
   m_LocaleId:
-    m_Code: en
-  m_SharedData: {fileID: 11400000, guid: bdc66bd52eb120240a36b34f87eed728, type: 2}
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: e14be70b669d7cd49829158084b1e5bb, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 17749815296
+    m_Localized: Novo jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 135479734272
+    m_Localized: Sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 170783191040
+    m_Localized: "Pressione qualquer bot\xE3o para come\xE7ar..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2605475999744
+    m_Localized: ' Continuar '
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
