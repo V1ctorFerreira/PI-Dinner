@@ -10,8 +10,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] FirstPersonController player;
     [Header("Codigo do NPCManager")]
     [SerializeField] private NPCManager npcManager;
-    [Header("Codigo do Carro")]
-    [SerializeField] private Carro carro;
+    [Header("Codigo do BaterPonto")]
+    [SerializeField] private BaterPonto baterPonto;
    [Header("Fala do Player)")]
     [SerializeField] private TextMeshProUGUI playerDialogueText;
     [SerializeField][TextArea] private string finalMessage = "Terminei todos os pedidos.";
@@ -50,7 +50,7 @@ public class GameManager : MonoBehaviour
             player.playerCanMove = true;
         }
 
-        carro.EnableCarInteraction();
+        baterPonto.EnableCarInteraction();
     }
 
     private IEnumerator TypePlayerDialogue(string message)

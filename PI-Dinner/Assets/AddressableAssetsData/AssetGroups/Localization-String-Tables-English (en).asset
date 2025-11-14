@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English (en)
   m_GUID: 9f46b096177c5eb4a9cbc0bd3c8755dd
   m_SerializeEntries:
+  - m_GUID: 0a566b7568b86de42a442e824e328e0a
+    m_Address: Objetos e Comidas_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f25795fcbb6c17b44835fccbd88cb44d
     m_Address: Menu_en
     m_ReadOnly: 1
