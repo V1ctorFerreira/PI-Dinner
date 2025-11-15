@@ -5,15 +5,20 @@ using TMPro;
 
 public enum TipoComida { Nenhum, Hambúrguer, CachorroKQuente }
 
+public enum HeadLookType { FullLook, PartialLook }
+
 public class NPCInteractTMP : MonoBehaviour, IInteragivel
 {
     [Header("Cliente e Player")]
-    [SerializeField] private LookAtFunction lookAtScript;
     [SerializeField] private Transform player;
     [SerializeField] private FirstPersonController player1;
-    [SerializeField] private Camera playerCamera;
-    [SerializeField] private Transform npcFacePoint;
     [SerializeField] private Animator anim;
+
+    [Header("Cabeça do NPC")]
+    [SerializeField] private Transform headBone;
+    [SerializeField] private HeadLookType lookType = HeadLookType.FullLook;
+    [SerializeField] private float headTurnSpeed = 5f;
+    private Quaternion originalHeadRot;
 
     [Header("Texto fala cliente")]
     [SerializeField] private TextMeshProUGUI textDisplay;
@@ -21,7 +26,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [TextArea][SerializeField] private string[] secondDialogue;
     [TextArea][SerializeField] private string[] thirdDialogue;
     [TextArea][SerializeField] private string[] afterOrderDialogue;
-    [TextArea][SerializeField] private string[] wrongOrderDialogue; 
+    [TextArea][SerializeField] private string[] wrongOrderDialogue;
     [SerializeField] private float typingSpeed = 0.05f;
 
     [Header("Mira")]
@@ -36,10 +41,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [Header("Distância de interação")]
     [SerializeField] private float interactDistance = 5f;
 
-    [Header("Zoom da camera")]
-    [SerializeField] private float zoomFOV = 30f;
-    [SerializeField] private float zoomSpeed = 8f;
-
     [Header("Destino do cliente")]
     [SerializeField] private Transform destinationPoint;
     [SerializeField] private float walkSpeed = 2f;
@@ -47,10 +48,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [Header("Som da escrita")]
     [SerializeField] private AudioSource typingAudio;
 
-    [Header("Sino")]
-    [SerializeField] private Sino bell;
-
-    [Header("Saída do cliente")]
+   [Header("Saída do cliente")]
     [SerializeField] private Transform exitPoint;
 
     [Header("Pedido do Cliente")]
@@ -68,28 +66,27 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
     private bool canInteract = true;
     private int talkCount = 0;
-    private float originalFOV;
-    private Quaternion originalRot;
     private bool reachedPoint = false;
 
     private bool receivedFood = false;
     private bool receivedDrink = false;
     private bool leaving = false;
     private bool finalDialogueRunning = false;
-
-   
     private bool wrongOrderRunning = false;
+   
 
     void Start()
     {
-        if (playerCamera != null)
-            originalFOV = playerCamera.fieldOfView;
-
         textDisplay.color = dialogueColor;
 
         if (typingAudio != null)
             typingAudio.loop = true;
+
+        if (headBone != null)
+            originalHeadRot = headBone.localRotation;
     }
+
+ 
 
     void Update()
     {
@@ -107,12 +104,11 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
             return;
         }
 
-       
         if (!canInteract || finalDialogueRunning || wrongOrderRunning) return;
 
         DetectOrderItems();
 
-        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+        Ray ray = new Ray(player.position, player.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             if (hit.collider == this.GetComponent<Collider>())
@@ -134,7 +130,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         Collider[] hits = Physics.OverlapSphere(transform.position, 1.5f);
         foreach (Collider c in hits)
         {
-           
             Bebidas drink = c.GetComponent<Bebidas>();
             if (drink != null && !receivedDrink && desiredDrink != Bebidas.TypeDrink.Nada)
             {
@@ -147,14 +142,12 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
                 }
                 else
                 {
-                    
                     Destroy(drink.gameObject);
                     StartCoroutine(HandleWrongOrder());
                     return;
                 }
             }
 
-            
             Hamburguer burger = c.GetComponent<Hamburguer>();
             CachorroQuente hotdog = c.GetComponent<CachorroQuente>();
             CarneFatiada meat = c.GetComponent<CarneFatiada>();
@@ -182,7 +175,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
                 }
                 else
                 {
-                   
                     Destroy(c.gameObject);
                     StartCoroutine(HandleWrongOrder());
                     return;
@@ -203,38 +195,30 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         }
     }
 
-   
     IEnumerator HandleWrongOrder()
     {
         wrongOrderRunning = true;
-        
-        lookAtScript.IKActive = true;
+
         player1.playerCanMove = false;
         player1.cameraCanMove = false;
         crosshair.SetActive(false);
         falaCliente.SetActive(false);
 
-        originalRot = playerCamera.transform.rotation;
-        StartCoroutine(LookAtTarget(npcFacePoint.position));
-        yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, zoomFOV));
-        yield return new WaitForSeconds(0.2f);
+        yield return LookAtPlayerHeadRoutine();
 
-     
         yield return DialogueRoutineSimple(wrongOrderDialogue);
 
-       
-        lookAtScript.IKActive = false;
+        yield return ResetHeadRotationRoutine();
+
         player1.playerCanMove = true;
         player1.cameraCanMove = true;
         crosshair.SetActive(true);
         falaCliente.SetActive(true);
 
-        yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, originalFOV));
-        StartCoroutine(RestoreOriginalRotation());
-
         wrongOrderRunning = false;
     }
-  IEnumerator DialogueRoutineSimple(string[] lines)
+
+    IEnumerator DialogueRoutineSimple(string[] lines)
     {
         foreach (string line in lines)
         {
@@ -333,8 +317,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
             if (targetDir != Vector3.zero)
                 transform.rotation = Quaternion.LookRotation(targetDir);
 
-            if (bell != null && point == destinationPoint)
-                bell.Interact();
+           
         }
     }
 
@@ -366,16 +349,12 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
     IEnumerator DialogueRoutine(string[] lines)
     {
-        lookAtScript.IKActive = true;
         player1.playerCanMove = false;
         player1.cameraCanMove = false;
         crosshair.SetActive(false);
         falaCliente.SetActive(false);
 
-        originalRot = playerCamera.transform.rotation;
-        StartCoroutine(LookAtTarget(npcFacePoint.position));
-        yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, zoomFOV));
-        yield return new WaitForSeconds(0.2f);
+        yield return LookAtPlayerHeadRoutine();
 
         foreach (string line in lines)
         {
@@ -414,54 +393,53 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         }
 
         textDisplay.text = "";
-        lookAtScript.IKActive = false;
+
+        yield return ResetHeadRotationRoutine();
+
         player1.playerCanMove = true;
         player1.cameraCanMove = true;
         crosshair.SetActive(true);
         falaCliente.SetActive(true);
-
-        yield return StartCoroutine(ZoomCamera(playerCamera.fieldOfView, originalFOV));
-        StartCoroutine(RestoreOriginalRotation());
     }
 
-    IEnumerator RestoreOriginalRotation()
+    IEnumerator LookAtPlayerHeadRoutine()
     {
-        Quaternion startRot = playerCamera.transform.rotation;
+        
+
+        if (headBone == null) yield break;
+
+        Quaternion startRot = headBone.localRotation;
+        Vector3 targetDir = (player.position - headBone.position).normalized;
+        Quaternion targetRot = Quaternion.LookRotation(targetDir);
+
+        if (lookType == HeadLookType.PartialLook)
+        {
+            targetRot = Quaternion.Slerp(startRot, targetRot, 0.5f); 
+        }
+
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime * 5f;
-            playerCamera.transform.rotation = Quaternion.Slerp(startRot, originalRot, t);
+            t += Time.deltaTime * headTurnSpeed;
+            headBone.localRotation = Quaternion.Slerp(startRot, targetRot, t);
             yield return null;
         }
-        playerCamera.transform.rotation = originalRot;
     }
 
-    IEnumerator ZoomCamera(float startFOV, float targetFOV)
+    IEnumerator ResetHeadRotationRoutine()
     {
-        float elapsed = 0f;
-        float duration = Mathf.Abs(startFOV - targetFOV) / zoomSpeed;
+        if (headBone == null) yield break;
 
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            playerCamera.fieldOfView = Mathf.Lerp(startFOV, targetFOV, elapsed / duration);
-            yield return null;
-        }
-        playerCamera.fieldOfView = targetFOV;
-    }
-
-    IEnumerator LookAtTarget(Vector3 targetPos)
-    {
-        Quaternion startRot = playerCamera.transform.rotation;
-        Quaternion targetRot = Quaternion.LookRotation((targetPos - playerCamera.transform.position).normalized);
+        Quaternion startRot = headBone.localRotation;
         float t = 0f;
         while (t < 1f)
         {
-            t += Time.deltaTime * 2f;
-            playerCamera.transform.rotation = Quaternion.Slerp(startRot, targetRot, t);
+            t += Time.deltaTime * headTurnSpeed;
+            headBone.localRotation = Quaternion.Slerp(startRot, originalHeadRot, t);
             yield return null;
         }
+
+        headBone.localRotation = originalHeadRot;
     }
 
     public void Interact() { }

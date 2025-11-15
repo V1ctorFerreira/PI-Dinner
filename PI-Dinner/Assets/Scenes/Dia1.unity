@@ -3005,7 +3005,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &237555254
 Transform:
   m_ObjectHideFlags: 0
@@ -11493,12 +11493,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  lookAtScript: {fileID: 596360707}
   player: {fileID: 0}
   player1: {fileID: 0}
-  playerCamera: {fileID: 0}
-  npcFacePoint: {fileID: 1523455068}
   anim: {fileID: 596360709}
+  headBone: {fileID: 0}
+  lookType: 0
+  headTurnSpeed: 5
   textDisplay: {fileID: 0}
   firstDialogue:
   - "Oi,tudo bem?Eu estou morrendo de fome, uma amiga minha me  falou que aqui tem
@@ -11522,12 +11522,9 @@ MonoBehaviour:
   falaCliente: {fileID: 0}
   dialogueColor: {r: 0.735849, g: 0.48940903, b: 0.48940903, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
-  zoomSpeed: 19
   destinationPoint: {fileID: 286707097}
   walkSpeed: 1.2
   typingAudio: {fileID: 596360705}
-  bell: {fileID: 0}
   exitPoint: {fileID: 1908891355}
   foodType: 2
   requiredIngredients:
@@ -18282,13 +18279,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  lookAtScript: {fileID: 835976122}
-  player: {fileID: 0}
-  player1: {fileID: 0}
-  playerCamera: {fileID: 0}
-  npcFacePoint: {fileID: 2076626876}
+  player: {fileID: 726912545}
+  player1: {fileID: 726912540}
   anim: {fileID: 835976124}
-  textDisplay: {fileID: 0}
+  headBone: {fileID: 771347523}
+  lookType: 1
+  headTurnSpeed: 5
+  textDisplay: {fileID: 294724816}
   firstDialogue:
   - Boa noite, rapaz.Sou o Tonho.Tava dando uma caminhada pra esticar as pernas e
     ouvi dois jovens comentando desse lanche aqui.
@@ -18312,16 +18309,13 @@ MonoBehaviour:
   wrongOrderDialogue:
   - "Isso n\xE3o \xE9 o que eu pedi!"
   typingSpeed: 0.0648
-  crosshair: {fileID: 0}
-  falaCliente: {fileID: 0}
+  crosshair: {fileID: 737568782}
+  falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.9056604, g: 0.8555079, b: 0.41438237, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
-  zoomSpeed: 19
   destinationPoint: {fileID: 286707097}
   walkSpeed: 1.21
   typingAudio: {fileID: 835976120}
-  bell: {fileID: 0}
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
@@ -18342,7 +18336,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 835976118}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
+  m_Avatar: {fileID: 9000000, guid: be08a5ee0648edb40a6d8f31a5b6f58a, type: 3}
   m_Controller: {fileID: 9100000, guid: d1f89f3ccf6f1b4499b2121e65e1b50f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
@@ -18567,12 +18561,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  lookAtScript: {fileID: 845018787}
   player: {fileID: 0}
   player1: {fileID: 0}
-  playerCamera: {fileID: 0}
-  npcFacePoint: {fileID: 1440714159}
   anim: {fileID: 845018789}
+  headBone: {fileID: 0}
+  lookType: 0
+  headTurnSpeed: 5
   textDisplay: {fileID: 0}
   firstDialogue:
   - "Fala a\xED, meu patr\xE3o! Tudo certo?Acabei de sair da academia e t\xF4 morrendo
@@ -18593,12 +18587,9 @@ MonoBehaviour:
   falaCliente: {fileID: 0}
   dialogueColor: {r: 0.103462085, g: 0.7075472, b: 0.6993641, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
-  zoomSpeed: 19
   destinationPoint: {fileID: 286707097}
   walkSpeed: 1.21
   typingAudio: {fileID: 845018785}
-  bell: {fileID: 0}
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
@@ -21005,12 +20996,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  lookAtScript: {fileID: 1004708493}
   player: {fileID: 0}
   player1: {fileID: 0}
-  playerCamera: {fileID: 0}
-  npcFacePoint: {fileID: 271020915}
   anim: {fileID: 1004708495}
+  headBone: {fileID: 0}
+  lookType: 0
+  headTurnSpeed: 5
   textDisplay: {fileID: 0}
   firstDialogue:
   - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
@@ -21033,12 +21024,9 @@ MonoBehaviour:
   falaCliente: {fileID: 0}
   dialogueColor: {r: 0.19410689, g: 0.09109115, b: 0.8396226, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
-  zoomSpeed: 19
   destinationPoint: {fileID: 286707097}
   walkSpeed: 1.21
   typingAudio: {fileID: 1004708491}
-  bell: {fileID: 0}
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
@@ -37012,12 +37000,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  lookAtScript: {fileID: 1860346621}
   player: {fileID: 0}
   player1: {fileID: 0}
-  playerCamera: {fileID: 0}
-  npcFacePoint: {fileID: 1968826358}
   anim: {fileID: 1860346623}
+  headBone: {fileID: 0}
+  lookType: 0
+  headTurnSpeed: 5
   textDisplay: {fileID: 0}
   firstDialogue:
   - "Boa noite, rapaz.Depois que me aposentei, minha rotina ficou meio vazia\u2026
@@ -37041,12 +37029,9 @@ MonoBehaviour:
   falaCliente: {fileID: 0}
   dialogueColor: {r: 0.20754717, g: 0.8301887, b: 0.5664568, a: 1}
   interactDistance: 3.7
-  zoomFOV: 37
-  zoomSpeed: 17
   destinationPoint: {fileID: 286707097}
   walkSpeed: 1.11
   typingAudio: {fileID: 1860346619}
-  bell: {fileID: 0}
   exitPoint: {fileID: 1908891355}
   foodType: 2
   requiredIngredients:
@@ -37524,12 +37509,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  lookAtScript: {fileID: 1882384773}
   player: {fileID: 0}
   player1: {fileID: 0}
-  playerCamera: {fileID: 0}
-  npcFacePoint: {fileID: 1535239486}
   anim: {fileID: 1882384775}
+  headBone: {fileID: 0}
+  lookType: 0
+  headTurnSpeed: 5
   textDisplay: {fileID: 0}
   firstDialogue:
   - "Eai beleza?Cara,passei horas estudando para uma prova muito importante e minha
@@ -37551,12 +37536,9 @@ MonoBehaviour:
   falaCliente: {fileID: 0}
   dialogueColor: {r: 0.8018868, g: 0.7591008, b: 0.17021184, a: 1}
   interactDistance: 3.3
-  zoomFOV: 40
-  zoomSpeed: 18
   destinationPoint: {fileID: 286707097}
   walkSpeed: 1.22
   typingAudio: {fileID: 1882384771}
-  bell: {fileID: 0}
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
@@ -38155,12 +38137,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  lookAtScript: {fileID: 1911684201}
   player: {fileID: 0}
   player1: {fileID: 0}
-  playerCamera: {fileID: 0}
-  npcFacePoint: {fileID: 1515501588}
   anim: {fileID: 1911684203}
+  headBone: {fileID: 0}
+  lookType: 0
+  headTurnSpeed: 5
   textDisplay: {fileID: 0}
   firstDialogue:
   - "Fala a\xED, garoto.Vim buscar meu filho numa festinha de um amigo dele, e no
@@ -38186,12 +38168,9 @@ MonoBehaviour:
   falaCliente: {fileID: 0}
   dialogueColor: {r: 0.120407656, g: 0.49056602, b: 0.053221796, a: 1}
   interactDistance: 3.5
-  zoomFOV: 37
-  zoomSpeed: 19
   destinationPoint: {fileID: 286707097}
   walkSpeed: 1.21
   typingAudio: {fileID: 1911684199}
-  bell: {fileID: 0}
   exitPoint: {fileID: 1908891355}
   foodType: 2
   requiredIngredients:
@@ -39742,12 +39721,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  lookAtScript: {fileID: 2042731349}
   player: {fileID: 0}
   player1: {fileID: 0}
-  playerCamera: {fileID: 0}
-  npcFacePoint: {fileID: 1915031136}
   anim: {fileID: 2042731351}
+  headBone: {fileID: 0}
+  lookType: 0
+  headTurnSpeed: 5
   textDisplay: {fileID: 0}
   firstDialogue:
   - "Boa noite.Acabei de sair da delegacia, plant\xE3o puxado hoje."
@@ -39774,12 +39753,9 @@ MonoBehaviour:
   falaCliente: {fileID: 0}
   dialogueColor: {r: 0.068218224, g: 0.5156778, b: 0.6886792, a: 1}
   interactDistance: 3
-  zoomFOV: 39
-  zoomSpeed: 18
   destinationPoint: {fileID: 286707097}
   walkSpeed: 1.16
   typingAudio: {fileID: 2042731347}
-  bell: {fileID: 0}
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
