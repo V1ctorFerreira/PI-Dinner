@@ -60,7 +60,7 @@ public class Porta : MonoBehaviour, IInteragivel
     }
 
     [ContextMenu("Open door")]
-    private void Open()
+    public void Open()
     {
         isOpen = true;
 
@@ -72,7 +72,7 @@ public class Porta : MonoBehaviour, IInteragivel
     }
 
     [ContextMenu("Close door")]
-    private void Close()
+    public void Close()
     {
         isOpen = false;
 

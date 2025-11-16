@@ -1,14 +1,40 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.AI;
 using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
 
 public enum TipoComida { Nenhum, Hambúrguer, CachorroKQuente }
 public enum HeadLookType { FullLook, PartialLook }
 
 public class NPCInteractTMP : MonoBehaviour, IInteragivel
 {
+    private enum ClienteState
+    {
+        IndoParaPorta,
+        AbrindoPorta,
+        AtravessandoPorta,
+        FechandoPorta,
+        IndoParaBancoBefore,
+        IndoParaBanco,
+        Sentando,
+        AguardandoJogador
+    }
+
+    private ClienteState estadoAtual;
+
+    [Header("Entrada no restaurante")]
+    [SerializeField] private Transform portaPosition;
+    [SerializeField] private Transform portaDepoisPosition;
+
+    [Header("Banco")]
+    [SerializeField] private Transform bancoBeforePosition;
+    [SerializeField] private Transform bancoPosition;
+    [SerializeField] private Porta portaRestaurante;
+
+    [Header("Velocidade sem NavMesh")]
+    [SerializeField] private float moveSpeed = 2f;
+
     [Header("Cliente e Player")]
     [SerializeField] private Transform player;
     [SerializeField] private FirstPersonController player1;
@@ -40,10 +66,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [Header("Distância de interação")]
     [SerializeField] private float interactDistance = 5f;
 
-    [Header("Destino do cliente")]
-    [SerializeField] private Transform destinationPoint;
-    [SerializeField] private float walkSpeed = 2f;
-
     [Header("Som da escrita")]
     [SerializeField] private AudioSource typingAudio;
 
@@ -63,12 +85,8 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [Header("Quadro dos Pedido")]
     [SerializeField] private QuadroPedido quadro;
 
-    [Header("NavMesh")]
-    [SerializeField] private NavMeshAgent agent;
-
     private bool canInteract = true;
     private int talkCount = 0;
-    private bool reachedPoint = false;
     private bool receivedFood = false;
     private bool receivedDrink = false;
     private bool leaving = false;
@@ -85,25 +103,56 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         if (headBone != null)
             originalHeadRot = headBone.localRotation;
 
-        if (agent != null)
-        {
-            agent.speed = walkSpeed;
-            agent.stoppingDistance = 0.2f;
-        }
+        estadoAtual = ClienteState.IndoParaPorta;
     }
 
     void Update()
     {
-        if (!reachedPoint)
+        switch (estadoAtual)
         {
-            MoveToPoint(destinationPoint);
-            return;
+            case ClienteState.IndoParaPorta:
+                WalkTo(portaPosition);
+                if (Chegou(portaPosition)) estadoAtual = ClienteState.AbrindoPorta;
+                return;
+
+            case ClienteState.AbrindoPorta:
+                portaRestaurante.Open();
+                estadoAtual = ClienteState.AtravessandoPorta;
+                return;
+
+            case ClienteState.AtravessandoPorta:
+                WalkTo(portaDepoisPosition);
+                if (Chegou(portaDepoisPosition)) estadoAtual = ClienteState.FechandoPorta;
+                return;
+
+            case ClienteState.FechandoPorta:
+                portaRestaurante.Close();
+                estadoAtual = ClienteState.IndoParaBancoBefore;
+                return;
+
+            case ClienteState.IndoParaBancoBefore:
+                WalkTo(bancoBeforePosition);
+                if (Chegou(bancoBeforePosition)) estadoAtual = ClienteState.IndoParaBanco;
+                return;
+
+            case ClienteState.IndoParaBanco:
+                WalkTo(bancoPosition);
+                if (Chegou(bancoPosition)) estadoAtual = ClienteState.Sentando;
+                return;
+
+            case ClienteState.Sentando:
+                StartCoroutine(SentarRoutine());
+                estadoAtual = ClienteState.AguardandoJogador;
+                return;
         }
+
+        if (estadoAtual != ClienteState.AguardandoJogador)
+            return;
 
         if (leaving)
         {
-            MoveToPoint(exitPoint);
-            if (Vector3.Distance(transform.position, exitPoint.position) < 0.2f)
+            WalkTo(exitPoint);
+            if (Chegou(exitPoint))
                 Destroy(gameObject, 0.5f);
             return;
         }
@@ -111,8 +160,13 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         if (!canInteract || finalDialogueRunning || wrongOrderRunning) return;
 
         DetectOrderItems();
+        HandleInteractionRaycast();
+    }
 
+    void HandleInteractionRaycast()
+    {
         Ray ray = new Ray(player.position, player.forward);
+
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             if (hit.collider == this.GetComponent<Collider>())
@@ -129,9 +183,56 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         }
     }
 
+    void WalkTo(Transform t)
+    {
+        Vector3 dir = (t.position - transform.position).normalized;
+        Vector3 lookDir = new Vector3(dir.x, 0, dir.z);
+
+        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, dir, out RaycastHit hit, 0.8f))
+        {
+            Vector3 right = transform.right;
+            dir = (dir + right * 0.7f).normalized;
+        }
+
+        transform.position += dir * moveSpeed * Time.deltaTime;
+
+        if (lookDir != Vector3.zero)
+            transform.rotation = Quaternion.Slerp(
+                transform.rotation,
+                Quaternion.LookRotation(lookDir),
+                10f * Time.deltaTime
+            );
+
+        anim.SetBool("isWalking", true);
+    }
+
+    bool Chegou(Transform t)
+    {
+        bool chegou = Vector3.Distance(transform.position, t.position) < 0.3f;
+
+        if (chegou)
+            anim.SetBool("isWalking", false);
+
+        return chegou;
+    }
+
+    IEnumerator SentarRoutine()
+    {
+        anim.SetBool("isWalking", false);
+        yield return new WaitForSeconds(0.3f);
+
+        Vector3 dir = bancoPosition.forward;
+        dir.y = 0;
+        transform.rotation = Quaternion.LookRotation(dir);
+
+        anim.SetTrigger("Sit");
+        yield return new WaitForSeconds(1f);
+    }
+
     void DetectOrderItems()
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position, 1.5f);
+        Collider[] hits = Physics.OverlapSphere(transform.position, 0.5f);
+
         foreach (Collider c in hits)
         {
             Bebidas drink = c.GetComponent<Bebidas>();
@@ -141,6 +242,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
                 {
                     receivedDrink = true;
                     Destroy(drink.gameObject);
+
                     if (quadro != null)
                         quadro.MarcarBebidaEntregue();
                 }
@@ -174,6 +276,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
                 {
                     receivedFood = true;
                     Destroy(c.gameObject);
+
                     if (quadro != null)
                         quadro.MarcarComidaEntregue();
                 }
@@ -298,25 +401,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         NPCManager.Instance.ClienteAtendido(gameObject);
     }
 
-    void MoveToPoint(Transform point)
-    {
-        if (agent == null) return;
-
-        agent.SetDestination(point.position);
-        anim.SetBool("isWalking", agent.velocity.magnitude > 0.1f);
-
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
-        {
-            anim.SetBool("isWalking", false);
-            reachedPoint = true;
-
-            Vector3 targetDir = point.forward;
-            targetDir.y = 0;
-            if (targetDir != Vector3.zero)
-                transform.rotation = Quaternion.LookRotation(targetDir);
-        }
-    }
-
     IEnumerator StartDialogue()
     {
         string[] currentDialogue;
@@ -403,8 +487,13 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         if (headBone == null) yield break;
 
         Quaternion startRot = headBone.localRotation;
-        Vector3 targetDir = (player.position - headBone.position).normalized;
-        Quaternion targetRot = Quaternion.LookRotation(targetDir);
+
+        Vector3 worldDir = (player.position - headBone.position).normalized;
+        Vector3 localDir = headBone.parent.InverseTransformDirection(worldDir);
+
+        localDir.y = Mathf.Clamp(localDir.y, -0.5f, 0.5f);
+
+        Quaternion targetRot = Quaternion.LookRotation(localDir, Vector3.up);
 
         if (lookType == HeadLookType.PartialLook)
         {
@@ -415,6 +504,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         while (t < 1f)
         {
             t += Time.deltaTime * headTurnSpeed;
+
             headBone.localRotation = Quaternion.Slerp(startRot, targetRot, t);
             yield return null;
         }
@@ -425,15 +515,17 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         if (headBone == null) yield break;
 
         Quaternion startRot = headBone.localRotation;
+        Quaternion targetRot = originalHeadRot;
+
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime * headTurnSpeed;
-            headBone.localRotation = Quaternion.Slerp(startRot, originalHeadRot, t);
+            headBone.localRotation = Quaternion.Slerp(startRot, targetRot, t);
             yield return null;
         }
 
-        headBone.localRotation = originalHeadRot;
+        headBone.localRotation = targetRot;
     }
 
     public void Interact() { }

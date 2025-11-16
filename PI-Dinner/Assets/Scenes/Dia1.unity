@@ -2486,6 +2486,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.016807228, y: 0.0058978023, z: 0.02005368}
   m_Center: {x: -0.00000011920531, y: -0.00013369294, z: -0.0015651342}
+--- !u!1 &191600782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 191600783}
+  m_Layer: 0
+  m_Name: SentandoCliente8
+  m_TagString: Untagged
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &191600783
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191600782}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -7.09, y: -2.23, z: -2.209013}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &193075589
 GameObject:
   m_ObjectHideFlags: 0
@@ -3420,6 +3451,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 286707097}
+  - {fileID: 1056900545}
+  - {fileID: 1073475153}
+  - {fileID: 191600783}
   - {fileID: 726327628}
   - {fileID: 1908891355}
   - {fileID: 1882384769}
@@ -5114,7 +5148,7 @@ GameObject:
   m_Component:
   - component: {fileID: 286707097}
   m_Layer: 0
-  m_Name: PontoChegadaCliente
+  m_Name: AntesPorta-Abrir
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -5129,7 +5163,7 @@ Transform:
   m_GameObject: {fileID: 286707096}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.8963671, y: -1.9654427, z: -12.209013}
+  m_LocalPosition: {x: -0.67, y: -1.9654427, z: -4.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7014,6 +7048,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCManager
   clientes:
+  - {fileID: 835976118}
   - {fileID: 1882384770}
   - {fileID: 1860346618}
   - {fileID: 2042731346}
@@ -7021,7 +7056,6 @@ MonoBehaviour:
   - {fileID: 1004708489}
   - {fileID: 845018783}
   - {fileID: 1911684197}
-  - {fileID: 835976118}
   delayProximoCliente: 2.5
 --- !u!4 &371510633
 Transform:
@@ -12031,9 +12065,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 333ee9f04047cbe41bb8c40c589cfcc1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 596360705}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 333ee9f04047cbe41bb8c40c589cfcc1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 596360710}
   m_SourcePrefab: {fileID: 100100000, guid: 333ee9f04047cbe41bb8c40c589cfcc1, type: 3}
 --- !u!4 &596360703 stripped
 Transform:
@@ -12191,6 +12222,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
+  portaPosition: {fileID: 0}
+  portaDepoisPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 0}
+  bancoPosition: {fileID: 0}
+  portaRestaurante: {fileID: 0}
+  moveSpeed: 2
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 596360709}
@@ -12218,8 +12255,6 @@ MonoBehaviour:
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.735849, g: 0.48940903, b: 0.48940903, a: 1}
   interactDistance: 2.2
-  destinationPoint: {fileID: 286707097}
-  walkSpeed: 1.2
   typingAudio: {fileID: 596360705}
   exitPoint: {fileID: 1908891355}
   foodType: 2
@@ -12230,7 +12265,6 @@ MonoBehaviour:
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}
   quadro: {fileID: 0}
-  agent: {fileID: 596360710}
 --- !u!95 &596360709
 Animator:
   serializedVersion: 7
@@ -12253,28 +12287,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!195 &596360710
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 596360704}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &596806677
 GameObject:
   m_ObjectHideFlags: 0
@@ -15953,71 +15965,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &764807176
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 764807178}
-  - component: {fileID: 764807177}
-  m_Layer: 0
-  m_Name: Nav-Cenario
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &764807177
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764807176}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
-  m_SerializedVersion: 0
-  m_AgentTypeID: 0
-  m_CollectObjects: 0
-  m_Size: {x: 10, y: 10, z: 10}
-  m_Center: {x: 0, y: 2, z: 0}
-  m_LayerMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_UseGeometry: 0
-  m_DefaultArea: 0
-  m_GenerateLinks: 0
-  m_IgnoreNavMeshAgent: 1
-  m_IgnoreNavMeshObstacle: 1
-  m_OverrideTileSize: 0
-  m_TileSize: 256
-  m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
-  m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 9f0d3079ceef23e459e0f6e4be75286e, type: 2}
-  m_BuildHeightMesh: 0
---- !u!4 &764807178
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764807176}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.91987, y: 0, z: 27.215317}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 543450652955657010}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &765434880
 GameObject:
   m_ObjectHideFlags: 0
@@ -17253,7 +17200,6 @@ GameObject:
   - component: {fileID: 835976122}
   - component: {fileID: 835976121}
   - component: {fileID: 835976120}
-  - component: {fileID: 835976125}
   m_Layer: 0
   m_Name: Cliente8
   m_TagString: Untagged
@@ -17426,6 +17372,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
+  portaPosition: {fileID: 286707097}
+  portaDepoisPosition: {fileID: 1056900545}
+  bancoBeforePosition: {fileID: 1073475153}
+  bancoPosition: {fileID: 191600783}
+  portaRestaurante: {fileID: 572750110}
+  moveSpeed: 2
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 835976124}
@@ -17458,8 +17410,6 @@ MonoBehaviour:
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.9056604, g: 0.8555079, b: 0.41438237, a: 1}
   interactDistance: 2.2
-  destinationPoint: {fileID: 286707097}
-  walkSpeed: 1.21
   typingAudio: {fileID: 835976120}
   exitPoint: {fileID: 1908891355}
   foodType: 1
@@ -17472,7 +17422,6 @@ MonoBehaviour:
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}
   quadro: {fileID: 0}
-  agent: {fileID: 835976125}
 --- !u!95 &835976124
 Animator:
   serializedVersion: 7
@@ -17495,28 +17444,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!195 &835976125
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 835976118}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!65 &841460364
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -17552,7 +17479,6 @@ GameObject:
   - component: {fileID: 845018787}
   - component: {fileID: 845018786}
   - component: {fileID: 845018785}
-  - component: {fileID: 845018790}
   m_Layer: 0
   m_Name: Cliente6
   m_TagString: Untagged
@@ -17725,6 +17651,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
+  portaPosition: {fileID: 0}
+  portaDepoisPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 0}
+  bancoPosition: {fileID: 0}
+  portaRestaurante: {fileID: 0}
+  moveSpeed: 2
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 845018789}
@@ -17749,8 +17681,6 @@ MonoBehaviour:
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.103462085, g: 0.7075472, b: 0.6993641, a: 1}
   interactDistance: 2.2
-  destinationPoint: {fileID: 286707097}
-  walkSpeed: 1.21
   typingAudio: {fileID: 845018785}
   exitPoint: {fileID: 1908891355}
   foodType: 1
@@ -17763,7 +17693,6 @@ MonoBehaviour:
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}
   quadro: {fileID: 0}
-  agent: {fileID: 845018790}
 --- !u!95 &845018789
 Animator:
   serializedVersion: 7
@@ -17786,28 +17715,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!195 &845018790
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 845018783}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &851372770
 GameObject:
   m_ObjectHideFlags: 0
@@ -19989,7 +19896,6 @@ GameObject:
   - component: {fileID: 1004708493}
   - component: {fileID: 1004708492}
   - component: {fileID: 1004708491}
-  - component: {fileID: 1004708496}
   m_Layer: 0
   m_Name: Cliente5
   m_TagString: Untagged
@@ -20162,6 +20068,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
+  portaPosition: {fileID: 0}
+  portaDepoisPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 0}
+  bancoPosition: {fileID: 0}
+  portaRestaurante: {fileID: 0}
+  moveSpeed: 2
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 1004708495}
@@ -20188,8 +20100,6 @@ MonoBehaviour:
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.19410689, g: 0.09109115, b: 0.8396226, a: 1}
   interactDistance: 2.2
-  destinationPoint: {fileID: 286707097}
-  walkSpeed: 1.21
   typingAudio: {fileID: 1004708491}
   exitPoint: {fileID: 1908891355}
   foodType: 1
@@ -20202,7 +20112,6 @@ MonoBehaviour:
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}
   quadro: {fileID: 0}
-  agent: {fileID: 1004708496}
 --- !u!95 &1004708495
 Animator:
   serializedVersion: 7
@@ -20225,28 +20134,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!195 &1004708496
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1004708489}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &1021152950
 GameObject:
   m_ObjectHideFlags: 0
@@ -21260,6 +21147,37 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!1 &1056900544
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1056900545}
+  m_Layer: 0
+  m_Name: AntesPorta-Fechar
+  m_TagString: Untagged
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1056900545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056900544}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.57, y: -1.9654427, z: -2.209013}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1061397357
 GameObject:
   m_ObjectHideFlags: 0
@@ -21315,6 +21233,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0023891916, y: 0.049827196, z: 0.009428207}
   m_Center: {x: -0.0000000071595423, y: 0.000000009313226, z: 0.00012375295}
+--- !u!1 &1073475152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1073475153}
+  m_Layer: 0
+  m_Name: DepoisAntesBanco
+  m_TagString: Untagged
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1073475153
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073475152}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -7.09, y: -1.9654427, z: -0.20901299}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1073995193
 GameObject:
   m_ObjectHideFlags: 0
@@ -36651,9 +36600,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5bcba6ece341260499664b061177cf84, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1860346619}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5bcba6ece341260499664b061177cf84, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1860346624}
   m_SourcePrefab: {fileID: 100100000, guid: 5bcba6ece341260499664b061177cf84, type: 3}
 --- !u!4 &1860346617 stripped
 Transform:
@@ -36811,6 +36757,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
+  portaPosition: {fileID: 0}
+  portaDepoisPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 0}
+  bancoPosition: {fileID: 0}
+  portaRestaurante: {fileID: 0}
+  moveSpeed: 2
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 1860346623}
@@ -36838,8 +36790,6 @@ MonoBehaviour:
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.20754717, g: 0.8301887, b: 0.5664568, a: 1}
   interactDistance: 2.2
-  destinationPoint: {fileID: 286707097}
-  walkSpeed: 1.11
   typingAudio: {fileID: 1860346619}
   exitPoint: {fileID: 1908891355}
   foodType: 2
@@ -36850,7 +36800,6 @@ MonoBehaviour:
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}
   quadro: {fileID: 0}
-  agent: {fileID: 1860346624}
 --- !u!95 &1860346623
 Animator:
   serializedVersion: 7
@@ -36873,28 +36822,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!195 &1860346624
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1860346618}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &1867659807
 GameObject:
   m_ObjectHideFlags: 0
@@ -37174,9 +37101,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1882384771}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1882384776}
   m_SourcePrefab: {fileID: 100100000, guid: d729dd8df9e89d34fb30b45c56c49713, type: 3}
 --- !u!4 &1882384769 stripped
 Transform:
@@ -37334,6 +37258,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
+  portaPosition: {fileID: 0}
+  portaDepoisPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 0}
+  bancoPosition: {fileID: 0}
+  portaRestaurante: {fileID: 0}
+  moveSpeed: 2
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 1882384775}
@@ -37359,8 +37289,6 @@ MonoBehaviour:
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.8018868, g: 0.7591008, b: 0.17021184, a: 1}
   interactDistance: 2.2
-  destinationPoint: {fileID: 286707097}
-  walkSpeed: 1.22
   typingAudio: {fileID: 1882384771}
   exitPoint: {fileID: 1908891355}
   foodType: 1
@@ -37373,7 +37301,6 @@ MonoBehaviour:
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}
   quadro: {fileID: 0}
-  agent: {fileID: 1882384776}
 --- !u!95 &1882384775
 Animator:
   serializedVersion: 7
@@ -37396,28 +37323,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!195 &1882384776
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1882384770}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &1885449565
 GameObject:
   m_ObjectHideFlags: 0
@@ -37939,7 +37844,6 @@ GameObject:
   - component: {fileID: 1911684201}
   - component: {fileID: 1911684200}
   - component: {fileID: 1911684199}
-  - component: {fileID: 1911684204}
   m_Layer: 0
   m_Name: Cliente7
   m_TagString: Untagged
@@ -38112,6 +38016,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
+  portaPosition: {fileID: 0}
+  portaDepoisPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 0}
+  bancoPosition: {fileID: 0}
+  portaRestaurante: {fileID: 0}
+  moveSpeed: 2
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 1911684203}
@@ -38141,8 +38051,6 @@ MonoBehaviour:
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.120407656, g: 0.49056602, b: 0.053221796, a: 1}
   interactDistance: 2.2
-  destinationPoint: {fileID: 286707097}
-  walkSpeed: 1.21
   typingAudio: {fileID: 1911684199}
   exitPoint: {fileID: 1908891355}
   foodType: 2
@@ -38153,7 +38061,6 @@ MonoBehaviour:
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}
   quadro: {fileID: 0}
-  agent: {fileID: 1911684204}
 --- !u!95 &1911684203
 Animator:
   serializedVersion: 7
@@ -38176,28 +38083,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!195 &1911684204
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1911684197}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &1915031135
 GameObject:
   m_ObjectHideFlags: 0
@@ -39535,9 +39420,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9923ff0992b3eeb42ba13f4a5fd88fbf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2042731347}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9923ff0992b3eeb42ba13f4a5fd88fbf, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2042731352}
   m_SourcePrefab: {fileID: 100100000, guid: 9923ff0992b3eeb42ba13f4a5fd88fbf, type: 3}
 --- !u!4 &2042731345 stripped
 Transform:
@@ -39695,6 +39577,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
+  portaPosition: {fileID: 0}
+  portaDepoisPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 0}
+  bancoPosition: {fileID: 0}
+  portaRestaurante: {fileID: 0}
+  moveSpeed: 2
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 2042731351}
@@ -39725,8 +39613,6 @@ MonoBehaviour:
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.068218224, g: 0.5156778, b: 0.6886792, a: 1}
   interactDistance: 2.2
-  destinationPoint: {fileID: 286707097}
-  walkSpeed: 1.16
   typingAudio: {fileID: 2042731347}
   exitPoint: {fileID: 1908891355}
   foodType: 1
@@ -39739,7 +39625,6 @@ MonoBehaviour:
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}
   quadro: {fileID: 0}
-  agent: {fileID: 2042731352}
 --- !u!95 &2042731351
 Animator:
   serializedVersion: 7
@@ -39762,28 +39647,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!195 &2042731352
-NavMeshAgent:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2042731346}
-  m_Enabled: 1
-  m_AgentTypeID: 0
-  m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
-  avoidancePriority: 50
-  m_AngularSpeed: 120
-  m_StoppingDistance: 0
-  m_AutoTraverseOffMeshLink: 1
-  m_AutoBraking: 1
-  m_AutoRepath: 1
-  m_Height: 2
-  m_BaseOffset: 0
-  m_WalkableMask: 4294967295
-  m_ObstacleAvoidanceType: 4
 --- !u!1 &2043795483
 GameObject:
   m_ObjectHideFlags: 0
@@ -46852,7 +46715,7 @@ Transform:
   m_GameObject: {fileID: 919132148698454408}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 15.91987, y: 0, z: 27.215317}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -47711,7 +47574,7 @@ Transform:
   - {fileID: 7257826305090807437}
   - {fileID: 1508924447594790913}
   - {fileID: 7601939740208717686}
-  m_Father: {fileID: 764807178}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &543468400839612280
 GameObject:
@@ -120102,7 +119965,7 @@ SceneRoots:
   - {fileID: 2057501155}
   - {fileID: 945905}
   - {fileID: 99552673}
-  - {fileID: 764807178}
+  - {fileID: 543450652955657010}
   - {fileID: 1709649145}
   - {fileID: 1630332390}
   - {fileID: 2120119032}
