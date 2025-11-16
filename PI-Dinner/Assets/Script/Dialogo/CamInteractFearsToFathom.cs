@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 using TMPro;
 
 public enum TipoComida { Nenhum, Hambúrguer, CachorroKQuente }
@@ -31,7 +32,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [SerializeField] private GameObject crosshair;
 
     [Header("Mostrar Fala")]
-    [SerializeField] GameObject falaCliente;
+    [SerializeField] private GameObject falaCliente;
 
     [Header("Cor dialogo")]
     [SerializeField] private Color dialogueColor = Color.white;
@@ -62,10 +63,12 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [Header("Quadro dos Pedido")]
     [SerializeField] private QuadroPedido quadro;
 
+    [Header("NavMesh")]
+    [SerializeField] private NavMeshAgent agent;
+
     private bool canInteract = true;
     private int talkCount = 0;
     private bool reachedPoint = false;
-
     private bool receivedFood = false;
     private bool receivedDrink = false;
     private bool leaving = false;
@@ -81,6 +84,12 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
         if (headBone != null)
             originalHeadRot = headBone.localRotation;
+
+        if (agent != null)
+        {
+            agent.speed = walkSpeed;
+            agent.stoppingDistance = 0.2f;
+        }
     }
 
     void Update()
@@ -291,16 +300,12 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
     void MoveToPoint(Transform point)
     {
-        anim.SetBool("isWalking", true);
-        Vector3 dir = point.position - transform.position;
-        dir.y = 0;
+        if (agent == null) return;
 
-        transform.position = Vector3.MoveTowards(transform.position, point.position, Time.deltaTime * walkSpeed);
+        agent.SetDestination(point.position);
+        anim.SetBool("isWalking", agent.velocity.magnitude > 0.1f);
 
-        if (dir != Vector3.zero)
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(dir), Time.deltaTime * 5f);
-
-        if (Vector3.Distance(transform.position, point.position) < 0.2f)
+        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
             anim.SetBool("isWalking", false);
             reachedPoint = true;
