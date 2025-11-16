@@ -4,7 +4,6 @@ using UnityEngine;
 using TMPro;
 
 public enum TipoComida { Nenhum, Hambúrguer, CachorroKQuente }
-
 public enum HeadLookType { FullLook, PartialLook }
 
 public class NPCInteractTMP : MonoBehaviour, IInteragivel
@@ -24,7 +23,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [SerializeField] private TextMeshProUGUI textDisplay;
     [TextArea][SerializeField] private string[] firstDialogue;
     [TextArea][SerializeField] private string[] secondDialogue;
-    [TextArea][SerializeField] private string[] thirdDialogue;
     [TextArea][SerializeField] private string[] afterOrderDialogue;
     [TextArea][SerializeField] private string[] wrongOrderDialogue;
     [SerializeField] private float typingSpeed = 0.05f;
@@ -32,7 +30,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [Header("Mira")]
     [SerializeField] private GameObject crosshair;
 
-    [Header("Motrar Fala")]
+    [Header("Mostrar Fala")]
     [SerializeField] GameObject falaCliente;
 
     [Header("Cor dialogo")]
@@ -48,7 +46,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [Header("Som da escrita")]
     [SerializeField] private AudioSource typingAudio;
 
-   [Header("Saída do cliente")]
+    [Header("Saída do cliente")]
     [SerializeField] private Transform exitPoint;
 
     [Header("Pedido do Cliente")]
@@ -73,7 +71,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     private bool leaving = false;
     private bool finalDialogueRunning = false;
     private bool wrongOrderRunning = false;
-   
 
     void Start()
     {
@@ -85,8 +82,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         if (headBone != null)
             originalHeadRot = headBone.localRotation;
     }
-
- 
 
     void Update()
     {
@@ -205,9 +200,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         falaCliente.SetActive(false);
 
         yield return LookAtPlayerHeadRoutine();
-
         yield return DialogueRoutineSimple(wrongOrderDialogue);
-
         yield return ResetHeadRotationRoutine();
 
         player1.playerCanMove = true;
@@ -316,17 +309,15 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
             targetDir.y = 0;
             if (targetDir != Vector3.zero)
                 transform.rotation = Quaternion.LookRotation(targetDir);
-
-           
         }
     }
 
     IEnumerator StartDialogue()
     {
         string[] currentDialogue;
+
         if (talkCount == 0) currentDialogue = firstDialogue;
-        else if (talkCount == 1) currentDialogue = secondDialogue;
-        else currentDialogue = thirdDialogue;
+        else currentDialogue = secondDialogue;
 
         yield return DialogueRoutine(currentDialogue);
         talkCount++;
@@ -404,8 +395,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
     IEnumerator LookAtPlayerHeadRoutine()
     {
-        
-
         if (headBone == null) yield break;
 
         Quaternion startRot = headBone.localRotation;
@@ -414,7 +403,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
         if (lookType == HeadLookType.PartialLook)
         {
-            targetRot = Quaternion.Slerp(startRot, targetRot, 0.5f); 
+            targetRot = Quaternion.Slerp(startRot, targetRot, 0.5f);
         }
 
         float t = 0f;
