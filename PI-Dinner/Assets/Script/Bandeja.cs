@@ -1,0 +1,67 @@
+using UnityEngine;
+
+public class Bandeja : MonoBehaviour
+{
+    [SerializeField] private Transform[] slots;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.TryGetComponent<Hamburguer>(out var h))
+        {
+            PlaceOnTray(other.gameObject, ItemType.Hamburguer);
+        }
+        else if (other.TryGetComponent<CachorroQuente>(out var l))
+        {
+            PlaceOnTray(other.gameObject, ItemType.CachorroQuente);
+        }
+        else if (other.TryGetComponent<Bebidas>(out var b))
+        {
+            PlaceOnTray(other.gameObject, ItemType.Bebida);
+        }
+    }
+
+    private enum ItemType { Hamburguer, CachorroQuente, Bebida }
+
+    private void PlaceOnTray(GameObject item, ItemType type)
+    {
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i].childCount == 0)
+            {
+                item.transform.SetParent(slots[i]);
+                item.transform.localPosition = Vector3.zero;
+
+               
+                switch (type)
+                {
+                    case ItemType.Hamburguer:
+                        item.transform.localRotation = Quaternion.Euler(0f, 90f, -87.093f);
+                        break;
+
+                    case ItemType.CachorroQuente:
+                        item.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+        break;
+
+                    case ItemType.Bebida:
+                        item.transform.localRotation = Quaternion.identity;
+                        break;
+                }
+               
+
+                Rigidbody rb = item.GetComponent<Rigidbody>();
+                if (rb != null)
+                {
+                    rb.isKinematic = true;
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
+                }
+
+                return;
+            }
+        }
+    }
+
+    public void Interact() { }
+
+    public string GetInteractionText() => "";
+}
