@@ -188,10 +188,10 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         Vector3 dir = (t.position - transform.position).normalized;
         Vector3 lookDir = new Vector3(dir.x, 0, dir.z);
 
-        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, dir, out RaycastHit hit, 0.92f))
+        if (Physics.Raycast(transform.position + Vector3.up * 0.1f, dir, out RaycastHit hit, 0.96f))
         {
             Vector3 right = transform.right;
-            dir = (dir + right * 0.8f).normalized;
+            dir = (dir + right * 0.9f).normalized;
         }
 
         transform.position += dir * moveSpeed * Time.deltaTime;

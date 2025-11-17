@@ -565,6 +565,37 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &23822189
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 23822190}
+  m_Layer: 0
+  m_Name: DepoisAntesBanco-Cliente6
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &23822190
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23822189}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.52, y: -1.9654427, z: -0.303}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &25454157
 GameObject:
   m_ObjectHideFlags: 0
@@ -1068,6 +1099,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: -0.01, y: 0.005, z: 0.009681633}
   m_Center: {x: -0.000000039581206, y: -9.313223e-10, z: 0.0046178503}
+--- !u!1 &83678343
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 83678344}
+  m_Layer: 0
+  m_Name: DepoisAntesBanco-Cliente7
+  m_TagString: Untagged
+  m_Icon: {fileID: 8418204508859773708, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &83678344
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 83678343}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -12.488, y: -1.9654427, z: -0.36}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &85912688
 GameObject:
   m_ObjectHideFlags: 0
@@ -1529,7 +1591,7 @@ Transform:
   m_GameObject: {fileID: 110810763}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -4.144, y: -2.23, z: -2.209013}
+  m_LocalPosition: {x: -3.957, y: -2.23, z: -2.209013}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3549,10 +3611,18 @@ Transform:
   - {fileID: 114906036}
   - {fileID: 1943301349}
   - {fileID: 121669737}
+  - {fileID: 1498637749}
+  - {fileID: 1756928704}
+  - {fileID: 23822190}
+  - {fileID: 83678344}
   - {fileID: 191600783}
   - {fileID: 110810764}
   - {fileID: 1580048272}
   - {fileID: 294302420}
+  - {fileID: 1882491853}
+  - {fileID: 1748666344}
+  - {fileID: 1183538112}
+  - {fileID: 1332556260}
   - {fileID: 726327628}
   - {fileID: 1908891355}
   - {fileID: 1882384769}
@@ -5535,13 +5605,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 294302419}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -10.668, y: -2.23, z: -2.293}
+  m_LocalRotation: {x: 0, y: -0.6328676, z: 0, w: 0.77426016}
+  m_LocalPosition: {x: -10.482, y: -2.23, z: -2.233}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 237555254}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -78.524, z: 0}
 --- !u!1001 &294455719
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5901,8 +5971,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 28.94
-  m_fontSizeBase: 28.94
+  m_fontSize: 26.6
+  m_fontSizeBase: 26.6
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -7183,8 +7253,8 @@ MonoBehaviour:
   - {fileID: 2042731346}
   - {fileID: 596360704}
   - {fileID: 1004708489}
-  - {fileID: 845018783}
   - {fileID: 1911684197}
+  - {fileID: 845018783}
   - {fileID: 835976118}
   delayProximoCliente: 2.5
 --- !u!4 &371510633
@@ -12354,8 +12424,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
-  bancoBeforePosition: {fileID: 0}
-  bancoPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 1498637749}
+  bancoPosition: {fileID: 1882491853}
   portaRestaurante: {fileID: 572750110}
   moveSpeed: 1.7
   player: {fileID: 726912545}
@@ -12384,7 +12454,7 @@ MonoBehaviour:
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.735849, g: 0.48940903, b: 0.48940903, a: 1}
-  interactDistance: 2.2
+  interactDistance: 2.6
   typingAudio: {fileID: 596360705}
   exitPoint: {fileID: 1908891355}
   foodType: 2
@@ -14949,7 +15019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerCamera: {fileID: 1245088447}
-  maxDistance: 3
+  maxDistance: 2.6
   cameraOffset: 1
   throwForce: 5.6
   throwForceFaca: 13
@@ -17539,7 +17609,7 @@ MonoBehaviour:
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.9056604, g: 0.8555079, b: 0.41438237, a: 1}
-  interactDistance: 2.2
+  interactDistance: 2.6
   typingAudio: {fileID: 835976120}
   exitPoint: {fileID: 1908891355}
   foodType: 1
@@ -17783,8 +17853,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
-  bancoBeforePosition: {fileID: 0}
-  bancoPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 23822190}
+  bancoPosition: {fileID: 1183538112}
   portaRestaurante: {fileID: 572750110}
   moveSpeed: 1.7
   player: {fileID: 726912545}
@@ -17810,7 +17880,7 @@ MonoBehaviour:
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.103462085, g: 0.7075472, b: 0.6993641, a: 1}
-  interactDistance: 2.2
+  interactDistance: 2.6
   typingAudio: {fileID: 845018785}
   exitPoint: {fileID: 1908891355}
   foodType: 1
@@ -20200,8 +20270,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
-  bancoBeforePosition: {fileID: 0}
-  bancoPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 1756928704}
+  bancoPosition: {fileID: 1748666344}
   portaRestaurante: {fileID: 572750110}
   moveSpeed: 1.7
   player: {fileID: 726912545}
@@ -20229,7 +20299,7 @@ MonoBehaviour:
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.19410689, g: 0.09109115, b: 0.8396226, a: 1}
-  interactDistance: 2.2
+  interactDistance: 2.6
   typingAudio: {fileID: 1004708491}
   exitPoint: {fileID: 1908891355}
   foodType: 1
@@ -23798,6 +23868,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1927302679}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1183538111
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1183538112}
+  m_Layer: 0
+  m_Name: SentandoCliente6
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1183538112
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1183538111}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.6328676, z: 0, w: 0.77426016}
+  m_LocalPosition: {x: -2.197, y: -2.213, z: -2.191}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: -78.524, z: 0}
 --- !u!65 &1186775018
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -24676,7 +24777,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbe48d8d32b0b06438b77828a8094deb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  alcance: 3
+  alcance: 2.6
   camadaInterativa:
     serializedVersion: 2
     m_Bits: 65
@@ -25880,6 +25981,37 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &1332556259
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1332556260}
+  m_Layer: 0
+  m_Name: SentandoCliente7
+  m_TagString: Untagged
+  m_Icon: {fileID: 8418204508859773708, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1332556260
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332556259}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -12.855, y: -2.21, z: -2.51}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &1333919438
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27147,6 +27279,7 @@ MonoBehaviour:
   fadeCanvas: {fileID: 8348080}
   fadeDuration: 1.5
   somBaterPonto: {fileID: 8300000, guid: 428b4bc070be94746a26ce584333d7fd, type: 3}
+  outiline: {fileID: 1386265177}
 --- !u!114 &1386265177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30289,6 +30422,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1495027988}
   m_CullTransparentMesh: 0
+--- !u!1 &1498637748
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1498637749}
+  m_Layer: 0
+  m_Name: DepoisAntesBanco-Cliente4
+  m_TagString: Untagged
+  m_Icon: {fileID: 6519382022992737161, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1498637749
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1498637748}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -12.481, y: -1.9654427, z: 0.856}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1508501475
 GameObject:
   m_ObjectHideFlags: 0
@@ -30407,8 +30571,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 25.75
-  m_fontSizeBase: 25.75
+  m_fontSize: 22.79
+  m_fontSizeBase: 22.79
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -31854,13 +32018,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1580048271}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -5.329, y: -2.23, z: -2.478}
+  m_LocalRotation: {x: -0, y: -0.63286525, z: -0, w: 0.77426195}
+  m_LocalPosition: {x: -4.915, y: -2.23, z: -2.358}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 237555254}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -78.524, z: 0}
 --- !u!1 &1597704936
 GameObject:
   m_ObjectHideFlags: 0
@@ -34755,6 +34919,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1747738428}
   m_CullTransparentMesh: 0
+--- !u!1 &1748666343
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1748666344}
+  m_Layer: 0
+  m_Name: SentandoCliente5
+  m_TagString: Untagged
+  m_Icon: {fileID: 4162164826716764455, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1748666344
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1748666343}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -10.142, y: -2.23, z: -2.577}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!65 &1751306405
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -35056,6 +35251,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1756928703
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1756928704}
+  m_Layer: 0
+  m_Name: DepoisAntesBanco-Cliente5
+  m_TagString: Untagged
+  m_Icon: {fileID: 4162164826716764455, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1756928704
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756928703}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -10.076, y: -1.9654427, z: 0.114}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1766057811
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36983,7 +37209,7 @@ MonoBehaviour:
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
   bancoBeforePosition: {fileID: 1943301349}
-  bancoPosition: {fileID: 1943301349}
+  bancoPosition: {fileID: 1580048272}
   portaRestaurante: {fileID: 572750110}
   moveSpeed: 1.7
   player: {fileID: 726912545}
@@ -37012,7 +37238,7 @@ MonoBehaviour:
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.20754717, g: 0.8301887, b: 0.5664568, a: 1}
-  interactDistance: 2.2
+  interactDistance: 2.6
   typingAudio: {fileID: 1860346619}
   exitPoint: {fileID: 1908891355}
   foodType: 2
@@ -37511,7 +37737,7 @@ MonoBehaviour:
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.8018868, g: 0.7591008, b: 0.17021184, a: 1}
-  interactDistance: 2.2
+  interactDistance: 2.6
   typingAudio: {fileID: 1882384771}
   exitPoint: {fileID: 1908891355}
   foodType: 1
@@ -37546,6 +37772,37 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1882491852
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1882491853}
+  m_Layer: 0
+  m_Name: SentandoCliente4
+  m_TagString: Untagged
+  m_Icon: {fileID: 6519382022992737161, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1882491853
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882491852}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.039955124, z: -0, w: 0.9992015}
+  m_LocalPosition: {x: -13.817, y: -2.23, z: 0.96}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: -4.58, z: 0}
 --- !u!1 &1885449565
 GameObject:
   m_ObjectHideFlags: 0
@@ -38241,8 +38498,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
-  bancoBeforePosition: {fileID: 0}
-  bancoPosition: {fileID: 0}
+  bancoBeforePosition: {fileID: 83678344}
+  bancoPosition: {fileID: 1332556260}
   portaRestaurante: {fileID: 572750110}
   moveSpeed: 1.7
   player: {fileID: 726912545}
@@ -38273,7 +38530,7 @@ MonoBehaviour:
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.120407656, g: 0.49056602, b: 0.053221796, a: 1}
-  interactDistance: 2.2
+  interactDistance: 2.6
   typingAudio: {fileID: 1911684199}
   exitPoint: {fileID: 1908891355}
   foodType: 2
@@ -39994,7 +40251,7 @@ MonoBehaviour:
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
   dialogueColor: {r: 0.068218224, g: 0.5156778, b: 0.6886792, a: 1}
-  interactDistance: 2.2
+  interactDistance: 2.6
   typingAudio: {fileID: 2042731347}
   exitPoint: {fileID: 1908891355}
   foodType: 1
