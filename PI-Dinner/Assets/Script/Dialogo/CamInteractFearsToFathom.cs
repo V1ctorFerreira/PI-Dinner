@@ -32,7 +32,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [SerializeField] private Transform bancoPosition;
     [SerializeField] private Porta portaRestaurante;
 
-    [Header("Velocidade sem NavMesh")]
+    [Header("Velocidade")]
     [SerializeField] private float moveSpeed = 2f;
 
     [Header("Cliente e Player")]
@@ -188,10 +188,10 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         Vector3 dir = (t.position - transform.position).normalized;
         Vector3 lookDir = new Vector3(dir.x, 0, dir.z);
 
-        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, dir, out RaycastHit hit, 0.8f))
+        if (Physics.Raycast(transform.position + Vector3.up * 0.5f, dir, out RaycastHit hit, 0.92f))
         {
             Vector3 right = transform.right;
-            dir = (dir + right * 0.7f).normalized;
+            dir = (dir + right * 0.8f).normalized;
         }
 
         transform.position += dir * moveSpeed * Time.deltaTime;

@@ -1504,6 +1504,99 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6515712193588681746, guid: 5bcba6ece341260499664b061177cf84, type: 3}
   m_PrefabInstance: {fileID: 1860346616}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &110810763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 110810764}
+  m_Layer: 0
+  m_Name: SentandoCliente1
+  m_TagString: Untagged
+  m_Icon: {fileID: 8418204508859773708, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &110810764
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110810763}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -4.144, y: -2.23, z: -2.209013}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1 &114906035
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 114906036}
+  m_Layer: 0
+  m_Name: DepoisAntesBanco-Cliente1
+  m_TagString: Untagged
+  m_Icon: {fileID: 8418204508859773708, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &114906036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114906035}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -4.277, y: -1.9654427, z: -0.205}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &121669736
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 121669737}
+  m_Layer: 0
+  m_Name: DepoisAntesBanco-Cliente3
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &121669737
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 121669736}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -10.896, y: -1.9654427, z: -0.116}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &124722766
 GameObject:
   m_ObjectHideFlags: 0
@@ -2511,7 +2604,7 @@ Transform:
   m_GameObject: {fileID: 191600782}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -7.09, y: -2.23, z: -2.209013}
+  m_LocalPosition: {x: -7.15, y: -2.23, z: -2.209013}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3453,7 +3546,13 @@ Transform:
   - {fileID: 286707097}
   - {fileID: 1056900545}
   - {fileID: 1073475153}
+  - {fileID: 114906036}
+  - {fileID: 1943301349}
+  - {fileID: 121669737}
   - {fileID: 191600783}
+  - {fileID: 110810764}
+  - {fileID: 1580048272}
+  - {fileID: 294302420}
   - {fileID: 726327628}
   - {fileID: 1908891355}
   - {fileID: 1882384769}
@@ -5412,6 +5511,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: -0.01, y: 0.005, z: 0.009681633}
   m_Center: {x: -0.000000039581206, y: -9.313223e-10, z: 0.0046178503}
+--- !u!1 &294302419
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 294302420}
+  m_Layer: 0
+  m_Name: SentandoCliente3
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &294302420
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 294302419}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -10.668, y: -2.23, z: -2.293}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &294455719
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12222,17 +12352,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  portaPosition: {fileID: 0}
-  portaDepoisPosition: {fileID: 0}
+  portaPosition: {fileID: 286707097}
+  portaDepoisPosition: {fileID: 1056900545}
   bancoBeforePosition: {fileID: 0}
   bancoPosition: {fileID: 0}
-  portaRestaurante: {fileID: 0}
-  moveSpeed: 2
+  portaRestaurante: {fileID: 572750110}
+  moveSpeed: 1.7
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 596360709}
   headBone: {fileID: 1277996578}
-  lookType: 1
+  lookType: 0
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
@@ -16593,8 +16723,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.016708711, y: 0.008220313, z: 0.010609021}
-  m_Center: {x: -0.000014474392, y: 0.00025912345, z: -0.0010728784}
+  m_Size: {x: 0.016708711, y: 0.008220313, z: 0.010943935}
+  m_Center: {x: -0.000014474391, y: 0.00025912345, z: -0.0009054215}
 --- !u!114 &807466009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17377,7 +17507,7 @@ MonoBehaviour:
   bancoBeforePosition: {fileID: 1073475153}
   bancoPosition: {fileID: 191600783}
   portaRestaurante: {fileID: 572750110}
-  moveSpeed: 2
+  moveSpeed: 1.7
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 835976124}
@@ -17651,12 +17781,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  portaPosition: {fileID: 0}
-  portaDepoisPosition: {fileID: 0}
+  portaPosition: {fileID: 286707097}
+  portaDepoisPosition: {fileID: 1056900545}
   bancoBeforePosition: {fileID: 0}
   bancoPosition: {fileID: 0}
-  portaRestaurante: {fileID: 0}
-  moveSpeed: 2
+  portaRestaurante: {fileID: 572750110}
+  moveSpeed: 1.7
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 845018789}
@@ -20068,12 +20198,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  portaPosition: {fileID: 0}
-  portaDepoisPosition: {fileID: 0}
+  portaPosition: {fileID: 286707097}
+  portaDepoisPosition: {fileID: 1056900545}
   bancoBeforePosition: {fileID: 0}
   bancoPosition: {fileID: 0}
-  portaRestaurante: {fileID: 0}
-  moveSpeed: 2
+  portaRestaurante: {fileID: 572750110}
+  moveSpeed: 1.7
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 1004708495}
@@ -21172,7 +21302,7 @@ Transform:
   m_GameObject: {fileID: 1056900544}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.57, y: -1.9654427, z: -2.209013}
+  m_LocalPosition: {x: -0.653, y: -1.9654427, z: -2.209013}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -21243,7 +21373,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1073475153}
   m_Layer: 0
-  m_Name: DepoisAntesBanco
+  m_Name: DepoisAntesBanco-Cliente8
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -21258,7 +21388,7 @@ Transform:
   m_GameObject: {fileID: 1073475152}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.09, y: -1.9654427, z: -0.20901299}
+  m_LocalPosition: {x: -7.078, y: -1.9654427, z: -0.205}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -31700,6 +31830,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1580048271
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1580048272}
+  m_Layer: 0
+  m_Name: SentandoCliente2
+  m_TagString: Untagged
+  m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1580048272
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1580048271}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: -5.329, y: -2.23, z: -2.478}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &1597704936
 GameObject:
   m_ObjectHideFlags: 0
@@ -36819,12 +36980,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  portaPosition: {fileID: 0}
-  portaDepoisPosition: {fileID: 0}
-  bancoBeforePosition: {fileID: 0}
-  bancoPosition: {fileID: 0}
-  portaRestaurante: {fileID: 0}
-  moveSpeed: 2
+  portaPosition: {fileID: 286707097}
+  portaDepoisPosition: {fileID: 1056900545}
+  bancoBeforePosition: {fileID: 1943301349}
+  bancoPosition: {fileID: 1943301349}
+  portaRestaurante: {fileID: 572750110}
+  moveSpeed: 1.7
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 1860346623}
@@ -37320,12 +37481,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  portaPosition: {fileID: 0}
-  portaDepoisPosition: {fileID: 0}
-  bancoBeforePosition: {fileID: 0}
-  bancoPosition: {fileID: 0}
-  portaRestaurante: {fileID: 0}
-  moveSpeed: 2
+  portaPosition: {fileID: 286707097}
+  portaDepoisPosition: {fileID: 1056900545}
+  bancoBeforePosition: {fileID: 114906036}
+  bancoPosition: {fileID: 110810764}
+  portaRestaurante: {fileID: 572750110}
+  moveSpeed: 1.7
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 1882384775}
@@ -38078,12 +38239,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  portaPosition: {fileID: 0}
-  portaDepoisPosition: {fileID: 0}
+  portaPosition: {fileID: 286707097}
+  portaDepoisPosition: {fileID: 1056900545}
   bancoBeforePosition: {fileID: 0}
   bancoPosition: {fileID: 0}
-  portaRestaurante: {fileID: 0}
-  moveSpeed: 2
+  portaRestaurante: {fileID: 572750110}
+  moveSpeed: 1.7
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 1911684203}
@@ -38479,6 +38640,37 @@ Transform:
   m_Children:
   - {fileID: 1179677885}
   m_Father: {fileID: 1109066426}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1943301348
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1943301349}
+  m_Layer: 0
+  m_Name: DepoisAntesBanco-Cliente2
+  m_TagString: Untagged
+  m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1943301349
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943301348}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.285, y: -1.9654427, z: -0.116}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1944116685
 GameObject:
@@ -39767,17 +39959,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 154fa38faeae06c468d620355e1c7b37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
-  portaPosition: {fileID: 0}
-  portaDepoisPosition: {fileID: 0}
-  bancoBeforePosition: {fileID: 0}
-  bancoPosition: {fileID: 0}
-  portaRestaurante: {fileID: 0}
-  moveSpeed: 2
+  portaPosition: {fileID: 286707097}
+  portaDepoisPosition: {fileID: 1056900545}
+  bancoBeforePosition: {fileID: 121669737}
+  bancoPosition: {fileID: 294302420}
+  portaRestaurante: {fileID: 572750110}
+  moveSpeed: 1.7
   player: {fileID: 726912545}
   player1: {fileID: 726912540}
   anim: {fileID: 2042731351}
   headBone: {fileID: 1487607672}
-  lookType: 1
+  lookType: 0
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
