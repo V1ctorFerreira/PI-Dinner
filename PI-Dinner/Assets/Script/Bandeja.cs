@@ -3,6 +3,7 @@ using UnityEngine;
 public class Bandeja : MonoBehaviour
 {
     [SerializeField] private Transform[] slots;
+    [SerializeField] private float heightOffset = 0.2f; 
 
     private void OnTriggerEnter(Collider other)
     {
@@ -29,24 +30,33 @@ public class Bandeja : MonoBehaviour
             if (slots[i].childCount == 0)
             {
                 item.transform.SetParent(slots[i]);
-                item.transform.localPosition = Vector3.zero;
+
+                
+                Vector3 pos = Vector3.zero;
+
+               
+                if (type == ItemType.Hamburguer || type == ItemType.CachorroQuente)
+                {
+                    pos.z += heightOffset;
+                }
+
+                item.transform.localPosition = pos;
 
                
                 switch (type)
                 {
                     case ItemType.Hamburguer:
-                        item.transform.localRotation = Quaternion.Euler(0f, 90f, -87.093f);
+                        item.transform.localRotation = Quaternion.Euler(90, 0, 0);
                         break;
 
                     case ItemType.CachorroQuente:
-                        item.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-        break;
+                        item.transform.localRotation = Quaternion.Euler(0, 90, 0);
+                        break;
 
                     case ItemType.Bebida:
                         item.transform.localRotation = Quaternion.identity;
                         break;
                 }
-               
 
                 Rigidbody rb = item.GetComponent<Rigidbody>();
                 if (rb != null)

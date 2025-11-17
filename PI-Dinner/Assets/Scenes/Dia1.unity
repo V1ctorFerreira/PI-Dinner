@@ -39404,6 +39404,7 @@ MonoBehaviour:
   slots:
   - {fileID: 1315743983}
   - {fileID: 1128491158}
+  heightOffset: 0.004
 --- !u!4 &2034876524 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1c3735ce71cae3243bf54f70c2b316f4, type: 3}
