@@ -5,8 +5,13 @@ public class Bandeja : MonoBehaviour
     [SerializeField] private Transform[] slots;
     [SerializeField] private float heightOffset = 0.2f;
     [SerializeField] private NPCInteractTMP clienteAtual;
+
     private void OnTriggerEnter(Collider other)
     {
+       
+        if (other.GetComponent<ItemBandeja>() != null)
+            return;
+
         if (other.TryGetComponent<Hamburguer>(out var h))
         {
             PlaceOnTray(other.gameObject, ItemType.Hamburguer);
@@ -29,12 +34,14 @@ public class Bandeja : MonoBehaviour
         {
             if (slots[i].childCount == 0)
             {
+              
+                item.AddComponent<ItemBandeja>();
+
                 item.transform.SetParent(slots[i]);
 
                 Vector3 pos = Vector3.zero;
 
-                if (type == ItemType.Hamburguer || type == ItemType.CachorroQuente || type == ItemType.Bebida)
-                    pos.z += heightOffset;
+                pos.z += heightOffset;
 
                 item.transform.localPosition = pos;
 
@@ -61,13 +68,12 @@ public class Bandeja : MonoBehaviour
                     rb.angularVelocity = Vector3.zero;
                 }
 
-              
                 HandleCorrectOrWrongItem(item);
-
                 return;
             }
         }
     }
+
     private void HandleCorrectOrWrongItem(GameObject item)
     {
         if (clienteAtual == null) return;
@@ -76,27 +82,20 @@ public class Bandeja : MonoBehaviour
 
         if (correto)
         {
-          
             var pegavel = item.GetComponent<IPegavel>();
             if (pegavel != null)
-            {
                 (pegavel as MonoBehaviour).enabled = false;
-            }
 
             Collider col = item.GetComponent<Collider>();
             if (col != null)
-            {
                 col.enabled = false;
-            }
         }
         else
         {
-           
             Collider col = item.GetComponent<Collider>();
             if (col != null) col.enabled = true;
         }
     }
-
 
     public void Interact() { }
 

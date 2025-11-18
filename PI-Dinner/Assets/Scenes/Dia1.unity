@@ -7275,7 +7275,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCManager
   clientes:
-  - {fileID: 835976118}
   - {fileID: 919132147816584401}
   - {fileID: 919132147660332969}
   - {fileID: 919132147976807937}
@@ -7283,6 +7282,7 @@ MonoBehaviour:
   - {fileID: 1004708489}
   - {fileID: 845018783}
   - {fileID: 1911684197}
+  - {fileID: 835976118}
   delayProximoCliente: 2.5
 --- !u!4 &371510633
 Transform:
@@ -39735,6 +39735,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1c3735ce71cae3243bf54f70c2b316f4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2034876523}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1c3735ce71cae3243bf54f70c2b316f4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2034876527}
   m_SourcePrefab: {fileID: 100100000, guid: 1c3735ce71cae3243bf54f70c2b316f4, type: 3}
 --- !u!1 &2034876521 stripped
 GameObject:
@@ -39784,6 +39787,18 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1c3735ce71cae3243bf54f70c2b316f4, type: 3}
   m_PrefabInstance: {fileID: 2034876520}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2034876527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2034876521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68ad695ef51cb7943a6a35bcb9a59434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemBandeja
 --- !u!1 &2038177800
 GameObject:
   m_ObjectHideFlags: 0

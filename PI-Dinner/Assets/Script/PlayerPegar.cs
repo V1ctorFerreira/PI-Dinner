@@ -89,6 +89,10 @@ public class PlayerPegar : MonoBehaviour
             heldItem = item;
             heldItem.SetHeld(true);
 
+            var bandejaComp = (item as MonoBehaviour).GetComponent<ItemBandeja>();
+            if (bandejaComp != null)
+                Destroy(bandejaComp);
+
             (item as MonoBehaviour).transform.SetParent(null);
 
             heldOutline = (item as MonoBehaviour).GetComponent<Outline>();
