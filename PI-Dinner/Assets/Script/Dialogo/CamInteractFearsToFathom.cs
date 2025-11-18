@@ -527,6 +527,31 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
         headBone.localRotation = targetRot;
     }
+    public bool IsCorrectItem(GameObject item)
+    {
+       
+        Bebidas drink = item.GetComponent<Bebidas>();
+        if (drink != null)
+        {
+            return drink.GetInteractionText().ToLower() == desiredDrink.ToString().ToLower();
+        }
+
+     
+        Hamburguer burger = item.GetComponent<Hamburguer>();
+        if (burger != null && foodType == TipoComida.Hambúrguer)
+        {
+            return CheckIngredients(item);
+        }
+
+        
+        CachorroQuente hotdog = item.GetComponent<CachorroQuente>();
+        if (hotdog != null && foodType == TipoComida.CachorroKQuente)
+        {
+            return CheckIngredients(item);
+        }
+
+        return false;
+    }
 
     public void Interact() { }
 

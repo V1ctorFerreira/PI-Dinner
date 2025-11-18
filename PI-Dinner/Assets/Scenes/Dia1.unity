@@ -7275,6 +7275,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCManager
   clientes:
+  - {fileID: 835976118}
   - {fileID: 919132147816584401}
   - {fileID: 919132147660332969}
   - {fileID: 919132147976807937}
@@ -7282,7 +7283,6 @@ MonoBehaviour:
   - {fileID: 1004708489}
   - {fileID: 845018783}
   - {fileID: 1911684197}
-  - {fileID: 835976118}
   delayProximoCliente: 2.5
 --- !u!4 &371510633
 Transform:
@@ -39778,6 +39778,7 @@ MonoBehaviour:
   - {fileID: 1315743983}
   - {fileID: 1128491158}
   heightOffset: 0.004
+  clienteAtual: {fileID: 835976123}
 --- !u!4 &2034876524 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1c3735ce71cae3243bf54f70c2b316f4, type: 3}

@@ -1,10 +1,10 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Bandeja : MonoBehaviour
 {
     [SerializeField] private Transform[] slots;
-    [SerializeField] private float heightOffset = 0.2f; 
-
+    [SerializeField] private float heightOffset = 0.2f;
+    [SerializeField] private NPCInteractTMP clienteAtual;
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent<Hamburguer>(out var h))
@@ -31,18 +31,13 @@ public class Bandeja : MonoBehaviour
             {
                 item.transform.SetParent(slots[i]);
 
-                
                 Vector3 pos = Vector3.zero;
 
-               
-                if (type == ItemType.Hamburguer || type == ItemType.CachorroQuente)
-                {
+                if (type == ItemType.Hamburguer || type == ItemType.CachorroQuente || type == ItemType.Bebida)
                     pos.z += heightOffset;
-                }
 
                 item.transform.localPosition = pos;
 
-               
                 switch (type)
                 {
                     case ItemType.Hamburguer:
@@ -66,10 +61,42 @@ public class Bandeja : MonoBehaviour
                     rb.angularVelocity = Vector3.zero;
                 }
 
+              
+                HandleCorrectOrWrongItem(item);
+
                 return;
             }
         }
     }
+    private void HandleCorrectOrWrongItem(GameObject item)
+    {
+        if (clienteAtual == null) return;
+
+        bool correto = clienteAtual.IsCorrectItem(item);
+
+        if (correto)
+        {
+          
+            var pegavel = item.GetComponent<IPegavel>();
+            if (pegavel != null)
+            {
+                (pegavel as MonoBehaviour).enabled = false;
+            }
+
+            Collider col = item.GetComponent<Collider>();
+            if (col != null)
+            {
+                col.enabled = false;
+            }
+        }
+        else
+        {
+           
+            Collider col = item.GetComponent<Collider>();
+            if (col != null) col.enabled = true;
+        }
+    }
+
 
     public void Interact() { }
 
