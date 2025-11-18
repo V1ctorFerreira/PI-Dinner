@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Comida_pt-BR
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: ea0855991c8a70c48b2f92cdc8f465bf, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1584456577024
+    m_Localized: 'Salsicha estragada '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1282164699136
+    m_Localized: Carne crua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1357829943296
+    m_Localized: 'Carne grelhada '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1228913815552
+    m_Localized: Salsicha embalada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19041660928
+    m_Localized: "P\xE3o de hamburguer "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20182511616
+    m_Localized: "P\xE3o de salsicha "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21595992064
+    m_Localized: 'Salsicha crua '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22967529472
+    m_Localized: Salsicha grelhada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24645251072
+    m_Localized: Salsicha queimada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1403262644224
+    m_Localized: Carne queimada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1442324197376
+    m_Localized: Carne embalada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1511010119680
+    m_Localized: 'Carne estragada '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18039222272
+    m_Localized: "P\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16827068416
+    m_Localized: 'Salsicha '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15518445568
+    m_Localized: Carne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14109159424
+    m_Localized: 'Queijo '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11928121344
+    m_Localized: 'Alface '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8341991424
+    m_Localized: 'Cerveja '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6328725504
+    m_Localized: 'Refrigerante '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4378374144
+    m_Localized: "\xC1gua "
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
