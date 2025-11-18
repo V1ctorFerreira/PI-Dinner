@@ -21,6 +21,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 17a663fd07571bd44b77f4c25b8e5566
+    m_Address: Boss Dialogue_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 594cbe51956394f4c93aca49a3d6ed4f
     m_Address: Comida_en
     m_ReadOnly: 1

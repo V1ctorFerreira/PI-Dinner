@@ -22,6 +22,12 @@ MonoBehaviour:
     - Locale-pt-BR
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 49932c2bbf2217248b0f3a2e5a9f3870
+    m_Address: Boss Dialogue_pt-BR
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-pt-BR
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5063ecbe2ab7b6046a14b5b49758a801
     m_Address: Objetos_pt-BR
     m_ReadOnly: 1
