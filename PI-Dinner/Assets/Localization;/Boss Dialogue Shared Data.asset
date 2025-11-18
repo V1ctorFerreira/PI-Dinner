@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Boss Dialogue Shared Data
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Boss Dialogue
-  m_TableCollectionNameGuidString: 00000000000000000000000000000000
+  m_TableCollectionNameGuidString: 9eebeb714ab784148bc437c04958f6f3
   m_Entries: []
   m_Metadata:
     m_Items: []
