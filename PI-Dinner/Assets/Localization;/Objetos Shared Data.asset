@@ -63,6 +63,18 @@ MonoBehaviour:
     m_Key: 'FALAR '
     m_Metadata:
       m_Items: []
+  - m_Id: 7746467966976
+    m_Key: 'FRIGIDEIRA '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8028081926144
+    m_Key: "REL\xD3GIO PONTO "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826404777984
+    m_Key: 'BATER PONTO '
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

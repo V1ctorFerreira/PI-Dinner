@@ -98,6 +98,10 @@ MonoBehaviour:
     m_Localized: 'Spoiled meat '
     m_Metadata:
       m_Items: []
+  - m_Id: 7542402494464
+    m_Localized: Fried ground beef pastry
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

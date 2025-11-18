@@ -68,6 +68,18 @@ MonoBehaviour:
     m_Localized: 'Falar '
     m_Metadata:
       m_Items: []
+  - m_Id: 7746467966976
+    m_Localized: 'Frigideira '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8028081926144
+    m_Localized: "Rel\xF3gio Ponto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826404777984
+    m_Localized: 'Bater ponto '
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -95,6 +95,10 @@ MonoBehaviour:
     m_Key: CARNE ESTRAGADA
     m_Metadata:
       m_Items: []
+  - m_Id: 7542402494464
+    m_Key: "PASTEL CARNE MO\xCDDA "
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

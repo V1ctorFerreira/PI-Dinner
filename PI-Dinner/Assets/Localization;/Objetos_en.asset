@@ -66,6 +66,18 @@ MonoBehaviour:
     m_Localized: 'Speak '
     m_Metadata:
       m_Items: []
+  - m_Id: 7746467966976
+    m_Localized: 'Skillett '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8028081926144
+    m_Localized: 'Clock Point '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826404777984
+    m_Localized: Clock in
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
