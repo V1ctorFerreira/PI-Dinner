@@ -22,8 +22,8 @@ MonoBehaviour:
     - Locale-pt-BR
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c64ca65caf4d58446a97c262003abeed
-    m_Address: Objetos e Comidas_pt-BR
+  - m_GUID: 5063ecbe2ab7b6046a14b5b49758a801
+    m_Address: Objetos_pt-BR
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-pt-BR
