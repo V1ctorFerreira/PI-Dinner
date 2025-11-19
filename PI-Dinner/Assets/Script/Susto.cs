@@ -8,7 +8,7 @@ public class Susto : MonoBehaviour
     [SerializeField] GameObject characterJumpscare;
     [SerializeField] AudioSource source;
     [SerializeField] AudioClip jumpscareClip;
-    bool canInteract = true;
+   
 
     [Header("Diálogo")]
     [SerializeField] private TextMeshProUGUI textDisplay;
@@ -35,14 +35,14 @@ public class Susto : MonoBehaviour
 
     IEnumerator ManeqScareCO()
     {
-        canInteract = false;
+      
 
-        yield return new WaitForSeconds(0.35f);
+        yield return new WaitForSeconds(0.36f);
 
         characterJumpscare.SetActive(true);
         source.PlayOneShot(jumpscareClip);
 
-        yield return new WaitForSeconds(0.35f);
+        yield return new WaitForSeconds(0.36f);
 
       
         StartCoroutine(DialogueRoutine(scareDialogue));
