@@ -37,12 +37,12 @@ public class Susto : MonoBehaviour
     {
         canInteract = false;
 
-        yield return new WaitForSeconds(0.4f);
+        yield return new WaitForSeconds(0.35f);
 
         characterJumpscare.SetActive(true);
         source.PlayOneShot(jumpscareClip);
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.35f);
 
       
         StartCoroutine(DialogueRoutine(scareDialogue));
