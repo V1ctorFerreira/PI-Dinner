@@ -21,6 +21,10 @@ public class Porta : MonoBehaviour, IInteragivel
     [SerializeField] private AudioClip clipPortaAbrindo;
     [SerializeField] private AudioClip clipPortaFechando;
 
+    [Header("Susto")]
+    [SerializeField] private Susto sustoDaPorta;
+    [SerializeField] private bool ativaSustoAoAbrir = false;
+
     private bool isOpen;
 
     private void Update()
@@ -69,6 +73,11 @@ public class Porta : MonoBehaviour, IInteragivel
 
         if (type == TypeDoor.Normal && audioPorta && clipPortaAbrindo)
             audioPorta.PlayOneShot(clipPortaAbrindo);
+
+        if (ativaSustoAoAbrir && sustoDaPorta != null)
+        {
+            sustoDaPorta.AtivarSusto();
+        }
     }
 
     [ContextMenu("Close door")]

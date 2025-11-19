@@ -1,59 +1,104 @@
+using System.Collections;
 using UnityEngine;
+using TMPro;
 
 public class Susto : MonoBehaviour
 {
-    [Header("Numero de Clientes para ativar")]
-    [SerializeField] private int requiredClients = 3;
-    [Header("Personagem do Susto")]
-    [SerializeField] private GameObject scareNPC;
-    [Header("Animacao")]
-    [SerializeField] private Animator scareAnimator;
-    [SerializeField] private string scareAnimationTrigger = "Susto"; 
-    [Header("Som Susto")]
-    [SerializeField] private AudioSource scareSound;
-    [Header("Duracao Susto")]
-    [SerializeField] private float disableAfterSeconds = 5f; 
+    [Header("Jumpscare")]
+    [SerializeField] GameObject characterJumpscare;
+    [SerializeField] AudioSource source;
+    [SerializeField] AudioClip jumpscareClip;
+    bool canInteract = true;
 
-    private bool scareActivated = false;
+    [Header("Diálogo")]
+    [SerializeField] private TextMeshProUGUI textDisplay;
+    [TextArea][SerializeField] private string[] scareDialogue;
+    [SerializeField] private float typingSpeed = 0.05f;
+    [SerializeField] private AudioSource typingAudio;
+    [SerializeField] private GameObject falaUI;
+
+    [Header("Player")]
+    [SerializeField] private FirstPersonController player;
+    [SerializeField] private GameObject crosshair;
 
     private void Start()
     {
-        if (scareNPC != null)
-            scareNPC.SetActive(false); 
+        characterJumpscare.SetActive(false);
+        textDisplay.text = "";
+        if (typingAudio != null) typingAudio.loop = true;
     }
 
-    private void OnTriggerEnter(Collider other)
+    public void AtivarSusto()
     {
-        if (scareActivated) return;
+        StartCoroutine(ManeqScareCO());
+    }
 
-        if (other.CompareTag("Player") && NPCManager.Instance != null)
+    IEnumerator ManeqScareCO()
+    {
+        canInteract = false;
+
+        yield return new WaitForSeconds(0.4f);
+
+        characterJumpscare.SetActive(true);
+        source.PlayOneShot(jumpscareClip);
+
+        yield return new WaitForSeconds(0.5f);
+
+      
+        StartCoroutine(DialogueRoutine(scareDialogue));
+    }
+
+    IEnumerator DialogueRoutine(string[] lines)
+    {
+        
+        player.playerCanMove = false;
+        player.cameraCanMove = false;
+        crosshair.SetActive(false);
+        falaUI.SetActive(true);
+
+        foreach (string line in lines)
         {
-            int clientesAtendidos = NPCManager.Instance.GetClientesAtendidos();
+            textDisplay.text = "";
+            bool skipTyping = false;
 
-            if (clientesAtendidos >= requiredClients)
+            if (typingAudio != null && typingAudio.clip != null)
+                typingAudio.Play();
+
+            for (int i = 0; i < line.Length; i++)
             {
-                scareActivated = true;
-                StartCoroutine(AtivarSusto());
+                textDisplay.text += line[i];
+
+                float timer = 0f;
+                while (timer < typingSpeed)
+                {
+                    if (Input.GetButtonDown("Fire1"))
+                    {
+                        textDisplay.text = line;
+                        skipTyping = true;
+                        break;
+                    }
+                    timer += Time.deltaTime;
+                    yield return null;
+                }
+
+                if (skipTyping) break;
             }
-        }
-    }
 
-    private System.Collections.IEnumerator AtivarSusto()
-    {
-        if (scareNPC != null)
-        {
-            scareNPC.SetActive(true);
+            if (typingAudio != null && typingAudio.isPlaying) typingAudio.Stop();
 
-            if (scareAnimator != null)
-                scareAnimator.SetTrigger(scareAnimationTrigger);
+            if (skipTyping)
+                yield return new WaitUntil(() => !Input.GetButton("Fire1"));
 
-            if (scareSound != null)
-                scareSound.Play();
+            yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
+            yield return null;
         }
 
-        yield return new WaitForSeconds(disableAfterSeconds);
+        textDisplay.text = "";
+        falaUI.SetActive(false);
 
-        if (scareNPC != null)
-            scareNPC.SetActive(false);
+        
+        player.playerCanMove = true;
+        player.cameraCanMove = true;
+        crosshair.SetActive(true);
     }
 }
