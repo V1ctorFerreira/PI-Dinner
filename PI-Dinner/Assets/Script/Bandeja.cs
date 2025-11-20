@@ -8,7 +8,6 @@ public class Bandeja : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-       
         if (other.GetComponent<ItemBandeja>() != null)
             return;
 
@@ -34,15 +33,12 @@ public class Bandeja : MonoBehaviour
         {
             if (slots[i].childCount == 0)
             {
-              
                 item.AddComponent<ItemBandeja>();
 
                 item.transform.SetParent(slots[i]);
 
                 Vector3 pos = Vector3.zero;
-
                 pos.z += heightOffset;
-
                 item.transform.localPosition = pos;
 
                 switch (type)
@@ -69,6 +65,12 @@ public class Bandeja : MonoBehaviour
                 }
 
                 HandleCorrectOrWrongItem(item);
+
+                if (clienteAtual != null)
+                {
+                    clienteAtual.ReceivePlacedItem(item);
+                }
+
                 return;
             }
         }
@@ -94,6 +96,18 @@ public class Bandeja : MonoBehaviour
         {
             Collider col = item.GetComponent<Collider>();
             if (col != null) col.enabled = true;
+        }
+    }
+
+   
+    public void LimparItensCliente()
+    {
+        foreach (Transform slot in slots)
+        {
+            if (slot.childCount > 0)
+            {
+                Destroy(slot.GetChild(0).gameObject);
+            }
         }
     }
 

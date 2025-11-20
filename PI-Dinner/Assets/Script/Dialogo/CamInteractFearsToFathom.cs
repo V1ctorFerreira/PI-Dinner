@@ -1,7 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public enum TipoComida { Nenhum, Hambúrguer, CachorroKQuente }
@@ -85,6 +84,9 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [Header("Quadro dos Pedido")]
     [SerializeField] private QuadroPedido quadro;
 
+    [Header("Bandeja do Cliente")]
+    [SerializeField] private Bandeja bandeja; 
+
     private bool canInteract = true;
     private int talkCount = 0;
     private bool receivedFood = false;
@@ -159,7 +161,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
         if (!canInteract || finalDialogueRunning || wrongOrderRunning) return;
 
-        DetectOrderItems();
         HandleInteractionRaycast();
     }
 
@@ -229,79 +230,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         yield return new WaitForSeconds(1f);
     }
 
-    void DetectOrderItems()
-    {
-        Collider[] hits = Physics.OverlapSphere(transform.position, 0.5f);
-
-        foreach (Collider c in hits)
-        {
-            Bebidas drink = c.GetComponent<Bebidas>();
-            if (drink != null && !receivedDrink && desiredDrink != Bebidas.TypeDrink.Nada)
-            {
-                if (drink.GetInteractionText().ToLower() == desiredDrink.ToString().ToLower())
-                {
-                    receivedDrink = true;
-                    Destroy(drink.gameObject);
-
-                    if (quadro != null)
-                        quadro.MarcarBebidaEntregue();
-                }
-                else
-                {
-                    Destroy(drink.gameObject);
-                    StartCoroutine(HandleWrongOrder());
-                    return;
-                }
-            }
-
-            Hamburguer burger = c.GetComponent<Hamburguer>();
-            CachorroQuente hotdog = c.GetComponent<CachorroQuente>();
-            CarneFatiada meat = c.GetComponent<CarneFatiada>();
-            Salsicha sausage = c.GetComponent<Salsicha>();
-
-            if (foodType != TipoComida.Nenhum && !receivedFood && (burger != null || hotdog != null || meat != null || sausage != null))
-            {
-                bool correctOrder = false;
-
-                if (foodType == TipoComida.Hambúrguer && burger != null)
-                    correctOrder = CheckIngredients(burger.gameObject);
-                else if (foodType == TipoComida.CachorroKQuente && hotdog != null)
-                    correctOrder = CheckIngredients(hotdog.gameObject);
-                else if (foodType == TipoComida.Hambúrguer && meat != null)
-                    correctOrder = meat.CurrentState == CarneFatiada.State.Cooked;
-                else if (foodType == TipoComida.CachorroKQuente && sausage != null)
-                    correctOrder = sausage.CurrentState == Salsicha.State.Cooked;
-
-                if (correctOrder)
-                {
-                    receivedFood = true;
-                    Destroy(c.gameObject);
-
-                    if (quadro != null)
-                        quadro.MarcarComidaEntregue();
-                }
-                else
-                {
-                    Destroy(c.gameObject);
-                    StartCoroutine(HandleWrongOrder());
-                    return;
-                }
-            }
-        }
-
-        bool foodRequired = foodType != TipoComida.Nenhum;
-        bool drinkRequired = desiredDrink != Bebidas.TypeDrink.Nada;
-        bool orderComplete = (!foodRequired || receivedFood) && (!drinkRequired || receivedDrink);
-
-        if (orderComplete && !leaving && !finalDialogueRunning)
-        {
-            finalDialogueRunning = true;
-            StartCoroutine(AfterOrderSequence());
-            receivedFood = false;
-            receivedDrink = false;
-        }
-    }
-
     IEnumerator HandleWrongOrder()
     {
         wrongOrderRunning = true;
@@ -323,6 +251,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         wrongOrderRunning = false;
     }
 
+   
     IEnumerator DialogueRoutineSimple(string[] lines)
     {
         foreach (string line in lines)
@@ -385,18 +314,26 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         return true;
     }
 
+   
     IEnumerator AfterOrderSequence()
     {
-        if (anim != null)
-            anim.SetTrigger("GiveMoney");
+        float eatingTime = 5f;
 
-        yield return new WaitForSeconds(1.2f);
+        if (anim != null)
+            anim.SetBool("isWalking", false);
+
+        yield return new WaitForSeconds(eatingTime);
+
         Instantiate(moneyPrefab, moneySpawnPoint.position, moneySpawnPoint.rotation);
 
         yield return DialogueAfterOrder();
 
         if (quadro != null)
             quadro.LimparQuadro();
+
+       
+        if (bandeja != null)
+            bandeja.LimparItensCliente();
 
         NPCManager.Instance.ClienteAtendido(gameObject);
     }
@@ -495,6 +432,11 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
         Quaternion targetRot = Quaternion.LookRotation(localDir, Vector3.up);
 
+        if (Vector3.Dot(headBone.forward, transform.forward) < 0)
+        {
+            targetRot *= Quaternion.Euler(0, 180f, 0);
+        }
+
         if (lookType == HeadLookType.PartialLook)
         {
             targetRot = Quaternion.Slerp(startRot, targetRot, 0.5f);
@@ -527,23 +469,21 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
         headBone.localRotation = targetRot;
     }
+
     public bool IsCorrectItem(GameObject item)
     {
-       
         Bebidas drink = item.GetComponent<Bebidas>();
         if (drink != null)
         {
             return drink.GetInteractionText().ToLower() == desiredDrink.ToString().ToLower();
         }
 
-     
         Hamburguer burger = item.GetComponent<Hamburguer>();
         if (burger != null && foodType == TipoComida.Hambúrguer)
         {
             return CheckIngredients(item);
         }
 
-        
         CachorroQuente hotdog = item.GetComponent<CachorroQuente>();
         if (hotdog != null && foodType == TipoComida.CachorroKQuente)
         {
@@ -551,6 +491,76 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         }
 
         return false;
+    }
+
+    public void ReceivePlacedItem(GameObject item)
+    {
+        if (item == null) return;
+
+        Bebidas drink = item.GetComponent<Bebidas>();
+        if (drink != null && !receivedDrink && desiredDrink != Bebidas.TypeDrink.Nada)
+        {
+            if (drink.GetInteractionText().ToLower() == desiredDrink.ToString().ToLower())
+            {
+                receivedDrink = true;
+
+                if (quadro != null)
+                    quadro.MarcarBebidaEntregue();
+            }
+            else
+            {
+                StartCoroutine(HandleWrongOrder());
+                return;
+            }
+        }
+
+        Hamburguer burger = item.GetComponent<Hamburguer>();
+        CachorroQuente hotdog = item.GetComponent<CachorroQuente>();
+        CarneFatiada meat = item.GetComponent<CarneFatiada>();
+        Salsicha sausage = item.GetComponent<Salsicha>();
+
+        if (foodType != TipoComida.Nenhum && !receivedFood &&
+            (burger != null || hotdog != null || meat != null || sausage != null))
+        {
+            bool correctOrder = false;
+
+            if (foodType == TipoComida.Hambúrguer && burger != null)
+                correctOrder = CheckIngredients(item);
+            else if (foodType == TipoComida.CachorroKQuente && hotdog != null)
+                correctOrder = CheckIngredients(item);
+            else if (foodType == TipoComida.Hambúrguer && meat != null)
+                correctOrder = meat.CurrentState == CarneFatiada.State.Cooked;
+            else if (foodType == TipoComida.CachorroKQuente && sausage != null)
+                correctOrder = sausage.CurrentState == Salsicha.State.Cooked;
+
+            if (correctOrder)
+            {
+                receivedFood = true;
+
+                if (quadro != null)
+                    quadro.MarcarComidaEntregue();
+            }
+            else
+            {
+                StartCoroutine(HandleWrongOrder());
+                return;
+            }
+        }
+
+        bool foodRequired = foodType != TipoComida.Nenhum;
+        bool drinkRequired = desiredDrink != Bebidas.TypeDrink.Nada;
+
+        bool orderComplete =
+            (!foodRequired || receivedFood) &&
+            (!drinkRequired || receivedDrink);
+
+        if (orderComplete && !leaving && !finalDialogueRunning)
+        {
+            finalDialogueRunning = true;
+            StartCoroutine(AfterOrderSequence());
+            receivedFood = false;
+            receivedDrink = false;
+        }
     }
 
     public void Interact() { }
