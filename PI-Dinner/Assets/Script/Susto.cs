@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 using TMPro;
 
@@ -8,9 +8,9 @@ public class Susto : MonoBehaviour
     [SerializeField] GameObject characterJumpscare;
     [SerializeField] AudioSource source;
     [SerializeField] AudioClip jumpscareClip;
-   
+    [SerializeField] private Animator animJumpscare;
 
-    [Header("Di�logo")]
+    [Header("Diálogo")]
     [SerializeField] private TextMeshProUGUI textDisplay;
     [TextArea][SerializeField] private string[] scareDialogue;
     [SerializeField] private float typingSpeed = 0.05f;
@@ -21,40 +21,38 @@ public class Susto : MonoBehaviour
     [SerializeField] private FirstPersonController player;
     [SerializeField] private GameObject crosshair;
 
+    
+
     private void Start()
     {
-        characterJumpscare.SetActive(false);
+       
         textDisplay.text = "";
         if (typingAudio != null) typingAudio.loop = true;
     }
 
-    public void AtivarSusto()
+    public void AtivarSustoBanheiro()
     {
+       
+
+        animJumpscare.SetTrigger("Jumpscare");
         StartCoroutine(ManeqScareCO());
     }
 
     IEnumerator ManeqScareCO()
     {
-      
-
         yield return new WaitForSeconds(0.36f);
-
         characterJumpscare.SetActive(true);
         source.PlayOneShot(jumpscareClip);
-
         yield return new WaitForSeconds(0.36f);
-
-      
         StartCoroutine(DialogueRoutine(scareDialogue));
     }
 
     IEnumerator DialogueRoutine(string[] lines)
     {
-        
         player.playerCanMove = false;
         player.cameraCanMove = false;
         crosshair.SetActive(false);
-        falaUI.SetActive(true);
+        falaUI.SetActive(false);
 
         foreach (string line in lines)
         {
@@ -94,11 +92,12 @@ public class Susto : MonoBehaviour
         }
 
         textDisplay.text = "";
-        falaUI.SetActive(false);
+        falaUI.SetActive(true);
 
-        
         player.playerCanMove = true;
         player.cameraCanMove = true;
         crosshair.SetActive(true);
+
+        SustoController.Instance?.LiberarSaida();
     }
 }
