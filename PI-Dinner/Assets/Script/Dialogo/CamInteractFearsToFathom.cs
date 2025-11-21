@@ -17,7 +17,13 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         IndoParaBancoBefore,
         IndoParaBanco,
         Sentando,
-        AguardandoJogador
+        AguardandoJogador,
+        Saindo_IndoParaBanco,
+        Saindo_IndoParaBancoBefore,
+        Saindo_FechandoPorta,
+        Saindo_AtravessandoPorta,
+        Saindo_FechandoPortaFinal,
+        Saindo_IndoParaExit
     }
 
     private ClienteState estadoAtual;
@@ -85,7 +91,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [SerializeField] private QuadroPedido quadro;
 
     [Header("Bandeja do Cliente")]
-    [SerializeField] private Bandeja bandeja; 
+    [SerializeField] private Bandeja bandeja;
 
     private bool canInteract = true;
     private int talkCount = 0;
@@ -112,6 +118,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     {
         switch (estadoAtual)
         {
+            #region Entrada
             case ClienteState.IndoParaPorta:
                 WalkTo(portaPosition);
                 if (Chegou(portaPosition)) estadoAtual = ClienteState.AbrindoPorta;
@@ -146,22 +153,53 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
                 StartCoroutine(SentarRoutine());
                 estadoAtual = ClienteState.AguardandoJogador;
                 return;
+            #endregion
+
+            #region Interação / Espera
+            case ClienteState.AguardandoJogador:
+                if (leaving)
+                {
+                    estadoAtual = ClienteState.Saindo_IndoParaBanco;
+                    return;
+                }
+
+                if (!canInteract || finalDialogueRunning || wrongOrderRunning) return;
+                HandleInteractionRaycast();
+                return;
+            #endregion
+
+            #region Saída pelo mesmo caminho
+            case ClienteState.Saindo_IndoParaBanco:
+                WalkTo(bancoBeforePosition);
+                if (Chegou(bancoBeforePosition)) estadoAtual = ClienteState.Saindo_IndoParaBancoBefore;
+                return;
+
+            case ClienteState.Saindo_IndoParaBancoBefore:
+                WalkTo(portaDepoisPosition);
+                if (Chegou(portaDepoisPosition)) estadoAtual = ClienteState.Saindo_AtravessandoPorta;
+                return;
+
+            case ClienteState.Saindo_AtravessandoPorta:
+                portaRestaurante.Open();
+                estadoAtual = ClienteState.Saindo_FechandoPorta;
+                return;
+
+            case ClienteState.Saindo_FechandoPorta:
+                WalkTo(portaPosition);
+                if (Chegou(portaPosition))
+                {
+                    portaRestaurante.Close();
+                    estadoAtual = ClienteState.Saindo_IndoParaExit;
+                }
+                return;
+
+            case ClienteState.Saindo_IndoParaExit:
+                WalkTo(exitPoint);
+                if (Chegou(exitPoint))
+                    Destroy(gameObject, 0.5f);
+                return;
+                #endregion
         }
-
-        if (estadoAtual != ClienteState.AguardandoJogador)
-            return;
-
-        if (leaving)
-        {
-            WalkTo(exitPoint);
-            if (Chegou(exitPoint))
-                Destroy(gameObject, 0.5f);
-            return;
-        }
-
-        if (!canInteract || finalDialogueRunning || wrongOrderRunning) return;
-
-        HandleInteractionRaycast();
     }
 
     void HandleInteractionRaycast()
@@ -189,10 +227,10 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         Vector3 dir = (t.position - transform.position).normalized;
         Vector3 lookDir = new Vector3(dir.x, 0, dir.z);
 
-        if (Physics.Raycast(transform.position + Vector3.up * 0.1f, dir, out RaycastHit hit, 0.96f))
+        if (Physics.Raycast(transform.position + Vector3.up * 0.111f, dir, out RaycastHit hit, 0.98f))
         {
             Vector3 right = transform.right;
-            dir = (dir + right * 0.9f).normalized;
+            dir = (dir + right * 0.93f).normalized;
         }
 
         transform.position += dir * moveSpeed * Time.deltaTime;
@@ -251,7 +289,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         wrongOrderRunning = false;
     }
 
-   
     IEnumerator DialogueRoutineSimple(string[] lines)
     {
         foreach (string line in lines)
@@ -314,7 +351,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         return true;
     }
 
-   
     IEnumerator AfterOrderSequence()
     {
         float eatingTime = 5f;
@@ -331,7 +367,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         if (quadro != null)
             quadro.LimparQuadro();
 
-       
         if (bandeja != null)
             bandeja.LimparItensCliente();
 

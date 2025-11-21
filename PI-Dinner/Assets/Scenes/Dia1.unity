@@ -939,6 +939,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.36690086, y: 0.2595821, z: 0.22787213}
   m_Center: {x: -0.015820716, y: -0.011099019, z: 0.10709697}
+--- !u!1 &36845064
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 36845065}
+  m_Layer: 0
+  m_Name: EntregaDinheir7
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &36845065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36845064}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -12.09, y: -1.164, z: -1.643}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &42477718
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5202,6 +5233,13 @@ Transform:
   - {fileID: 1183538112}
   - {fileID: 1332556260}
   - {fileID: 726327628}
+  - {fileID: 665308729}
+  - {fileID: 1771968560}
+  - {fileID: 991856654}
+  - {fileID: 36845065}
+  - {fileID: 1453157562}
+  - {fileID: 2097884364}
+  - {fileID: 867949364}
   - {fileID: 1908891355}
   - {fileID: 543450651817905771}
   - {fileID: 543450651848328467}
@@ -7888,7 +7926,7 @@ Transform:
   m_GameObject: {fileID: 294302419}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.6328676, z: 0, w: 0.77426016}
-  m_LocalPosition: {x: -10.482, y: -2.23, z: -2.233}
+  m_LocalPosition: {x: -10.505, y: -2.23, z: -2.228}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16870,7 +16908,7 @@ MonoBehaviour:
   anim: {fileID: 596360709}
   headBone: {fileID: 528519611}
   lookType: 0
-  headTurnSpeed: 5
+  headTurnSpeed: 3.5
   textDisplay: {fileID: 294724816}
   firstDialogue:
   - "Oi,tudo bem?Eu estou morrendo de fome, uma amiga minha me  falou que aqui tem
@@ -16900,9 +16938,9 @@ MonoBehaviour:
   forbiddenIngredients: []
   desiredDrink: 1
   moneyPrefab: {fileID: 1636821038}
-  moneySpawnPoint: {fileID: 726327628}
+  moneySpawnPoint: {fileID: 1453157562}
   quadro: {fileID: 0}
-  bandeja: {fileID: 0}
+  bandeja: {fileID: 139839668}
 --- !u!95 &596360709
 Animator:
   serializedVersion: 7
@@ -19778,6 +19816,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.01565582, y: 0.007188248, z: 0.005180302}
   m_Center: {x: 0.00019979774, y: 0.0014324096, z: -0.0025427358}
+--- !u!1 &665308728
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 665308729}
+  m_Layer: 0
+  m_Name: EntregaDinheir3
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &665308729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 665308728}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.951, y: -1.164, z: -1.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &669005295 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c6ac7bea38aa777429a0750a1f524265, type: 3}
@@ -20664,7 +20733,7 @@ GameObject:
   m_Component:
   - component: {fileID: 726327628}
   m_Layer: 0
-  m_Name: EntregaDinheir
+  m_Name: EntregaDinheir1
   m_TagString: Untagged
   m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -25062,9 +25131,9 @@ MonoBehaviour:
   - Alface
   desiredDrink: 3
   moneyPrefab: {fileID: 1636821038}
-  moneySpawnPoint: {fileID: 726327628}
+  moneySpawnPoint: {fileID: 1771968560}
   quadro: {fileID: 0}
-  bandeja: {fileID: 0}
+  bandeja: {fileID: 2034876523}
 --- !u!95 &835976124
 Animator:
   serializedVersion: 7
@@ -25446,9 +25515,9 @@ MonoBehaviour:
   forbiddenIngredients: []
   desiredDrink: 2
   moneyPrefab: {fileID: 1636821038}
-  moneySpawnPoint: {fileID: 726327628}
+  moneySpawnPoint: {fileID: 867949364}
   quadro: {fileID: 0}
-  bandeja: {fileID: 0}
+  bandeja: {fileID: 1187281651}
 --- !u!95 &845018789
 Animator:
   serializedVersion: 7
@@ -25747,6 +25816,37 @@ Transform:
   m_Children:
   - {fileID: 717976703}
   m_Father: {fileID: 515979315}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &867949363
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 867949364}
+  m_Layer: 0
+  m_Name: EntregaDinheir2
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &867949364
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867949363}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.041, y: -1.164, z: -1.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &868000334 stripped
 Transform:
@@ -28714,6 +28814,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 981971642}
   m_Mesh: {fileID: 2494185979427425891, guid: bb125ee2d8c352a4cb632ca1a21af0c5, type: 3}
+--- !u!1 &991856653
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 991856654}
+  m_Layer: 0
+  m_Name: EntregaDinheir5
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &991856654
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 991856653}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -11.526, y: -1.164, z: -1.643}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1003161644
 GameObject:
   m_ObjectHideFlags: 0
@@ -29071,9 +29202,9 @@ MonoBehaviour:
   - Queijo
   desiredDrink: 2
   moneyPrefab: {fileID: 1636821038}
-  moneySpawnPoint: {fileID: 726327628}
+  moneySpawnPoint: {fileID: 2097884364}
   quadro: {fileID: 0}
-  bandeja: {fileID: 0}
+  bandeja: {fileID: 799668870}
 --- !u!95 &1004708495
 Animator:
   serializedVersion: 7
@@ -41530,6 +41661,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.017279178, y: 0.016244827, z: 0.010109508}
   m_Center: {x: 0, y: 0.0005172053, z: -0.000020261406}
+--- !u!1 &1453157561
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1453157562}
+  m_Layer: 0
+  m_Name: EntregaDinheir8
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1453157562
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453157561}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -13.481, y: -1.164, z: 1.778}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1454928571
 GameObject:
   m_ObjectHideFlags: 0
@@ -45096,8 +45258,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 4.3023896, y: 2.1343822, z: 0.0013118816}
-  m_Center: {x: -0.56957835, y: -0.04970997, z: -0.0006559408}
+  m_Size: {x: 4.3023896, y: 2.1343822, z: 0.18764736}
+  m_Center: {x: -0.56957823, y: -0.04971001, z: -0.09382374}
 --- !u!1001 &1554231598
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45990,7 +46152,7 @@ Transform:
   m_GameObject: {fileID: 1580048271}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.63286525, z: -0, w: 0.77426195}
-  m_LocalPosition: {x: -5.09, y: -2.23, z: -2.267}
+  m_LocalPosition: {x: -4.928, y: -2.23, z: -2.265}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -51744,6 +51906,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.002873687, y: 0.0035551803, z: 0.009943703}
   m_Center: {x: -0.00006107211, y: 0.00007100627, z: 0.0034095221}
+--- !u!1 &1771968559
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1771968560}
+  m_Layer: 0
+  m_Name: EntregaDinheir4
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1771968560
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1771968559}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -6.473, y: -1.164, z: -1.701}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1773473576
 GameObject:
   m_ObjectHideFlags: 0
@@ -53680,9 +53873,9 @@ MonoBehaviour:
   forbiddenIngredients: []
   desiredDrink: 3
   moneyPrefab: {fileID: 1636821038}
-  moneySpawnPoint: {fileID: 726327628}
+  moneySpawnPoint: {fileID: 665308729}
   quadro: {fileID: 0}
-  bandeja: {fileID: 0}
+  bandeja: {fileID: 1470079283}
 --- !u!95 &1860346623
 Animator:
   serializedVersion: 7
@@ -55349,9 +55542,9 @@ MonoBehaviour:
   forbiddenIngredients: []
   desiredDrink: 1
   moneyPrefab: {fileID: 1636821038}
-  moneySpawnPoint: {fileID: 726327628}
+  moneySpawnPoint: {fileID: 36845065}
   quadro: {fileID: 0}
-  bandeja: {fileID: 0}
+  bandeja: {fileID: 509286758}
 --- !u!95 &1911684203
 Animator:
   serializedVersion: 7
@@ -58405,9 +58598,9 @@ MonoBehaviour:
   forbiddenIngredients: []
   desiredDrink: 2
   moneyPrefab: {fileID: 1636821038}
-  moneySpawnPoint: {fileID: 726327628}
+  moneySpawnPoint: {fileID: 991856654}
   quadro: {fileID: 0}
-  bandeja: {fileID: 0}
+  bandeja: {fileID: 740347845}
 --- !u!95 &2042731351
 Animator:
   serializedVersion: 7
@@ -60046,6 +60239,37 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &2097884363
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2097884364}
+  m_Layer: 0
+  m_Name: EntregaDinheir6
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2097884364
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097884363}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -9.245, y: -1.164, z: -1.701}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2098650487
 GameObject:
   m_ObjectHideFlags: 0
