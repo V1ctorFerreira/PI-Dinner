@@ -1571,6 +1571,9 @@ MonoBehaviour:
   saidaPos: {fileID: 680568575}
   moveSpeed: 1.8
   anim: {fileID: 66757634}
+  playerAutoTalk: {fileID: 726912548}
+  tempoParaPlayerFalar: 13
+  npcDentroDoBanheiro: 0
 --- !u!65 &72437064
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -12622,6 +12625,7 @@ RectTransform:
   - {fileID: 1509916922}
   - {fileID: 1140109994}
   - {fileID: 294724815}
+  - {fileID: 827062400}
   - {fileID: 1080389235}
   - {fileID: 366065894}
   - {fileID: 1851315858}
@@ -17197,7 +17201,7 @@ MonoBehaviour:
   player1: {fileID: 726912540}
   anim: {fileID: 596360709}
   headBone: {fileID: 528519611}
-  lookType: 0
+  lookType: 1
   headTurnSpeed: 3.1
   textDisplay: {fileID: 294724816}
   firstDialogue:
@@ -21227,6 +21231,7 @@ GameObject:
   - component: {fileID: 726912537}
   - component: {fileID: 726912546}
   - component: {fileID: 726912547}
+  - component: {fileID: 726912548}
   m_Layer: 7
   m_Name: FirstPersonController
   m_TagString: Player
@@ -21663,6 +21668,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &726912548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 726912536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b935da6258ff78545951120ca48da509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFalaSusto
+  textDisplay: {fileID: 827062401}
+  falaUI: {fileID: 1509916921}
+  typingAudio: {fileID: 726912547}
+  player: {fileID: 726912540}
+  crosshair: {fileID: 737568782}
+  lines:
+  - Esse cara esta demorando muito
+  typingSpeed: 0.0648
 --- !u!114 &728744660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25392,6 +25417,142 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &827062399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 827062400}
+  - component: {fileID: 827062402}
+  - component: {fileID: 827062401}
+  m_Layer: 7
+  m_Name: FalaPlayerDoSusto
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &827062400
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 827062399}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 436625438}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -34.504807, y: -216.5}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &827062401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 827062399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
+  m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 26.6
+  m_fontSizeBase: 26.6
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: -279.32996, y: 0, z: -361.7037, w: -25.693766}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &827062402
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 827062399}
+  m_CullTransparentMesh: 1
 --- !u!65 &828976501
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -55110,7 +55271,7 @@ MonoBehaviour:
   interactDistance: 2.3
   typingAudio: {fileID: 1860346619}
   exitPoint: {fileID: 1908891355}
-  foodType: 2
+  foodType: 0
   requiredIngredients:
   - Salsicha
   forbiddenIngredients: []
@@ -55729,7 +55890,7 @@ MonoBehaviour:
   interactDistance: 2.3
   typingAudio: {fileID: 1882384771}
   exitPoint: {fileID: 1908891355}
-  foodType: 1
+  foodType: 0
   requiredIngredients:
   - Carne
   - Queijo

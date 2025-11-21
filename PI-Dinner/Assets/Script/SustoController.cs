@@ -33,7 +33,7 @@ public class SustoController : MonoBehaviour
 
     [Header("Banheiro")]
     [SerializeField] private Transform banheiroPos;
-    [SerializeField] private Porta portaBanheiro;
+    [SerializeField] public Porta portaBanheiro;
 
     [Header("Saída")]
     [SerializeField] private Transform saidaPos;
@@ -42,7 +42,16 @@ public class SustoController : MonoBehaviour
     [SerializeField] private float moveSpeed = 2f;
     [SerializeField] private Animator anim;
 
+    [Header("Fala Player se nao abrir a porta")]
+    [SerializeField] private PlayerFalaSusto playerAutoTalk;
+    [SerializeField] private float tempoParaPlayerFalar = 6f;
+    private bool playerFalou = false;
+    private bool portaBanheiroAberta = false;
+    private float timerFala = 0f;
+
     private bool podeSair = false;
+    private bool podeComecar = false;
+    public bool npcDentroDoBanheiro = false;
 
     private void Awake()
     {
@@ -51,11 +60,25 @@ public class SustoController : MonoBehaviour
 
     void Start()
     {
-        estadoAtual = SustoState.IndoParaPorta;
+        estadoAtual = SustoState.Fim;
     }
 
     void Update()
     {
+        if (npcDentroDoBanheiro && !playerFalou && !portaBanheiroAberta)
+        {
+            timerFala -= Time.deltaTime;
+
+            if (timerFala <= 0f)
+            {
+                playerFalou = true;
+                playerAutoTalk.StartAutoDialogue();
+            }
+        }
+
+        if (!podeComecar)
+            return;
+
         switch (estadoAtual)
         {
             case SustoState.IndoParaPorta:
@@ -88,6 +111,12 @@ public class SustoController : MonoBehaviour
                 if (Chegou(banheiroPos))
                 {
                     transform.rotation = Quaternion.Euler(0, -87.167f, 0);
+                    npcDentroDoBanheiro = true;
+
+                    timerFala = tempoParaPlayerFalar;
+                    playerFalou = false;
+                    portaBanheiroAberta = false;
+
                     estadoAtual = SustoState.DentroBanheiro;
                 }
                 break;
@@ -101,17 +130,13 @@ public class SustoController : MonoBehaviour
                 anim.SetBool("isWalking", true);
                 CaminharPara(pontoIntermediario);
                 if (Chegou(pontoIntermediario))
-                {
                     estadoAtual = SustoState.SaindoParaPortaDepois;
-                }
                 break;
 
             case SustoState.SaindoParaPortaDepois:
                 CaminharPara(portaDepoisPos);
                 if (Chegou(portaDepoisPos))
-                {
                     estadoAtual = SustoState.AbrindoPortaSaida;
-                }
                 break;
 
             case SustoState.AbrindoPortaSaida:
@@ -157,5 +182,15 @@ public class SustoController : MonoBehaviour
     public void LiberarSaida()
     {
         podeSair = true;
+    }
+
+    public void LiberarInicio()
+    {
+        podeComecar = true;
+        estadoAtual = SustoState.IndoParaPorta;
+    }
+    public void NotificarPortaBanheiroAberta()
+    {
+        portaBanheiroAberta = true;
     }
 }

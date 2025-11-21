@@ -77,8 +77,16 @@ public class Porta : MonoBehaviour, IInteragivel
 
         if (!sustoAtivado && ativaSustoAoAbrir && sustoDaPorta != null)
         {
-            sustoAtivado = true;
-            sustoDaPorta.AtivarSustoBanheiro();
+            
+            if (SustoController.Instance != null && SustoController.Instance.npcDentroDoBanheiro)
+            {
+                sustoAtivado = true;
+                sustoDaPorta.AtivarSustoBanheiro();
+            }
+        }
+        if (this == SustoController.Instance.portaBanheiro)
+        {
+            SustoController.Instance.NotificarPortaBanheiroAberta();
         }
     }
 

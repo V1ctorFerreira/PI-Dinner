@@ -57,6 +57,11 @@ public class NPCManager : MonoBehaviour
     {
         clientesAtendidos++;
 
+        if (clientesAtendidos == 2)
+        {
+            SustoController.Instance.LiberarInicio();
+        }
+
         if (clienteAtual + 1 < clientes.Count)
         {
             ChamarProximoCliente();
