@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Dia1.unity
     guid: f291e9441a517b8458359860555433ea
+  - enabled: 1
+    path: Assets/Scenes/Dia2.unity
+    guid: b88bd1a76274e5d4eb921850c153201a
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 084d5731f2d10af43afef06921532ef0, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
