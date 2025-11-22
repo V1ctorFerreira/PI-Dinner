@@ -355,15 +355,26 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     {
         float eatingTime = 5f;
 
+       
         if (anim != null)
             anim.SetBool("isWalking", false);
 
+       
+        anim.SetBool("isEating", true);
+
+        
         yield return new WaitForSeconds(eatingTime);
 
+       
+        anim.SetBool("isEating", false);
+
+      
         Instantiate(moneyPrefab, moneySpawnPoint.position, moneySpawnPoint.rotation);
 
+   
         yield return DialogueAfterOrder();
 
+     
         if (quadro != null)
             quadro.LimparQuadro();
 
@@ -372,6 +383,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
         NPCManager.Instance.ClienteAtendido(gameObject);
     }
+
 
     IEnumerator StartDialogue()
     {
