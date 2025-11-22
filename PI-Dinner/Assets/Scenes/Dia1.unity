@@ -21367,6 +21367,7 @@ MonoBehaviour:
   throwForceFaca: 13
   throwSoundDefault: {fileID: 8300000, guid: 5f628963ff59c3643a6527a99e53d51d, type: 3}
   pickupSound: {fileID: 8300000, guid: 9254d2968cc7e774d9dd70ed346bb180, type: 3}
+  playerController: {fileID: 726912540}
 --- !u!114 &726912540
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55271,7 +55272,7 @@ MonoBehaviour:
   interactDistance: 2.3
   typingAudio: {fileID: 1860346619}
   exitPoint: {fileID: 1908891355}
-  foodType: 0
+  foodType: 2
   requiredIngredients:
   - Salsicha
   forbiddenIngredients: []
@@ -55827,8 +55828,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.86, y: 1.83, z: 0.86}
-  m_Center: {x: 0, y: 1.02, z: 0}
+  m_Size: {x: 0.48720932, y: 1.6499938, z: 0.4558948}
+  m_Center: {x: 0.02832928, y: 0.9299966, z: 0.059573404}
 --- !u!114 &1882384773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55890,7 +55891,7 @@ MonoBehaviour:
   interactDistance: 2.3
   typingAudio: {fileID: 1882384771}
   exitPoint: {fileID: 1908891355}
-  foodType: 0
+  foodType: 1
   requiredIngredients:
   - Carne
   - Queijo

@@ -14,6 +14,8 @@ public class PlayerPegar : MonoBehaviour
     private AudioSource audioSource;
 
     
+    [Header("Player")]
+   [SerializeField] private FirstPersonController playerController;
 
     private IPegavel heldItem;
     private Outline heldOutline;
@@ -23,14 +25,25 @@ public class PlayerPegar : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
             audioSource = gameObject.AddComponent<AudioSource>();
+
+      
+        if (playerController == null)
+            playerController = GetComponent<FirstPersonController>();
     }
 
     private void Update()
     {
         UpdateCrosshair();
 
+       
         if (Input.GetButtonDown("Fire1"))
         {
+            if (playerController != null && !playerController.playerCanMove)
+            {
+               
+                return;
+            }
+
             Ray ray = new Ray(playerCamera.position, playerCamera.forward);
             if (Physics.Raycast(ray, out RaycastHit hit, maxDistance))
             {
@@ -39,6 +52,7 @@ public class PlayerPegar : MonoBehaviour
             }
         }
 
+      
         if (Input.GetButtonDown("Fire2"))
         {
             DropItem();
@@ -107,7 +121,6 @@ public class PlayerPegar : MonoBehaviour
                 rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
             }
 
-            
             if (pickupSound != null && audioSource != null)
                 audioSource.PlayOneShot(pickupSound);
 
@@ -141,7 +154,6 @@ public class PlayerPegar : MonoBehaviour
             {
                 rb.linearVelocity = playerCamera.forward * throwForce;
 
-               
                 if (throwSoundDefault != null && audioSource != null)
                     audioSource.PlayOneShot(throwSoundDefault);
             }
@@ -208,5 +220,4 @@ public class PlayerPegar : MonoBehaviour
         if (ItemSegurando.Instance != null)
             ItemSegurando.Instance.Hide();
     }
-
 }
