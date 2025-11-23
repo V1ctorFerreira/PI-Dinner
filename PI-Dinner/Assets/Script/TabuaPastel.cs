@@ -1,20 +1,22 @@
 using System.Collections;
+using UnityEditor;
 using UnityEngine;
 
 public class TabuaPastel : MonoBehaviour
 {
-    [Header("Referências")]
+    [Header("Player Pegar")]
     [SerializeField] private PlayerPegar player;
 
-    [Header("Pontos de Montagem")]
+    [Header("Pontos Montagem")]
     [SerializeField] private Transform basePoint;
 
-    [Header("Objetos de Massa")]
-    [SerializeField] private GameObject massaAbertaObjeto;
-    [SerializeField] private GameObject massaFechadaObjeto;
+    [Header("Massa Aberta e Fechada")]
+    [SerializeField] private GameObject massaAbertaPrefab;
+    [SerializeField] private GameObject massaFechadaPrefab;
 
-    [Header("Carne Já na Massa")]
-    [SerializeField] private GameObject carneNaMassaObjeto;
+    [Header("Carne Moida na Massa")]
+    [SerializeField] private GameObject carnePrefab;
+    [SerializeField] private Vector3 carneScale = Vector3.one;
 
     [Header("Rotação da Massa")]
     [SerializeField] private Vector3 massaAbertaRotation = Vector3.zero;
@@ -23,12 +25,8 @@ public class TabuaPastel : MonoBehaviour
     private bool carneAdicionada = false;
 
     private GameObject pastelPreview;
-
-    private void Start()
-    {
-        massaFechadaObjeto.SetActive(false);
-        carneNaMassaObjeto.SetActive(false);
-    }
+    private GameObject massaAbertaInst;
+    private GameObject carneInst;
 
     private void Update()
     {
@@ -40,7 +38,6 @@ public class TabuaPastel : MonoBehaviour
     {
         if (player == null) return;
 
-       
         if (player.IsHoldingItem())
         {
             IPegavel held = other.GetComponent<IPegavel>();
@@ -48,41 +45,58 @@ public class TabuaPastel : MonoBehaviour
                 player.ForceDropItem();
         }
 
-        
         if (!massaColocada && other.CompareTag("Massa"))
         {
             massaColocada = true;
-            SetupPastelPreview(massaAbertaObjeto, massaAbertaRotation);
+
+
+            Destroy(other.gameObject);
+
+
+            if (pastelPreview != null)
+            {
+                Destroy(pastelPreview);
+                pastelPreview = null;
+            }
+
+
+            massaAbertaInst = Instantiate(massaAbertaPrefab, basePoint.position, Quaternion.Euler(massaAbertaRotation));
+            massaAbertaInst.SetActive(true);
+
+
+            pastelPreview = new GameObject("PastelPreview");
+            pastelPreview.transform.position = basePoint.position;
+            pastelPreview.transform.rotation = basePoint.rotation;
+
+            massaAbertaInst.transform.SetParent(pastelPreview.transform);
+            massaAbertaInst.transform.localPosition = Vector3.zero;
+            massaAbertaInst.transform.localRotation = Quaternion.Euler(massaAbertaRotation);
+            DesativarFisica(massaAbertaInst);
+
             return;
         }
 
-        
         if (massaColocada && !carneAdicionada && other.CompareTag("CarneMoida"))
         {
             carneAdicionada = true;
+
             Destroy(other.gameObject);
-            SetupPastelPreview(carneNaMassaObjeto);
+
+
+            carneInst = Instantiate(carnePrefab, basePoint.position, Quaternion.identity);
+            carneInst.SetActive(true);
+            carneInst.transform.localScale = carneScale;
+            carneInst.transform.SetParent(pastelPreview.transform);
+            carneInst.transform.localPosition = Vector3.zero;
+            carneInst.transform.localRotation = Quaternion.identity;
+            DesativarFisica(carneInst);
+
             return;
         }
     }
 
-    private void SetupPastelPreview(GameObject obj, Vector3? customRotation = null)
+    private void DesativarFisica(GameObject obj)
     {
-        if (pastelPreview == null)
-        {
-            pastelPreview = new GameObject("PastelPreview");
-            pastelPreview.transform.position = basePoint.position;
-            pastelPreview.transform.rotation = basePoint.rotation;
-        }
-
-        obj.SetActive(true);
-        obj.transform.SetParent(pastelPreview.transform);
-        obj.transform.localPosition = Vector3.zero;
-
-        
-        obj.transform.localRotation = customRotation.HasValue ? Quaternion.Euler(customRotation.Value) : Quaternion.identity;
-
-       
         if (obj.TryGetComponent<Rigidbody>(out var rb))
         {
             rb.isKinematic = true;
@@ -99,32 +113,29 @@ public class TabuaPastel : MonoBehaviour
         if (!massaColocada || !carneAdicionada)
             return;
 
-        
-        massaAbertaObjeto.SetActive(false);
-        carneNaMassaObjeto.SetActive(false);
 
-       
-        massaFechadaObjeto.transform.position = basePoint.position;
-        massaFechadaObjeto.transform.rotation = basePoint.rotation;
-        massaFechadaObjeto.SetActive(true);
+        GameObject massaFechadaInst = Instantiate(massaFechadaPrefab, basePoint.position, basePoint.rotation);
+        massaFechadaInst.SetActive(true);
 
-        StartCoroutine(FinalizarPastel());
+        StartCoroutine(FinalizarPastel(massaFechadaInst));
     }
 
-    private IEnumerator FinalizarPastel()
+    private IEnumerator FinalizarPastel(GameObject massaFechadaInst)
     {
-        yield return new WaitForSeconds(0.4f);
+        yield return new WaitForSeconds(0.25f);
 
-        if (!massaFechadaObjeto.TryGetComponent<Pastel>(out var script))
-            massaFechadaObjeto.AddComponent<Pastel>();
+        if (!massaFechadaInst.TryGetComponent<Pastel>(out var script))
+            massaFechadaInst.AddComponent<Pastel>();
 
-       
+
         if (pastelPreview != null)
         {
             Destroy(pastelPreview);
             pastelPreview = null;
         }
 
+        massaAbertaInst = null;
+        carneInst = null;
         massaColocada = false;
         carneAdicionada = false;
     }

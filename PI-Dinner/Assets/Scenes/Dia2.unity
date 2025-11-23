@@ -9131,6 +9131,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 294724814}
   m_CullTransparentMesh: 1
+--- !u!1 &297352854 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -516098083770646512, guid: 716a13f452760464baac581c2574fd09, type: 3}
+  m_PrefabInstance: {fileID: 933278754}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &301120313
 GameObject:
   m_ObjectHideFlags: 0
@@ -116488,9 +116493,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TabuaPastel
   player: {fileID: 726912539}
   basePoint: {fileID: 89259722}
-  massaAbertaObjeto: {fileID: 919132149102510748}
-  massaFechadaObjeto: {fileID: 471912755}
-  carneNaMassaObjeto: {fileID: 8707273953015496669}
+  massaAbertaPrefab: {fileID: 933278755}
+  massaFechadaPrefab: {fileID: 471912755}
+  carnePrefab: {fileID: 297352854}
+  carneScale: {x: 12.9, y: 11, z: 5.27}
   massaAbertaRotation: {x: -90, y: 0, z: 0}
 --- !u!33 &5334037119272072669
 MeshFilter:
