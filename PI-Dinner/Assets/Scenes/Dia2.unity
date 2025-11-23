@@ -10797,6 +10797,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 471912762}
   - {fileID: 1961326967}
   - {fileID: 2106316194}
   m_Father: {fileID: 1287874812}
@@ -15041,7 +15042,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 352372385}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: de9894fd47c1186459635296f2260972, type: 3}
       propertyPath: m_LocalScale.x
@@ -15049,23 +15050,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: de9894fd47c1186459635296f2260972, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.2562275
+      value: 1.2562276
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: de9894fd47c1186459635296f2260972, type: 3}
       propertyPath: m_LocalScale.z
-      value: 21.96512
+      value: 21.965122
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: de9894fd47c1186459635296f2260972, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.496
+      value: -0.013279915
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: de9894fd47c1186459635296f2260972, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.61
+      value: -0.36201996
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: de9894fd47c1186459635296f2260972, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 95.2
+      value: 61.55734
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: de9894fd47c1186459635296f2260972, type: 3}
       propertyPath: m_LocalRotation.w
@@ -15204,6 +15205,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.023994954, y: 0.26517013, z: 0.022378275}
   m_Center: {x: -0.00036309983, y: -0.04556236, z: 0.00037165525}
+--- !u!4 &471912762 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: de9894fd47c1186459635296f2260972, type: 3}
+  m_PrefabInstance: {fileID: 471912754}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &474901242
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -116501,11 +116507,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TabuaPastel
   player: {fileID: 726912539}
   basePoint: {fileID: 89259722}
-  massaAbertaPrefab: {fileID: 933278755}
-  massaFechadaPrefab: {fileID: 471912755}
-  carnePrefab: {fileID: 297352854}
-  carneScale: {x: 12.9, y: 11, z: 5.27}
-  massaAbertaRotation: {x: -90, y: 0, z: 0}
+  openDoughPrefab: {fileID: 933278755}
+  closedDoughPrefab: {fileID: 471912755}
+  meatPrefab: {fileID: 297352854}
+  meatScale: {x: 12.9, y: 11, z: 5.27}
+  openDoughRotation: {x: -90, y: 0, z: 0}
 --- !u!33 &5334037119272072669
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -150748,4 +150754,3 @@ SceneRoots:
   - {fileID: 820670565}
   - {fileID: 347916753}
   - {fileID: 1473331936}
-  - {fileID: 471912754}

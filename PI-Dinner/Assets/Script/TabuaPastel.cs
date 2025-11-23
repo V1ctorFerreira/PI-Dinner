@@ -10,34 +10,33 @@ public class TabuaPastel : MonoBehaviour
     [SerializeField] private Transform basePoint;
 
     [Header("Massa Aberta e Fechada")]
-    [SerializeField] private GameObject massaAbertaPrefab;
-    [SerializeField] private GameObject massaFechadaPrefab;
+    [SerializeField] private GameObject openDoughPrefab;
+    [SerializeField] private GameObject closedDoughPrefab;
 
     [Header("Carne Moida na Massa")]
-    [SerializeField] private GameObject carnePrefab;
-    [SerializeField] private Vector3 carneScale = Vector3.one;
+    [SerializeField] private GameObject meatPrefab;
+    [SerializeField] private Vector3 meatScale = Vector3.one;
 
     [Header("Rotação da Massa")]
-    [SerializeField] private Vector3 massaAbertaRotation = Vector3.zero;
+    [SerializeField] private Vector3 openDoughRotation = Vector3.zero;
 
-    private bool massaColocada = false;
-    private bool carneAdicionada = false;
+    private bool doughPlaced = false;
+    private bool meatAdded = false;
 
     private GameObject pastelPreview;
-    private GameObject massaAbertaInst;
-    private GameObject carneInst;
+    private GameObject openDoughInst;
+    private GameObject meatInst;
 
     private void Update()
     {
         if (Input.GetButtonDown("Fire1"))
-            FecharPastel();
+            ClosePastel();
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (player == null) return;
 
-       
         if (player.IsHoldingItem())
         {
             IPegavel held = other.GetComponent<IPegavel>();
@@ -45,10 +44,9 @@ public class TabuaPastel : MonoBehaviour
                 player.ForceDropItem();
         }
 
-       
-        if (!massaColocada && other.CompareTag("Massa"))
+        if (!doughPlaced && other.CompareTag("Massa"))
         {
-            massaColocada = true;
+            doughPlaced = true;
             Destroy(other.gameObject);
 
             if (pastelPreview != null)
@@ -58,43 +56,38 @@ public class TabuaPastel : MonoBehaviour
             pastelPreview.transform.position = basePoint.position;
             pastelPreview.transform.rotation = basePoint.rotation;
 
-            massaAbertaInst = Instantiate(massaAbertaPrefab, basePoint.position, Quaternion.Euler(massaAbertaRotation));
-            massaAbertaInst.transform.SetParent(pastelPreview.transform);
-            massaAbertaInst.transform.localPosition = Vector3.zero;
-            massaAbertaInst.transform.localRotation = Quaternion.Euler(massaAbertaRotation);
-            DesativarFisica(massaAbertaInst);
+            openDoughInst = Instantiate(openDoughPrefab, basePoint.position, Quaternion.Euler(openDoughRotation));
+            openDoughInst.transform.SetParent(pastelPreview.transform);
+            openDoughInst.transform.localPosition = Vector3.zero;
+            openDoughInst.transform.localRotation = Quaternion.Euler(openDoughRotation);
+            DisablePhysics(openDoughInst);
 
             return;
         }
 
-        
-        if (massaColocada && !carneAdicionada && other.CompareTag("CarneMoida"))
+        if (doughPlaced && !meatAdded && other.CompareTag("CarneMoida"))
         {
-            carneAdicionada = true;
+            meatAdded = true;
             Destroy(other.gameObject);
 
-            carneInst = Instantiate(carnePrefab, basePoint.position, Quaternion.identity);
-            carneInst.transform.SetParent(pastelPreview.transform);
+            meatInst = Instantiate(meatPrefab, basePoint.position, Quaternion.identity);
+            meatInst.transform.SetParent(pastelPreview.transform);
 
-           
-            Vector3 offset = new Vector3(0, 0.05f, 0); 
-            carneInst.transform.localPosition = offset;
+            Vector3 offset = new Vector3(0, 0.05f, 0);
+            meatInst.transform.localPosition = offset;
 
-            carneInst.transform.localRotation = Quaternion.identity;
-            carneInst.transform.localScale = carneScale;
+            meatInst.transform.localRotation = Quaternion.identity;
+            meatInst.transform.localScale = meatScale;
 
-           
-            carneInst.SetActive(true);
+            meatInst.SetActive(true);
 
-            DesativarFisica(carneInst);
+            DisablePhysics(meatInst);
 
             return;
         }
-
-
     }
 
-    private void DesativarFisica(GameObject obj)
+    private void DisablePhysics(GameObject obj)
     {
         if (obj.TryGetComponent<Rigidbody>(out var rb))
         {
@@ -107,19 +100,18 @@ public class TabuaPastel : MonoBehaviour
         }
     }
 
-    public void FecharPastel()
+    public void ClosePastel()
     {
-        if (!massaColocada || !carneAdicionada)
+        if (!doughPlaced || !meatAdded)
             return;
 
-        GameObject massaFechadaInst = Instantiate(massaFechadaPrefab, basePoint.position, basePoint.rotation);
-        massaFechadaInst.SetActive(true);
+        GameObject closedDoughInst = Instantiate(closedDoughPrefab, basePoint.position, basePoint.rotation);
+        closedDoughInst.SetActive(true);
 
-        
-        massaColocada = false;
-        carneAdicionada = false;
-        massaAbertaInst = null;
-        carneInst = null;
+        doughPlaced = false;
+        meatAdded = false;
+        openDoughInst = null;
+        meatInst = null;
 
         if (pastelPreview != null)
         {
@@ -127,14 +119,14 @@ public class TabuaPastel : MonoBehaviour
             pastelPreview = null;
         }
 
-        StartCoroutine(FinalizarPastel(massaFechadaInst));
+        StartCoroutine(FinalizePastel(closedDoughInst));
     }
 
-    private IEnumerator FinalizarPastel(GameObject massaFechadaInst)
+    private IEnumerator FinalizePastel(GameObject closedDoughInst)
     {
         yield return new WaitForSeconds(0.25f);
 
-        if (!massaFechadaInst.TryGetComponent<Pastel>(out var script))
-            massaFechadaInst.AddComponent<Pastel>();
+        if (!closedDoughInst.TryGetComponent<Pastel>(out var script))
+            closedDoughInst.AddComponent<Pastel>();
     }
 }
