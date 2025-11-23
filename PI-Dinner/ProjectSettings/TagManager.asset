@@ -12,6 +12,8 @@ TagManager:
   - Lixeira
   - Salsicha
   - Pao
+  - Massa
+  - CarneMoida
   layers:
   - Default
   - TransparentFX
