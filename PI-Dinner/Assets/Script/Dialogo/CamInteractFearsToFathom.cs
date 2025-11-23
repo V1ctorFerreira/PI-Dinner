@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public enum TipoComida { Nenhum, Hambúrguer, CachorroKQuente }
+public enum TipoComida { Nenhum, Hambúrguer, CachorroKQuente, Pastel}
 public enum HeadLookType { FullLook, PartialLook }
 
 public class NPCInteractTMP : MonoBehaviour, IInteragivel
@@ -537,8 +537,15 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
             return CheckIngredients(item);
         }
 
+        Pastel pastel = item.GetComponent<Pastel>();
+        if (pastel != null && foodType == TipoComida.Pastel)
+        {
+            return pastel.CurrentState == Pastel.State.Fried;
+        }
+
         return false;
     }
+
 
     public void ReceivePlacedItem(GameObject item)
     {
@@ -550,9 +557,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
             if (drink.GetInteractionText().ToLower() == desiredDrink.ToString().ToLower())
             {
                 receivedDrink = true;
-
-                if (quadro != null)
-                    quadro.MarcarBebidaEntregue();
+                if (quadro != null) quadro.MarcarBebidaEntregue();
             }
             else
             {
@@ -565,9 +570,10 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         CachorroQuente hotdog = item.GetComponent<CachorroQuente>();
         CarneFatiada meat = item.GetComponent<CarneFatiada>();
         Salsicha sausage = item.GetComponent<Salsicha>();
+        Pastel pastel = item.GetComponent<Pastel>();
 
         if (foodType != TipoComida.Nenhum && !receivedFood &&
-            (burger != null || hotdog != null || meat != null || sausage != null))
+            (burger != null || hotdog != null || meat != null || sausage != null || pastel != null))
         {
             bool correctOrder = false;
 
@@ -579,13 +585,13 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
                 correctOrder = meat.CurrentState == CarneFatiada.State.Cooked;
             else if (foodType == TipoComida.CachorroKQuente && sausage != null)
                 correctOrder = sausage.CurrentState == Salsicha.State.Cooked;
+            else if (foodType == TipoComida.Pastel && pastel != null)
+                correctOrder = pastel.CurrentState == Pastel.State.Fried;
 
             if (correctOrder)
             {
                 receivedFood = true;
-
-                if (quadro != null)
-                    quadro.MarcarComidaEntregue();
+                if (quadro != null) quadro.MarcarComidaEntregue();
             }
             else
             {

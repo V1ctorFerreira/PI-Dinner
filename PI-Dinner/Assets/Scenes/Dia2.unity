@@ -60321,12 +60321,9 @@ MonoBehaviour:
   interactDistance: 2.3
   typingAudio: {fileID: 1882384771}
   exitPoint: {fileID: 1908891355}
-  foodType: 1
-  requiredIngredients:
-  - Carne
-  - Queijo
-  forbiddenIngredients:
-  - Alface
+  foodType: 3
+  requiredIngredients: []
+  forbiddenIngredients: []
   desiredDrink: 1
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}

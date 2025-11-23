@@ -19,13 +19,17 @@ public class Bandeja : MonoBehaviour
         {
             PlaceOnTray(other.gameObject, ItemType.CachorroQuente);
         }
+        else if (other.TryGetComponent<Pastel>(out var m))
+        {
+            PlaceOnTray(other.gameObject, ItemType.Pastel);
+        }
         else if (other.TryGetComponent<Bebidas>(out var b))
         {
             PlaceOnTray(other.gameObject, ItemType.Bebida);
         }
     }
 
-    private enum ItemType { Hamburguer, CachorroQuente, Bebida }
+    private enum ItemType { Hamburguer, CachorroQuente, Bebida,Pastel }
 
     private void PlaceOnTray(GameObject item, ItemType type)
     {
@@ -49,6 +53,10 @@ public class Bandeja : MonoBehaviour
 
                     case ItemType.CachorroQuente:
                         item.transform.localRotation = Quaternion.Euler(0, 90, 0);
+                        break;
+
+                    case ItemType.Pastel:
+                        item.transform.localRotation = Quaternion.Euler(-85.612f, 0, 0);
                         break;
 
                     case ItemType.Bebida:
