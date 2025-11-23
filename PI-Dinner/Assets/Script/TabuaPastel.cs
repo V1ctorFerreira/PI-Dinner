@@ -1,5 +1,4 @@
 using System.Collections;
-using UnityEditor;
 using UnityEngine;
 
 public class TabuaPastel : MonoBehaviour
@@ -38,6 +37,7 @@ public class TabuaPastel : MonoBehaviour
     {
         if (player == null) return;
 
+       
         if (player.IsHoldingItem())
         {
             IPegavel held = other.GetComponent<IPegavel>();
@@ -45,29 +45,20 @@ public class TabuaPastel : MonoBehaviour
                 player.ForceDropItem();
         }
 
+       
         if (!massaColocada && other.CompareTag("Massa"))
         {
             massaColocada = true;
-
-
             Destroy(other.gameObject);
 
-
             if (pastelPreview != null)
-            {
                 Destroy(pastelPreview);
-                pastelPreview = null;
-            }
-
-
-            massaAbertaInst = Instantiate(massaAbertaPrefab, basePoint.position, Quaternion.Euler(massaAbertaRotation));
-            massaAbertaInst.SetActive(true);
-
 
             pastelPreview = new GameObject("PastelPreview");
             pastelPreview.transform.position = basePoint.position;
             pastelPreview.transform.rotation = basePoint.rotation;
 
+            massaAbertaInst = Instantiate(massaAbertaPrefab, basePoint.position, Quaternion.Euler(massaAbertaRotation));
             massaAbertaInst.transform.SetParent(pastelPreview.transform);
             massaAbertaInst.transform.localPosition = Vector3.zero;
             massaAbertaInst.transform.localRotation = Quaternion.Euler(massaAbertaRotation);
@@ -76,23 +67,31 @@ public class TabuaPastel : MonoBehaviour
             return;
         }
 
+        
         if (massaColocada && !carneAdicionada && other.CompareTag("CarneMoida"))
         {
             carneAdicionada = true;
-
             Destroy(other.gameObject);
 
-
             carneInst = Instantiate(carnePrefab, basePoint.position, Quaternion.identity);
-            carneInst.SetActive(true);
-            carneInst.transform.localScale = carneScale;
             carneInst.transform.SetParent(pastelPreview.transform);
-            carneInst.transform.localPosition = Vector3.zero;
+
+           
+            Vector3 offset = new Vector3(0, 0.05f, 0); 
+            carneInst.transform.localPosition = offset;
+
             carneInst.transform.localRotation = Quaternion.identity;
+            carneInst.transform.localScale = carneScale;
+
+           
+            carneInst.SetActive(true);
+
             DesativarFisica(carneInst);
 
             return;
         }
+
+
     }
 
     private void DesativarFisica(GameObject obj)
@@ -113,9 +112,20 @@ public class TabuaPastel : MonoBehaviour
         if (!massaColocada || !carneAdicionada)
             return;
 
-
         GameObject massaFechadaInst = Instantiate(massaFechadaPrefab, basePoint.position, basePoint.rotation);
         massaFechadaInst.SetActive(true);
+
+        
+        massaColocada = false;
+        carneAdicionada = false;
+        massaAbertaInst = null;
+        carneInst = null;
+
+        if (pastelPreview != null)
+        {
+            Destroy(pastelPreview);
+            pastelPreview = null;
+        }
 
         StartCoroutine(FinalizarPastel(massaFechadaInst));
     }
@@ -126,17 +136,5 @@ public class TabuaPastel : MonoBehaviour
 
         if (!massaFechadaInst.TryGetComponent<Pastel>(out var script))
             massaFechadaInst.AddComponent<Pastel>();
-
-
-        if (pastelPreview != null)
-        {
-            Destroy(pastelPreview);
-            pastelPreview = null;
-        }
-
-        massaAbertaInst = null;
-        carneInst = null;
-        massaColocada = false;
-        carneAdicionada = false;
     }
 }
