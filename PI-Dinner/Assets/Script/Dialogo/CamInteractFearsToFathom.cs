@@ -468,36 +468,50 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
     IEnumerator LookAtPlayerHeadRoutine()
     {
-        if (headBone == null) yield break;
+        if (headBone == null)
+            yield break;
 
         Quaternion startRot = headBone.localRotation;
 
+       
+        Vector3 toPlayer = (player.position - transform.position).normalized;
+        float angle = Vector3.Angle(transform.forward, toPlayer);
+
+       
+        bool forcePartial = angle > 80f;
+
+       
         Vector3 worldDir = (player.position - headBone.position).normalized;
         Vector3 localDir = headBone.parent.InverseTransformDirection(worldDir);
 
+        
         localDir.y = Mathf.Clamp(localDir.y, -0.5f, 0.5f);
 
         Quaternion targetRot = Quaternion.LookRotation(localDir, Vector3.up);
 
+        
         if (Vector3.Dot(headBone.forward, transform.forward) < 0)
         {
             targetRot *= Quaternion.Euler(0, 180f, 0);
         }
 
-        if (lookType == HeadLookType.PartialLook)
+       
+        if (lookType == HeadLookType.PartialLook || forcePartial)
         {
-            targetRot = Quaternion.Slerp(startRot, targetRot, 0.5f);
+            targetRot = Quaternion.Slerp(startRot, targetRot, 0.45f); 
         }
 
+       
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime * headTurnSpeed;
-
             headBone.localRotation = Quaternion.Slerp(startRot, targetRot, t);
             yield return null;
         }
     }
+
+
 
     IEnumerator ResetHeadRotationRoutine()
     {
