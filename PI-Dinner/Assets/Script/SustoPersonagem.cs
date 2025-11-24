@@ -2,7 +2,7 @@
 using UnityEngine;
 using TMPro;
 
-public class Susto : MonoBehaviour
+public class SustoPersonagem : MonoBehaviour
 {
     [Header("Jumpscare")]
     [SerializeField] GameObject characterJumpscare;

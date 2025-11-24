@@ -22,7 +22,7 @@ public class Porta : MonoBehaviour, IInteragivel
     [SerializeField] private AudioClip clipPortaFechando;
 
     [Header("Susto")]
-    [SerializeField] private Susto sustoDaPorta;
+    [SerializeField] private SustoPersonagem sustoDaPorta;
     [SerializeField] private bool ativaSustoAoAbrir = false;
 
     private bool isOpen;
