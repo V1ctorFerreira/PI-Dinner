@@ -19618,7 +19618,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Soltar
+  m_text: Drop
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -41873,7 +41873,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Lan\xE7ar"
+  m_text: Throw
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
