@@ -28924,8 +28924,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Porta
   type: 1
-  openRotation: 0
-  closedRotation: -180
+  openRotation: -90
+  closedRotation: 180
   speed: 0.93
   audioSource: {fileID: 953511345}
   freezerSound: {fileID: 8300000, guid: 0c8e935f707fa4442a1df3b1027238ac, type: 3}
