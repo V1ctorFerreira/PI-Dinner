@@ -83,7 +83,7 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
             player.TryPickUp(this);
     }
 
-    public string GetInteractionText() => "Faca";
+    public string GetInteractionText() => "Knife";
 
     public void MarkThrown()
     {

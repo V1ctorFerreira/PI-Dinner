@@ -22,6 +22,6 @@ public class Dinheiro : MonoBehaviour, IInteragivel
 
     public string GetInteractionText()
     {
-        return "Dinheiro";
+        return "Money";
     }
 }

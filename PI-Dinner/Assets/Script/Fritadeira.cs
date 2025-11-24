@@ -158,5 +158,5 @@ public class Fritadeira : MonoBehaviour, IInteragivel
     }
 
     public void Interact() { }
-    public string GetInteractionText() => "Fritadeira";
+    public string GetInteractionText() => "Skillett ";
 }

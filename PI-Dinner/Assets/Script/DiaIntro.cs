@@ -12,7 +12,7 @@ public class DiaIntro : MonoBehaviour
     [Header("Player")]
     [SerializeField] private FirstPersonController player;
     [Header("Feed Config")]
-    [SerializeField] private string textoDia = "DIA 1";
+    [SerializeField] private string textoDia = "DAY 1";
     [SerializeField] private float tempoFadeOut = 1.5f;
     [SerializeField] private float tempoExibicao = 2f;
     [SerializeField] private float velocidadeDigitar = 0.1f;

@@ -65,6 +65,6 @@ public class Lixeira : MonoBehaviour, IInteragivel
 
     public string GetInteractionText()
     {
-        return "Lixeira";
+        return "Trash can";
     }
 }

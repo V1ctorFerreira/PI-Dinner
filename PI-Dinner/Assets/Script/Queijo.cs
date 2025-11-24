@@ -46,7 +46,7 @@ public class Queijo : MonoBehaviour, IInteragivel, IPegavel
 
     public string GetInteractionText()
     {
-        return "Queijo Embalado";
+        return "Packaged cheese";
     }
 
     private void OnCollisionEnter(Collision collision)

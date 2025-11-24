@@ -48,7 +48,7 @@ public class SalsichaPacote : MonoBehaviour, IPegavel, IInteragivel
             player.TryPickUp(this);
     }
 
-    public string GetInteractionText() => "Salsicha Embalada";
+    public string GetInteractionText() => "Packed sausage";
 
     private void OnCollisionEnter(Collision collision)
     {

@@ -36,7 +36,7 @@ public class Alface : MonoBehaviour, IPegavel, IInteragivel
 
     public string GetInteractionText()
     {
-        return "Alface";
+        return "Lettuce";
     }
 
     private void OnCollisionEnter(Collision collision)

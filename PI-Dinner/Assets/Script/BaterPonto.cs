@@ -5,7 +5,7 @@ using System.Collections;
 public class BaterPonto : MonoBehaviour, IInteragivel
 {
     [Header("Configurações de Cena")]
-    [SerializeField] private string nomeCena = "Dia2";
+    [SerializeField] private string nomeCena = "DAY 2";
 
     [Header("Fade e Som")]
     [SerializeField] private CanvasGroup fadeCanvas; 
@@ -69,7 +69,7 @@ public class BaterPonto : MonoBehaviour, IInteragivel
 
     public string GetInteractionText()
     {
-        return podeEntrar ? "Bater Ponto" : "Relógio Ponto";
+        return podeEntrar ? "Clock in" : "Clock Point ";
     }
 
     public void EnableCarInteraction()

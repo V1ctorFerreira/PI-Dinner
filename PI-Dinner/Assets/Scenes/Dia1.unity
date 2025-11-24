@@ -193,14 +193,16 @@ MonoBehaviour:
   player4: {fileID: 726912540}
   textDisplay: {fileID: 1080389236}
   firstDialogue:
-  - "...Al\xF4?Voc\xEA chegou cedo.Hoje come\xE7a seu novo trabalho.O quiosque \xE9
-    simples:Atende, prepara, entrega e pegue o dinheiro que eles deixarem em cima
-    do balc\xE3o."
-  - "O quadro de preparos t\xE1 ta frente da tab\xFAa e quadro de como fazer esta
-    perto da bancada.Faz tudo direito, sem pressa."
-  - "E...n\xE3o precisa se preocupar com o que falam por a\xED.\nTodo mundo merece
-    uma segunda chance, n\xE3o \xE9?"
-  - "Quando atender todo mundo,Pode ir pra casa.\nBom servi\xE7o."
+  - "\u2026Hello? You arrived early. Today starts your new work. Here, the things
+    work simple: Call, do food, send to the client and take the money that they place
+    on the counter."
+  - The delivery board is on the left side of the radio and the tutorial board is
+    close to the trash. Do everything in your time, without hurry.
+  - "And\u2026there\u2019s no need to worry about what people say around, everyone
+    deserves a second chance, doesn\u2019t they?"
+  - 'When you complete all the orderers, you are free to go.
+
+    Good Job.'
   secondDialogue:
   - ...
   typingSpeed: 0.0642
@@ -3376,8 +3378,8 @@ MonoBehaviour:
   npcManager: {fileID: 371510632}
   baterPonto: {fileID: 1386265176}
   playerDialogueText: {fileID: 366065895}
-  finalMessage: Atendi todos. Agora chegou a hora de descansar.Vou bater o ponto 
-    e ir descansar.
+  finalMessage: "Ok, I already served everyone, now it\u2019s time to rest. I gonna
+    take my car outside and go to sleep."
   typingSpeed: 0.0873
   typingAudio: {fileID: 151219166}
   delayBeforePlayerSpeaks: 3.8
@@ -15966,7 +15968,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Soltar
+  m_text: Drop
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -17205,20 +17207,17 @@ MonoBehaviour:
   headTurnSpeed: 3.1
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "Oi,tudo bem?Eu estou morrendo de fome, uma amiga minha me  falou que aqui tem
-    um \xF3timo lanche aqui"
-  - "Ent\xE3o j\xE1 que hoje \xE9 meu dia de comer besteira vim provar se a comida
-    \xE9 realmente boa."
-  - Queria um cachorro-quente com um refri para acompanhar
+  - "Hi, how are you? I\u2019m starving right now, and a friend tell me that here
+    you do a very good food."
+  - So since today is junk food day, I came here to taste.
+  - I wanted a hot dog with a soda to go with it.
   secondDialogue:
-  - estou ansiosa para provar,vai demorar muito?
+  - "I\u2019m a little anxious, Is it gonna take long?"
   afterOrderDialogue:
-  - Nossa, parece ser  delecioso.Agora estou entendo por que minha amiga me recomendou
-    aqui.
-  - "O clima aqui \xE9  calmo.Gostei disso. Faz bem fugir um pouco da correria de
-    vez em quando."
+  - Wow, this seems delicious! Now I understand why my friend recommend this place
+  - "The weather is calm, I like it! It\u2019s good to get out from the routine sometimes"
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - This is not what I ordered!
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -25863,25 +25862,25 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - Boa noite, rapaz.Sou o Tonho.Tava dando uma caminhada pra esticar as pernas e
-    ouvi dois jovens comentando desse lanche aqui.
-  - "Como hoje caiu o pagamento da aposentadoria e o est\xF4mago j\xE1 tava reclamando,
-    resolvi parar pra experimentar."
-  - "Hehe\u2026 esse ponto aqui sempre me chama aten\xE7\xE3o, sabia?\xC0s vezes,
-    quando passo mais tarde,vejo umas luzes estranhas l\xE1 pro fundo da mata."
-  - "O povo diz que \xE9 s\xF3 fogo de algum ca\xE7ador, mas eu, que sou velho de
-    ro\xE7a, sei que tem coisa que \xE9 melhor n\xE3o cutucar.Mais enfim, queria
-    um Hamb\xFArguer sem alface e uma cerveja para fechar o dias."
+  - "Good evening, kid. Name\u2019s Tonho. I was out for a walk to stretch my legs
+    and overheard a couple of folks talking about this food stand."
+  - "Since I just got my pension money today and my stomach\u2019s been growling,
+    I figured I\u2019d stop by and give it a try."
+  - "You know\u2026 this spot\u2019s always caught my attention. Sometimes, when
+    I pass by late at night, I see some strange lights coming from deep in the woods."
+  - "People say it\u2019s just a hunter\u2019s fire, but me \u2014 an old countryside
+    man \u2014 I know better than to mess with what I don\u2019t understand. Anyway,
+    I\u2019ll have a burger without lettuce and a cold beer to end the day."
   secondDialogue:
-  - "Jovem se voc\xEA pudesse acelerar pois quero chegar em casa antes que meu programa
-    come\xE7asse"
+  - "Hey, son, if you could hurry it up a bit, I\u2019d like to get home before my
+    TV show starts."
   afterOrderDialogue:
-  - "Voc\xEA tem talento, jovem.Faz tempo que n\xE3o vejo um lanche algo t\xE3o bem-feito
-    assim."
-  - "Continue firme,s\xF3 n\xE3o fique por aqui at\xE9 muito tarde\u2026 esse tipo
-    de luz que brilha na mata nunca anuncia coisa boa.Boa noite, rapaz."
+  - "You\u2019ve got talent, kid. It\u2019s been a long time since I\u2019ve had
+    a burger this good."
+  - "Keep it up \u2014 just don\u2019t hang around here too late\u2026 those lights
+    in the woods never mean anything good. Good night, son."
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - This is not what I ordered!
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -26255,17 +26254,18 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "Fala a\xED, meu patr\xE3o! Tudo certo?Acabei de sair da academia e t\xF4 morrendo
-    de fome, se eu n\xE3o comer agora, vou cair duro no ch\xE3o."
-  - "S\xF3 espero que meu nutricionista nunca descubra que eu apareci por aqui,ele
-    me mata se souber."
-  - "Queria um hab\xFArguer completo com uma \xE1gua para para n\xE3o sair da dieta."
+  - "Hey, boss! All good? I just got out of the gym and I\u2019m starving \u2014
+    if I don\u2019t eat right now, I\u2019m gonna pass out on the floor."
+  - "Man, I really hope my nutritionist never finds out I came here. He\u2019d kill
+    me if he knew."
+  - "I\u2019ll take a full burger combo with water, gotta pretend I\u2019m still
+    on my diet."
   secondDialogue:
-  - "S\xF3 tenta n\xE3o demorar muito, t\xF4 quase desmaiando de fome."
+  - "Just don\u2019t take too long, dude. I\u2019m about to faint from hunger."
   afterOrderDialogue:
-  - "A\xED sim!Valeu mesmo, precisava disso."
+  - "That\u2019s what I\u2019m talkin\u2019 about! Thanks, man, I really needed this."
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - "Yo, that\u2019s not what I ordered!"
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -29428,7 +29428,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DIA 1
+  m_text: DAY 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -30013,19 +30013,19 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - Hi, good night! I was on my way to college and realized I totally forgot to have
+    dinner, can you believe it?
+  - "Everyone keeps talking about this place, so I thought I\u2019d stop by real
+    quick to grab a bite before class."
+  - "But, I don\u2019t know\u2026 the walk here felt kinda weird today."
+  - "Maybe it\u2019s just in my head. Anyway, I\u2019ll take a cheeseburger, no cheese,
+    and just water."
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - Could you hurry up a bit? Class is about to start soon
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - "Thanks, man! Studying on an empty stomach just doesn\u2019t work.\r\n"
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - This is not what I ordered!
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -35610,7 +35610,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Lan\xE7ar"
+  m_text: Throw
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -45713,10 +45713,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Carne
-
-
-'
+  m_text: Meat
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -56056,20 +56053,22 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "Boa noite, rapaz.Depois que me aposentei, minha rotina ficou meio vazia\u2026
-    ent\xE3o tenho o costume de dar uma sa\xEDda no fim da tarde para n\xE3o ficar
-    preso em casa."
-  - "Um vizinho comentou que o lanche daqui \xE9 bom, ent\xE3o resolvi passar pra
-    conhecer."
-  - "Hoje o clima t\xE1 meio diferente, n\xE3o sei se reparou.T\xE1 tudo quieto demais."
-  - "Coisa da cabe\xE7a, talvez.A idade faz a gente ver o que n\xE3o existe."
-  - Me faz um cachorro-quente e para beber uma cerveja,por favor.
+  - "Good night, boy. Since I retired, my routine turns out a little hollow\u2026so
+    I do littles walks in the evening to get out of my house sometimes"
+  - A neighbor had told me that the food here is very good, so I decided to stop
+    by and meet this stand
+  - "Today the weather is different, I don\u2019t know if you see this, but, it\u2019s
+    too quietly here"
+  - "Maybe it\u2019s just in my head. Age catch ups with you"
+  - May I have a hot dog, and for drink a beer, please.
   secondDialogue:
-  - Estou ansioso para provar o seu lanche
+  - "I\u2019m anxious to taste my food"
   afterOrderDialogue:
-  - "Obrigado, rapaz.Fica tranquilo, \xE0s vezes o sil\xEAncio at\xE9 que bom."
+  - Thank you, boy! Stay calm, sometimes the silence is good
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - '
+
+    This is not what I ordered!'
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -56677,18 +56676,22 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "Eai beleza?Cara,passei horas estudando para uma prova muito importante e minha
-    cabe\xE7a j\xE1 t\xE1 pedindo socorro. "
-  - "Um amigo falou que o lanche daqui ressuscita qualquer um,ent\xE3o vim ver se
-    ajuda. T\xF4 precisando de um g\xE1s."
-  - "Ent\xE3o, eu queria um hamb\xFArguer com carne e queijo, sem alface,odeio salada 
-    ela estraga o hamb\xFArguer. E um refrigerante para dar uma refrescada."
+  - 'Hey, what ''s up? Man, I''ve passed hours just studying for an important test
+    and my head is gonna explode.
+
+'
+  - One friend told me that your food can revive anyone, so I came to see if it could
+    help.
+  - 'So, may I have a cheese and meat burger?, without lettuce, I hate salad, ruins
+    the food. And a soda to refresh.
+
+'
   secondDialogue:
-  - "Voc\xEA n\xE3o demora muito para preparar o lanche n\xE9?"
+  - "Aren\u2019t you too slow to do my food, right?\r\n"
   afterOrderDialogue:
-  - "Valeu amigo,agora \xE9 comer e voltar aos estudos."
+  - "Thank\u2019s man, now i can relax a bit before come back to study\r\n"
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - This is not what I ordered!
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -57723,22 +57726,22 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "Fala a\xED, garoto.Vim buscar meu filho numa festinha de um amigo dele, e no
-    caminho ele ficou implorando pra parar aqui."
-  - "Disse que todos os colegas j\xE1 comeram nesse quiosque e que eu tava perdendo
-    tempo  por nunca ter vindo."
-  - "Ent\xE3o resolvi atender o pedido dele vai que ajuda ele a  sossegar um pouco,
-    n\xE9?"
-  - "Sabe que outro dia ouvi algu\xE9m comentando que esse seu quiosque s foi montado
-    onde antes tinha um monte de \xE1rvores?"
-  - Bom, me faz um cachorro-quente e um refrigerante, por favor.
+  - "Hey there, man. I came to pick up my kid from a friend\u2019s birthday party,
+    and on the way here he kept begging me to stop by this place."
+  - "He said all his friends have already eaten here and that I\u2019ve been missing
+    out big time for never coming."
+  - "So, I figured I\u2019d give in to his request \u2014 might help him calm down
+    a bit, huh?"
+  - You know, the other day I heard someone saying this stand was built where there
+    used to be a bunch of trees. Is that true?
+  - "Anyway, I\u2019ll take one hot dog and a soda, please."
   secondDialogue:
-  - "Crian\xE7a n\xE3o consegue ficar tanto tempo esperando no carro, ent\xE3o v\xEA
-    se consegue adiantar pra mim, beleza?"
+  - "Kids can\u2019t wait that long in the car, so could you speed it up a little
+    for me, alright?"
   afterOrderDialogue:
-  - Vlw ai!
+  - Thanks!
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - This is not what I ordered!
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -60776,23 +60779,25 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "Boa noite.Acabei de sair da delegacia, plant\xE3o puxado hoje."
-  - "Alguns colegas comentaram que o lanche daqui \xE9 excelente, e resolvi conferir.T\xF4
-    precisando relaxar um pouco a noite foi cheia"
-  - "A gente teve um caso estranho um fogo em \xE1rea de mata, mas sem foco aparente.O
-    pessoal diz que viu uma luz se movendo, como se fosse viva."
-  - "E, por curioso  parece que aconteceu perto de onde um certo corte ilegal rolava
-    h\xE1 uns anos.Deve ser coincid\xEAncia, n\xE9?"
-  - "Enfim, me faz um hamb\xFArguer completo com uma \xE1gua, por favor.\n"
+  - 'Good night, I just left from the police station, a lot of tension today
+
+'
+  - Some friends have said that the food here is excellent, so I came here to check
+    it out. I really need to relax, this night was horrible
+  - We have a strange case, a fire in the forest area, but without a focus. the people
+    said that they have seen a moving light, like it was alive.
+  - And, what is more curious, it seems like it appeared really close to an old illegal
+    point that closed years ago. It must be a coincidence, right?
+  - Anyways, may I have a complete burger with water, please?
   secondDialogue:
-  - "voc\xEA tem uma m\xE9dia de quanto tempo vai demorar para sair o lanche?"
+  - Is it getting ready?, I wanna go home more quickly today.
   afterOrderDialogue:
-  - "Hm... t\xE1 \xF3timo, realmente muito bom.Voc\xEA manda bem fazendo esses lanches,
-    hein?"
-  - "Melhor usar esse talento pra cozinha do que pra machado, n\xE3o acha?"
-  - "Brincadeira, claro.Mas \xE9 bom ver gente tentando mudar... antes que seja tarde."
+  - "Hm\u2026 it\u2019s really great, you nailed it!"
+  - "\r\nIt\u2019s better to use this talent in the kitchen than in the axe, right?"
+  - "Just kidding, of course. But it's really good to see some people trying to be
+    better\u2026before it's late."
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - This is not what I ordered!
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -62666,7 +62671,7 @@ MonoBehaviour:
   sonsQueDevemPausar:
   - {fileID: 286543754}
   player: {fileID: 726912540}
-  textoDia: DIA 1
+  textoDia: 'DAY 1 '
   tempoFadeOut: 1.43
   tempoExibicao: 1.67
   velocidadeDigitar: 0.66

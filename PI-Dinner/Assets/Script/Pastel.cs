@@ -115,11 +115,11 @@ public class Pastel : MonoBehaviour, IPegavel, IInteragivel
     public string GetInteractionText()
     {
         if (CurrentState == State.Raw)
-            return "Pastel Cru";
+            return "Raw pastel";
         if (CurrentState == State.Fried)
-            return "Pastel Frito";
+            return "Fried pastel";
         if (CurrentState == State.Burned)
-            return "Pastel Queimado";
+            return "Burnt pastel";
 
         return "Pastel";
     }

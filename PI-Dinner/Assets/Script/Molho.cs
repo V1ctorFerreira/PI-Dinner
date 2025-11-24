@@ -64,7 +64,7 @@ public class Molho : MonoBehaviour,IInteragivel,IPegavel
         switch (type)
         {
             case SauceType.Ketchup: return "Ketchup";
-            case SauceType.Mostarda: return "Mostarda";
+            case SauceType.Mostarda: return "Mustard";
             default: return "Sauce";
         }
     }

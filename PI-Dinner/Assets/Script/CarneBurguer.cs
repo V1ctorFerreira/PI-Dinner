@@ -46,7 +46,7 @@ public class CarneBurguer : MonoBehaviour, IPegavel, IInteragivel
             player.TryPickUp(this);
     }
 
-    public string GetInteractionText() => "Carne Embalada";
+    public string GetInteractionText() => "Packed meat ";
 
     private void OnCollisionEnter(Collision collision)
     {

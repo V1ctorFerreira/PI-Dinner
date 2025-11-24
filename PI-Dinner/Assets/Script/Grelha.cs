@@ -272,5 +272,5 @@ public class Grelha : MonoBehaviour, IInteragivel
     }
 
     public void Interact() { }
-    public string GetInteractionText() => "Grelha";
+    public string GetInteractionText() => "Grill";
 }

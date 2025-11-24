@@ -79,9 +79,9 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
     {
         switch (type)
         {
-            case TypeDrink.Refrigerante: return "Refrigerante";
-            case TypeDrink.Água: return "Água";
-            case TypeDrink.Cerveja: return "Cerveja";
+            case TypeDrink.Refrigerante: return "Soda";
+            case TypeDrink.Água: return "Water";
+            case TypeDrink.Cerveja: return "Beer";
             case TypeDrink.Puro_Coco: return " Puro Coco";
             default: return "Bebida";
         }

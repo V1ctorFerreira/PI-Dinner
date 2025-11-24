@@ -56,7 +56,7 @@ public class Tabua : MonoBehaviour
 
         if (other.TryGetComponent<Pao>(out var bread))
         {
-            if (ingredients.Exists(i => i.CompareTag("Pao"))) return;
+            if (ingredients.Exists(i => i.CompareTag("Bread"))) return;
             if (bread.GetTipo() == Pao.BreadType.HotDog)
             {
                 canAdd = true;
@@ -72,23 +72,23 @@ public class Tabua : MonoBehaviour
         }
         else
         {
-            if (!ingredients.Exists(i => i.CompareTag("Pao"))) return;
-            if (other.CompareTag("Carne") && meatCount < maxMeat)
+            if (!ingredients.Exists(i => i.CompareTag("Bread"))) return;
+            if (other.CompareTag("Meat") && meatCount < maxMeat)
             {
                 canAdd = true;
                 rotation = carneRotation;
             }
-            else if (other.CompareTag("Queijo") && cheeseCount < maxCheese)
+            else if (other.CompareTag("Cheese") && cheeseCount < maxCheese)
             {
                 canAdd = true;
                 rotation = queijoRotation;
             }
-            else if (other.CompareTag("Alface") && lettuceCount < maxLettuce)
+            else if (other.CompareTag("Lettuce") && lettuceCount < maxLettuce)
             {
                 canAdd = true;
                 rotation = alfaceRotation;
             }
-            else if (other.CompareTag("Salsicha"))
+            else if (other.CompareTag("Sausage"))
             {
                 canAdd = true;
                 rotation = salsichaRotation;
@@ -99,11 +99,11 @@ public class Tabua : MonoBehaviour
 
         AddIngredient(other.gameObject, rotation);
 
-        if (other.CompareTag("Carne")) meatCount++;
-        else if (other.CompareTag("Queijo")) cheeseCount++;
-        else if (other.CompareTag("Alface")) lettuceCount++;
+        if (other.CompareTag("Meat")) meatCount++;
+        else if (other.CompareTag("Chesse")) cheeseCount++;
+        else if (other.CompareTag("Lettuce")) lettuceCount++;
 
-        if (buildingHotDog && ingredients.Exists(i => i.CompareTag("Pao")) && ingredients.Exists(i => i.CompareTag("Salsicha")))
+        if (buildingHotDog && ingredients.Exists(i => i.CompareTag("Bread")) && ingredients.Exists(i => i.CompareTag("Sausage")))
             CompleteHotDog();
         else if (!buildingHotDog)
             TryCompleteHamburguer();
@@ -113,7 +113,7 @@ public class Tabua : MonoBehaviour
     {
         if (hamburguerPreview == null)
         {
-            hamburguerPreview = new GameObject("MontagemHambúrguer");
+            hamburguerPreview = new GameObject("burger assembly");
             hamburguerPreview.transform.position = basePoint.position;
         }
 
@@ -134,8 +134,8 @@ public class Tabua : MonoBehaviour
 
     private void SetupHamburguerBread(Pao bread)
     {
-        topBread = bread.transform.Find("Topo");
-        bottomBread = bread.transform.Find("Base");
+        topBread = bread.transform.Find("Top bun");
+        bottomBread = bread.transform.Find("Bottom bun");
 
         if (topBread == null || bottomBread == null) return;
 
@@ -174,7 +174,7 @@ public class Tabua : MonoBehaviour
     private void TryCompleteHamburguer()
     {
         bool temPao = ingredients.Exists(i => i.GetComponent<Pao>() != null && i.GetComponent<Pao>().GetTipo() == Pao.BreadType.Hamburguer);
-        bool temIngrediente = ingredients.Exists(i => !i.CompareTag("Pao"));
+        bool temIngrediente = ingredients.Exists(i => !i.CompareTag("Bread"));
 
         if (temPao && temIngrediente && !isBreadOpen)
             StartCoroutine(FinishAfterDelay(0.5f));
@@ -191,7 +191,7 @@ public class Tabua : MonoBehaviour
         ingredients.RemoveAll(i => i == null);
         if (ingredients.Count == 0) return;
 
-        GameObject hamburguer = new GameObject("HambúrguerPronto");
+        GameObject hamburguer = new GameObject("Ready burger");
         hamburguer.layer = LayerMask.NameToLayer("HeldItem");
         hamburguer.transform.position = basePoint.position;
         hamburguer.transform.rotation = Quaternion.identity;
@@ -253,7 +253,7 @@ public class Tabua : MonoBehaviour
         ingredients.RemoveAll(i => i == null);
         if (ingredients.Count == 0) return;
 
-        GameObject hotdog = new GameObject("HotDogPronto");
+        GameObject hotdog = new GameObject("Ready hotDog");
         hotdog.layer = LayerMask.NameToLayer("HeldItem");
         hotdog.transform.position = ingredients[0].transform.position;
         hotdog.transform.rotation = Quaternion.identity;

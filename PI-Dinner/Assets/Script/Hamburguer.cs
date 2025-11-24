@@ -32,5 +32,5 @@ public class Hamburguer : MonoBehaviour, IInteragivel, IPegavel
             player.TryPickUp(this);
     }
 
-    public string GetInteractionText() => "Hambúrguer";
+    public string GetInteractionText() => "Burguer";
 }

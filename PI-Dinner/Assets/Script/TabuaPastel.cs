@@ -44,7 +44,7 @@ public class TabuaPastel : MonoBehaviour
                 player.ForceDropItem();
         }
 
-        if (!doughPlaced && other.CompareTag("Massa"))
+        if (!doughPlaced && other.CompareTag("Pastry dough"))
         {
             doughPlaced = true;
             Destroy(other.gameObject);
@@ -65,7 +65,7 @@ public class TabuaPastel : MonoBehaviour
             return;
         }
 
-        if (doughPlaced && !meatAdded && other.CompareTag("CarneMoida"))
+        if (doughPlaced && !meatAdded && other.CompareTag("Minced meat"))
         {
             meatAdded = true;
             Destroy(other.gameObject);

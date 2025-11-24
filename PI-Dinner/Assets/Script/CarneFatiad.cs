@@ -172,11 +172,11 @@ public class CarneFatiada : MonoBehaviour, IPegavel, IInteragivel
     {
         return CurrentState switch
         {
-            State.Raw => "Carne Crua",
-            State.Cooked => "Carne Grelhada",
-            State.Burned => "Carne Queimada",
-            State.Spoiled => "Carne Estragada",
-            _ => "Carne"
+            State.Raw => "Raw meat ",
+            State.Cooked => "Grilled meat",
+            State.Burned => "Burned meat",
+            State.Spoiled => "Spoiled meat ",
+            _ => "Meat"
         };
     }
 }

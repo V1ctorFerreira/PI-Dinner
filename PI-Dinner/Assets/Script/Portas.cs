@@ -61,7 +61,7 @@ public class Porta : MonoBehaviour, IInteragivel
 
     public string GetInteractionText()
     {
-        return isOpen ? "Fechar" : "Abrir";
+        return isOpen ? "Close" : "Open";
     }
 
     [ContextMenu("Open door")]

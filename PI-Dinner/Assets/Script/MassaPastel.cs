@@ -46,6 +46,6 @@ public class MassaPastel : MonoBehaviour,IPegavel,IInteragivel
 
     public string GetInteractionText()
     {
-        return "Massa";
+        return "Pastel dough";
     }
 }

@@ -31,12 +31,12 @@ public class SacoLixo : MonoBehaviour, IPegavel, IInteragivel
             player.TryPickUp(this);
     }
 
-    public string GetInteractionText() => "Saco Lixo";
+    public string GetInteractionText() => "trash bag";
 
     private void OnCollisionEnter(Collision collision)
     {
        
-        if (collision.gameObject.CompareTag("Lixeira"))
+        if (collision.gameObject.CompareTag("Trash can"))
         {
           
             if (IsHeld && player != null)

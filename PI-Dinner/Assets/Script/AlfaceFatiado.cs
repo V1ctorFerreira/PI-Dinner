@@ -46,6 +46,6 @@ public class AlfaceFatiado : MonoBehaviour, IPegavel, IInteragivel
 
     public string GetInteractionText()
     {
-        return "Fatia Alface";
+        return "Slice Lettuce";
     }
 }

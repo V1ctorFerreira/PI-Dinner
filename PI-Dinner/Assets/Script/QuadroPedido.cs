@@ -59,6 +59,6 @@ public class QuadroPedido : MonoBehaviour,IInteragivel
 
     public string GetInteractionText()
     {
-        return "Quadro Pedido";
+        return "Order board";
     }
 }

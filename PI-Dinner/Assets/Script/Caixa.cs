@@ -24,7 +24,7 @@ public class Caixa : MonoBehaviour, IInteragivel
     public string GetInteractionText()
     {
         if (item == null)
-            return "Nada para pegar";
+            return "Nothing to get";
 
         return  item.name;
     }

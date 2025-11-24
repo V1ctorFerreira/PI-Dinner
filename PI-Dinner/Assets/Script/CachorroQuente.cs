@@ -32,5 +32,5 @@ public class CachorroQuente : MonoBehaviour,IInteragivel,IPegavel
             player.TryPickUp(this);
     }
 
-    public string GetInteractionText() => "Cachorro-Quente";
+    public string GetInteractionText() => "Hot dog";
 }

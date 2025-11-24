@@ -121,11 +121,11 @@ public class Salsicha : MonoBehaviour, IPegavel, IInteragivel
     {
         return CurrentState switch
         {
-            State.Raw => "Salsicha Crua",
-            State.Cooked => "Salsicha Grelhada",
-            State.Burned => "Salsicha Queimada",
-            State.Spoiled => "Salsicha Estragada",
-            _ => "Salsicha"
+            State.Raw => "Raw sausage",
+            State.Cooked => "Grilled sausage ",
+            State.Burned => "Burned sausage ",
+            State.Spoiled => "Spoiled sausage",
+            _ => "Sausage "
         };
     }
 

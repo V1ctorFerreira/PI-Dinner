@@ -85,7 +85,7 @@ public class Telefone : MonoBehaviour, IInteragivel
 
     public string GetInteractionText()
     {
-        return hasAnswered ? "Telefone" : "Atender";
+        return hasAnswered ? "Telephone" : "Answer ";
     }
 
     private IEnumerator AnswerPhone()

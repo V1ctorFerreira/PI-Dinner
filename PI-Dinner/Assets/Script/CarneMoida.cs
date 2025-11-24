@@ -46,7 +46,7 @@ public class CarneMoida : MonoBehaviour,IInteragivel,IPegavel
 
     public string GetInteractionText()
     {
-        return "Carne Moida";
+        return "Minced meat";
     }
 }
 

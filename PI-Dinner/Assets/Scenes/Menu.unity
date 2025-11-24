@@ -266,7 +266,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Presione Qualquer bot\xE3o para come\xE7ar..."
+  m_text: Press any button to start...
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -510,7 +510,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: NOVo JOgo
+  m_text: 'New Game '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c53c3c4f05c0dfe4fb86af25f83a2abe, type: 2}
   m_sharedMaterial: {fileID: 8424034694052685506, guid: c53c3c4f05c0dfe4fb86af25f83a2abe, type: 2}
@@ -1159,7 +1159,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &917354701
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2175,7 +2175,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SAiR
+  m_text: Quit
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c53c3c4f05c0dfe4fb86af25f83a2abe, type: 2}
   m_sharedMaterial: {fileID: 8424034694052685506, guid: c53c3c4f05c0dfe4fb86af25f83a2abe, type: 2}

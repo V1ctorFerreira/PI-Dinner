@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private BaterPonto baterPonto;
    [Header("Fala do Player)")]
     [SerializeField] private TextMeshProUGUI playerDialogueText;
-    [SerializeField][TextArea] private string finalMessage = "Terminei todos os pedidos.";
+    [SerializeField][TextArea] private string finalMessage = "I completed all the orders.";
     [SerializeField] private float typingSpeed = 0.05f;
     [SerializeField] private AudioSource typingAudio;
     [Header("Tempo para o Player falar")]

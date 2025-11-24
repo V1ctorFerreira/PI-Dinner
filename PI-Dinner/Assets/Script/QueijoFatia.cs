@@ -46,6 +46,6 @@ public class QueijoFatia : MonoBehaviour,IInteragivel,IPegavel
 
     public string GetInteractionText()
     {
-        return "Fatia Queijo";
+        return "Slice cheese";
     }
 }
