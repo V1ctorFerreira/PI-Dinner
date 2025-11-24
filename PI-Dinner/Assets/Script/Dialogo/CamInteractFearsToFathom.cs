@@ -406,6 +406,9 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
     IEnumerator DialogueAfterOrder()
     {
+        anim.SetBool("isEating", false);
+        anim.SetTrigger("Sit");
+
         yield return DialogueRoutine(afterOrderDialogue);
         leaving = true;
         anim.SetBool("isWalking", true);
