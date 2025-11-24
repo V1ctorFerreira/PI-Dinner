@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
 {
-    public enum TypeDrink {Nada, Refrigerante, Água, Cerveja, Puro_Coco}
+    public enum TypeDrink {Nada, Soda, Water, Beer, Puro_Coco}
 
     [Header("Bebida")]
     [SerializeField] private TypeDrink type;
@@ -43,17 +43,17 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
 
         switch (type)
         {
-            case TypeDrink.Água:
+            case TypeDrink.Water:
 
                 transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
                 break;
 
-            case TypeDrink.Cerveja:
+            case TypeDrink.Beer:
 
                 transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
                 break;
 
-            case TypeDrink.Refrigerante:
+            case TypeDrink.Soda:
 
                 transform.rotation = Quaternion.Euler(-89.98f, 0f, 0f);
                 break;
@@ -79,9 +79,9 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
     {
         switch (type)
         {
-            case TypeDrink.Refrigerante: return "Soda";
-            case TypeDrink.Água: return "Water";
-            case TypeDrink.Cerveja: return "Beer";
+            case TypeDrink.Soda: return "Soda";
+            case TypeDrink.Water: return "Water";
+            case TypeDrink.Beer: return "Beer";
             case TypeDrink.Puro_Coco: return " Puro Coco";
             default: return "Bebida";
         }
@@ -93,7 +93,7 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
         {
             PlaySound();
 
-            if (type == TypeDrink.Cerveja)
+            if (type == TypeDrink.Beer)
             {
                 Broken();
             }
@@ -106,9 +106,9 @@ public class Bebidas : MonoBehaviour, IPegavel, IInteragivel
 
         switch (type)
         {
-            case TypeDrink.Refrigerante: clip = somRefrigerante; break;
-            case TypeDrink.Água: clip = somAgua; break;
-            case TypeDrink.Cerveja: clip = somCerveja; break;
+            case TypeDrink.Soda: clip = somRefrigerante; break;
+            case TypeDrink.Water: clip = somAgua; break;
+            case TypeDrink.Beer: clip = somCerveja; break;
             case TypeDrink.Puro_Coco: clip = somCoco; break;
         }
 

@@ -16,8 +16,8 @@ GameObject:
   - component: {fileID: 7707107185800723809}
   - component: {fileID: 3067561414022118813}
   m_Layer: 6
-  m_Name: CarneCrua
-  m_TagString: Carne
+  m_Name: Meat
+  m_TagString: Meat
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

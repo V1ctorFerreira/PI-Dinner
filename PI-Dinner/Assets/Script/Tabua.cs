@@ -100,7 +100,7 @@ public class Tabua : MonoBehaviour
         AddIngredient(other.gameObject, rotation);
 
         if (other.CompareTag("Meat")) meatCount++;
-        else if (other.CompareTag("Chesse")) cheeseCount++;
+        else if (other.CompareTag("Cheese")) cheeseCount++;
         else if (other.CompareTag("Lettuce")) lettuceCount++;
 
         if (buildingHotDog && ingredients.Exists(i => i.CompareTag("Bread")) && ingredients.Exists(i => i.CompareTag("Sausage")))
@@ -134,8 +134,8 @@ public class Tabua : MonoBehaviour
 
     private void SetupHamburguerBread(Pao bread)
     {
-        topBread = bread.transform.Find("Top bun");
-        bottomBread = bread.transform.Find("Bottom bun");
+        topBread = bread.transform.Find("Topo");
+        bottomBread = bread.transform.Find("Base");
 
         if (topBread == null || bottomBread == null) return;
 

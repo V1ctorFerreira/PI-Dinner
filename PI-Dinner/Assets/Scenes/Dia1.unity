@@ -1736,7 +1736,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     - target: {fileID: 4083501151425157549, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3414,7 +3414,7 @@ GameObject:
   - component: {fileID: 154393222}
   - component: {fileID: 154393221}
   m_Layer: 6
-  m_Name: CarneEmbalada
+  m_Name: Packed meat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3601,7 +3601,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 156658898}
   m_LocalRotation: {x: -0, y: 0.7071071, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 0, y: 0, z: -0.756}
+  m_LocalPosition: {x: 0, y: 0, z: -0.75}
   m_LocalScale: {x: 0.07692305, y: 0.076923065, z: 0.07692305}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3632,7 +3632,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\xC1gua"
+  m_text: Water
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -3697,7 +3697,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -0.015175819, y: 0, z: 19.594173, w: 4.854934}
+  m_margin: {x: -0.015175819, y: 0, z: 19.456717, w: 4.854934}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -4704,7 +4704,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: aedf3ec17c0329d4e86ed5f4d35d6516, type: 3}
       propertyPath: m_Name
-      value: Cerveja
+      value: Beer
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: aedf3ec17c0329d4e86ed5f4d35d6516, type: 3}
       propertyPath: m_Layer
@@ -7162,7 +7162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4785a14c262922b4ab51345ffc3f857b, type: 3}
       propertyPath: m_Name
-      value: Refrigerante
+      value: Soda
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4785a14c262922b4ab51345ffc3f857b, type: 3}
       propertyPath: m_Layer
@@ -7391,7 +7391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c6ac7bea38aa777429a0750a1f524265, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7924,7 +7924,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_Name
-      value: "P\xE3oHamburguer"
+      value: Burger bun
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_Layer
@@ -7932,7 +7932,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     - target: {fileID: 4083501151425157549, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10509,7 +10509,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     - target: {fileID: 4083501151425157549, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11241,7 +11241,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 399926934}
   m_LocalRotation: {x: -0, y: 0.7071071, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 0, y: 0, z: -0.756}
+  m_LocalPosition: {x: 0, y: 0, z: -0.763}
   m_LocalScale: {x: 0.07692305, y: 0.076923065, z: 0.07692305}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11272,7 +11272,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Cerveja
+  m_text: Beer
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -11299,8 +11299,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 1.9
-  m_fontSizeBase: 1.9
+  m_fontSize: 1.81
+  m_fontSizeBase: 1.81
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -12136,8 +12136,8 @@ GameObject:
   - component: {fileID: 421958505}
   - component: {fileID: 421958504}
   m_Layer: 6
-  m_Name: QueijoCortado
-  m_TagString: Queijo
+  m_Name: Cheese
+  m_TagString: Cheese
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13797,7 +13797,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c6ac7bea38aa777429a0750a1f524265, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17227,7 +17227,7 @@ MonoBehaviour:
   exitPoint: {fileID: 1908891355}
   foodType: 2
   requiredIngredients:
-  - Salsicha
+  - Sausage
   forbiddenIngredients: []
   desiredDrink: 1
   moneyPrefab: {fileID: 1636821038}
@@ -17685,7 +17685,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_Name
-      value: "\xC1gua"
+      value: Water
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_Layer
@@ -19657,7 +19657,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 65f27d32534f0694186e88a31957f62a, type: 3}
       propertyPath: m_Name
-      value: SalshichaEmbalada
+      value: Packed sausage
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 65f27d32534f0694186e88a31957f62a, type: 3}
       propertyPath: m_Layer
@@ -25890,10 +25890,10 @@ MonoBehaviour:
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
-  - Carne
-  - Queijo
+  - Meat
+  - Cheese
   forbiddenIngredients:
-  - Alface
+  - Lettuce
   desiredDrink: 3
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 1771968560}
@@ -26275,9 +26275,9 @@ MonoBehaviour:
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
-  - Carne
-  - Alface
-  - Queijo
+  - Meat
+  - Lettuce
+  - Cheese
   forbiddenIngredients: []
   desiredDrink: 2
   moneyPrefab: {fileID: 1636821038}
@@ -30035,10 +30035,10 @@ MonoBehaviour:
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
-  - Carne
-  - Alface
+  - Meat
+  - Lettuce
   forbiddenIngredients:
-  - Queijo
+  - Cheese
   desiredDrink: 2
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 2097884364}
@@ -38878,7 +38878,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c6ac7bea38aa777429a0750a1f524265, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39295,7 +39295,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     - target: {fileID: 4083501151425157549, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_LocalPosition.x
@@ -40176,7 +40176,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1370085856}
   m_LocalRotation: {x: -0, y: 0.7071071, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 0, y: 0, z: -0.756}
+  m_LocalPosition: {x: 0, y: 0, z: -0.748}
   m_LocalScale: {x: 0.07692305, y: 0.076923065, z: 0.07692305}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -40207,7 +40207,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "P\xE3o"
+  m_text: Bread
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -40355,7 +40355,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1373942934}
   m_LocalRotation: {x: -0, y: 0.7071071, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 0, y: 0, z: -0.74}
+  m_LocalPosition: {x: 0, y: 0, z: -0.745}
   m_LocalScale: {x: 0.07692305, y: 0.076923065, z: 0.07692305}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -40386,7 +40386,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Salshicha
+  m_text: Sausage
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -42493,7 +42493,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1418265571}
   m_LocalRotation: {x: -0, y: 0.7071071, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 0, y: 0, z: -0.756}
+  m_LocalPosition: {x: 0, y: 0, z: -0.748}
   m_LocalScale: {x: 0.07692305, y: 0.076923065, z: 0.07692305}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -42524,7 +42524,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "P\xE3o"
+  m_text: Bread
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -43411,7 +43411,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1454928571}
   m_LocalRotation: {x: -0, y: 0.7071071, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 0, y: 0, z: -0.756}
+  m_LocalPosition: {x: 0, y: 0, z: -0.768}
   m_LocalScale: {x: 0.07692305, y: 0.076923065, z: 0.07692305}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -43442,7 +43442,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Refrigerante
+  m_text: Soda
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -43469,8 +43469,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 1.21
-  m_fontSizeBase: 1.21
+  m_fontSize: 2.18
+  m_fontSizeBase: 2.18
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -47283,7 +47283,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 46b951e393c611e4eae47b3fe351a439, type: 3}
       propertyPath: m_Name
-      value: Porta Facas
+      value: Knife block
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -47753,7 +47753,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1574766262}
   m_LocalRotation: {x: -0, y: 0.7071071, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 0, y: 0, z: -0.75}
+  m_LocalPosition: {x: 0, y: 0, z: -0.743}
   m_LocalScale: {x: 0.07692304, y: 0.07692306, z: 0.07692304}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -47784,7 +47784,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Alface
+  m_text: Lettuce
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -47849,7 +47849,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 19.446096, w: 4.854934}
+  m_margin: {x: 0, y: 0, z: 19.329748, w: 4.854934}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -48070,7 +48070,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     - target: {fileID: 4083501151425157549, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_LocalPosition.x
@@ -52005,7 +52005,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: ae29b174e8384e842902a4d39f0fe9ad, type: 2}
     - target: {fileID: 919132149155446097, guid: 527efaebf1c12754ca959606a048aee7, type: 3}
       propertyPath: m_Name
-      value: QueijoEmbalado
+      value: Packaged cheese
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 527efaebf1c12754ca959606a048aee7, type: 3}
       propertyPath: m_Layer
@@ -53983,7 +53983,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c6ac7bea38aa777429a0750a1f524265, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56078,7 +56078,7 @@ MonoBehaviour:
   exitPoint: {fileID: 1908891355}
   foodType: 2
   requiredIngredients:
-  - Salsicha
+  - Sausage
   forbiddenIngredients: []
   desiredDrink: 3
   moneyPrefab: {fileID: 1636821038}
@@ -56701,10 +56701,10 @@ MonoBehaviour:
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
-  - Carne
-  - Queijo
+  - Meat
+  - Cheese
   forbiddenIngredients:
-  - Alface
+  - Lettuce
   desiredDrink: 1
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 726327628}
@@ -57383,7 +57383,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 2a9186bba85da6e48bfc917f7b58b68d, type: 2}
     - target: {fileID: 919132149155446097, guid: c6ac7bea38aa777429a0750a1f524265, type: 3}
       propertyPath: m_Name
-      value: "P\xE3o CachorroQuente"
+      value: Hot dog bun
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c6ac7bea38aa777429a0750a1f524265, type: 3}
       propertyPath: m_Layer
@@ -57391,7 +57391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c6ac7bea38aa777429a0750a1f524265, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -57751,7 +57751,7 @@ MonoBehaviour:
   exitPoint: {fileID: 1908891355}
   foodType: 2
   requiredIngredients:
-  - Salsicha
+  - Sausage
   forbiddenIngredients: []
   desiredDrink: 1
   moneyPrefab: {fileID: 1636821038}
@@ -58667,7 +58667,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1973167228}
   m_LocalRotation: {x: -0, y: 0.7071071, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 0, y: 0, z: -0.75}
+  m_LocalPosition: {x: 0, y: 0, z: -0.746}
   m_LocalScale: {x: 0.076923035, y: 0.07692306, z: 0.076923035}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -58698,7 +58698,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Queijo
+  m_text: Cheese
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -58763,7 +58763,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 19.446096, w: 4.854934}
+  m_margin: {x: 0, y: 0, z: 19.388662, w: 4.854934}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   _SortingLayer: 0
@@ -59789,7 +59789,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c6ac7bea38aa777429a0750a1f524265, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -59931,7 +59931,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Carne
+  m_text: Meat
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
   m_sharedMaterial: {fileID: 6634723622769542838, guid: c676b1e487b7bb84a8558b5583824bb5, type: 2}
@@ -60061,7 +60061,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2009098549}
   m_LocalRotation: {x: -0, y: 0.7071071, z: -0, w: 0.70710653}
-  m_LocalPosition: {x: 0, y: 0, z: -0.7481146}
+  m_LocalPosition: {x: 0, y: 0, z: -0.753}
   m_LocalScale: {x: 0.076923065, y: 0.07692307, z: 0.076923065}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -60807,9 +60807,9 @@ MonoBehaviour:
   exitPoint: {fileID: 1908891355}
   foodType: 1
   requiredIngredients:
-  - Alface
-  - Carne
-  - Queijo
+  - Lettuce
+  - Meat
+  - Cheese
   forbiddenIngredients: []
   desiredDrink: 2
   moneyPrefab: {fileID: 1636821038}
@@ -61453,7 +61453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_TagString
-      value: Pao
+      value: Bread
       objectReference: {fileID: 0}
     - target: {fileID: 4083501151425157549, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
       propertyPath: m_LocalPosition.x
@@ -63483,7 +63483,7 @@ GameObject:
   - component: {fileID: 2131131573}
   - component: {fileID: 2131131572}
   m_Layer: 6
-  m_Name: Alface
+  m_Name: Lettuce
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -145226,8 +145226,8 @@ GameObject:
   - component: {fileID: 2193366737735418480}
   - component: {fileID: 2088700289678381455}
   m_Layer: 6
-  m_Name: AlfaceFatiado
-  m_TagString: Alface
+  m_Name: Lettuce
+  m_TagString: Lettuce
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

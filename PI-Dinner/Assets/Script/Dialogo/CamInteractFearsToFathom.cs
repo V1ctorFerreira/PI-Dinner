@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public enum TipoComida { Nenhum, Hambúrguer, CachorroKQuente, Pastel}
+public enum TipoComida { Nenhum, Burguer, HotKDog, Pastel}
 public enum HeadLookType { FullLook, PartialLook }
 
 public class NPCInteractTMP : MonoBehaviour, IInteragivel
@@ -543,13 +543,13 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         }
 
         Hamburguer burger = item.GetComponent<Hamburguer>();
-        if (burger != null && foodType == TipoComida.Hambúrguer)
+        if (burger != null && foodType == TipoComida.Burguer)
         {
             return CheckIngredients(item);
         }
 
         CachorroQuente hotdog = item.GetComponent<CachorroQuente>();
-        if (hotdog != null && foodType == TipoComida.CachorroKQuente)
+        if (hotdog != null && foodType == TipoComida.HotKDog)
         {
             return CheckIngredients(item);
         }
@@ -594,13 +594,13 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
         {
             bool correctOrder = false;
 
-            if (foodType == TipoComida.Hambúrguer && burger != null)
+            if (foodType == TipoComida.Burguer && burger != null)
                 correctOrder = CheckIngredients(item);
-            else if (foodType == TipoComida.CachorroKQuente && hotdog != null)
+            else if (foodType == TipoComida.HotKDog && hotdog != null)
                 correctOrder = CheckIngredients(item);
-            else if (foodType == TipoComida.Hambúrguer && meat != null)
+            else if (foodType == TipoComida.Burguer && meat != null)
                 correctOrder = meat.CurrentState == CarneFatiada.State.Cooked;
-            else if (foodType == TipoComida.CachorroKQuente && sausage != null)
+            else if (foodType == TipoComida.HotKDog && sausage != null)
                 correctOrder = sausage.CurrentState == Salsicha.State.Cooked;
             else if (foodType == TipoComida.Pastel && pastel != null)
                 correctOrder = pastel.CurrentState == Pastel.State.Fried;
@@ -637,6 +637,6 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
     public string GetInteractionText()
     {
-        return "Falar";
+        return "Talk";
     }
 }

@@ -16,8 +16,8 @@ GameObject:
   - component: {fileID: 6058028397627525599}
   - component: {fileID: 1020280392864399804}
   m_Layer: 6
-  m_Name: Salsicha
-  m_TagString: Salsicha
+  m_Name: Sausage
+  m_TagString: Sausage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

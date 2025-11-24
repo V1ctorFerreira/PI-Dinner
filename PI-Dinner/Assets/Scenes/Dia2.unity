@@ -70370,7 +70370,7 @@ MonoBehaviour:
   sonsQueDevemPausar:
   - {fileID: 286543754}
   player: {fileID: 726912540}
-  textoDia: DIA 2
+  textoDia: DAY 2
   tempoFadeOut: 1.43
   tempoExibicao: 1.67
   velocidadeDigitar: 0.66
