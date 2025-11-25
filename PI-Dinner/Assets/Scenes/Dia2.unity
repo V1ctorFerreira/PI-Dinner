@@ -6863,19 +6863,23 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - Good evening, son. I was walking through the square and the smell coming from
+    your restaurant drew me straight here.
+  - As we get older, we learn to appreciate the little things... and a well-made
+    sandwich is one of them.
+  - You know... seeing your face reminded me of a man I knew many years ago.
+  - "A fellow who always did wrong things in the forest\u2014cutting down trees he
+    shouldn't, hunting animals he shouldn't... all to sell later as some kind of
+    \"special product.\""
+  - "People like that think no one\u2019s watching, but the forest is. And they say
+    the Boitat\xE1 hunts those who harm it \u2014 with fire that shows no mercy."
+  - Anyway... I'd like to try that hamburger everyone talks about.
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - 'Tell me, young man: does it take long to be ready?'
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - It was wonderful. It warmed my heart, actually.
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - ' I think you got my order wrong, boy.'
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -36514,19 +36518,19 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - 'Hey man, how are you doing? I''m back again. I tried that snack you made yesterday
+    and, no lie, I couldn''t stop thinking about it all day.
+
+'
+  - I decided to stop by again to kill the craving before going to work.
+  - "I want something light before I start my shift \u2014 maybe a soda and a \r\nground
+    beef pastel."
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - Could you hurry up? I don't want to be late.
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - "Man, it\u2019s still perfect, huh? You\u2019re really good at this."
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - "This isn\u2019t my order."
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -47560,19 +47564,16 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - " Yo, man! What\u2019s up? I rushed here straight from work, starving. "
+  - "A buddy of mine said the food here \u201Csaves lives,\u201D so I had to see
+    if it\u2019s true."
+  - I'm really tired, so I'll have a burger and a soda to recharge my batteries.
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - "Just tell me\u2014 is the wait long or not?"
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - Dude, that was amazing. Totally saved me.
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - Dude, I think you got my order wrong.
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -47962,19 +47963,16 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - Hey, buddy. I just started the night shift and I need to eat something before
+    the tiredness gets the better of me.
+  - The guys at work are always talking about your lunch.
+  - I'll have some water and a ground beef pastry.
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - Hey man, can you take too long with my order please?
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - "Dude\u2026 better than I expected."
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - That's not my order!
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -59697,19 +59695,24 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - "Hey there, my friend. Good evening.I\u2019ve been driving all over the city
+    doing rides, and my stomach started complaining before any passenger did."
+  - "I saw this place and stopped right away. Since I don\u2019t have much time,
+    I\u2019ll take a burger, a soda, and a ground beef pastel."
+  - "And let me tell you something\u2026 You remind me a lot of a guy I met years
+    ago."
+  - "He worked in a very shady place\u2014they cut down trees where they shouldn't
+    and messed with wildlife to sell strange meat to restaurants\u2026 pretty sinister
+    stuff."
+  - Anyway, I don't think it's you, you can go prepare my lunch.
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - Can you hurry up because I want to get home early.
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - "Man\u2026 that was good! Worth all the rides I did today."
+  - I hope you're not that kind of person, because this food is too good to have
+    a bad story behind it.
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - This isn't my order.
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -64752,19 +64755,17 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - "Good evening\u2026 I'm coming off a study marathon. My head is already frying,
+    man."
+  - A colleague swore that the food here gives you enough energy to study for another
+    three hours.
+  - I'll have a soda and a hot dog.
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - Dude, just don't take too long, or I'll faint from hunger.
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - Wow, that sounds great! It's already given me a boost.
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - Friend, you got the order wrong.
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -66729,7 +66730,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1910647984
 Transform:
   m_ObjectHideFlags: 0
@@ -66917,19 +66918,28 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - "Look who it is. I thought my eyes were playing tricks on me, but no\u2026 It's
+    really you."
+  - "Funny how certain faces you don't forget, especially when they were part of
+    some\u2026 less recommendable stories."
+  - "You remember that phase, right? Us walking through those hidden corners, cutting
+    down trees that were worth a fortune when they reached the right buyer\u2026"
+  - "And those rare meats from the forest animals\u2026 that brought in more money
+    than any honest work at the time. Easy, quick cash\u2026 but it left a weight
+    on your shoulders that even time doesn't erase properly."
+  - "And I'll tell you something you might not want to hear: the forest doesn't forget.
+    And the Boitat\xE1\u2026 even less so."
+  - "They say it's roaming this region again, following the trail of whoever messed
+    where they shouldn't have. So\u2026 be careful."
+  - "But hey\u2026calm down. I'm not here to cause trouble, nor to hold you accountable
+    for anything from the past. I only stopped because I was hungry. I'll have a
+    ground beef pastry and some water."
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - Could you make it a little faster?
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - Thanks man, it was great to see you again.
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - I ordered a ground beef pastry and some water.
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
