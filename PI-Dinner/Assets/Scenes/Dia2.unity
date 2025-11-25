@@ -194,8 +194,9 @@ MonoBehaviour:
   textDisplay: {fileID: 1080389236}
   firstDialogue:
   - 'Hey, how are you? Today is your second day, and we''ve got new menu items. New
-    ingredients arrived: Puro Coco and the ground-beef pastel. Be ready to prepare
-    them when they show up in the orders.'
+    ingredients arrived: Puro Coco'
+  - and the ground-beef pastel. Be ready to prepare them when they show up in the
+    orders.
   - "The workflow is still simple, but the orders might vary more now. Use the delivery
     board and don\u2019t forget to check the new recipes carefully."
   - "I have to say, your performance yesterday was impressive. It\u2019s good to
@@ -4704,8 +4705,8 @@ MonoBehaviour:
   npcManager: {fileID: 371510632}
   baterPonto: {fileID: 1386265176}
   playerDialogueText: {fileID: 366065895}
-  finalMessage: Atendi todos. Agora chegou a hora de descansar.Vou bater o ponto 
-    e ir descansar.
+  finalMessage: "Ok, I already served everyone, now it\u2019s time to rest. I gonna
+    take my car outside and go to sleep."
   typingSpeed: 0.0873
   typingAudio: {fileID: 151219166}
   delayBeforePlayerSpeaks: 3.8
