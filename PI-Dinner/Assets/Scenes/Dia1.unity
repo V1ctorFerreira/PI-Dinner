@@ -5388,6 +5388,7 @@ Transform:
   m_Children:
   - {fileID: 286707097}
   - {fileID: 1056900545}
+  - {fileID: 1855736289}
   - {fileID: 1073475153}
   - {fileID: 114906036}
   - {fileID: 1943301349}
@@ -17311,6 +17312,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
+  exitRoute:
+  - {fileID: 1498637749}
+  - {fileID: 121669737}
+  - {fileID: 1073475153}
+  - {fileID: 1943301349}
+  - {fileID: 114906036}
+  - {fileID: 23822190}
+  - {fileID: 1855736289}
+  - {fileID: 1056900545}
+  - {fileID: 286707097}
+  - {fileID: 1908891355}
   bancoBeforePosition: {fileID: 1498637749}
   bancoPosition: {fileID: 1882491853}
   portaRestaurante: {fileID: 572750110}
@@ -25966,6 +25978,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
+  exitRoute:
+  - {fileID: 1073475153}
+  - {fileID: 1943301349}
+  - {fileID: 114906036}
+  - {fileID: 23822190}
+  - {fileID: 1855736289}
+  - {fileID: 1056900545}
+  - {fileID: 286707097}
+  - {fileID: 1908891355}
   bancoBeforePosition: {fileID: 1073475153}
   bancoPosition: {fileID: 191600783}
   portaRestaurante: {fileID: 572750110}
@@ -26358,6 +26379,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
+  exitRoute:
+  - {fileID: 23822190}
+  - {fileID: 1855736289}
+  - {fileID: 1056900545}
+  - {fileID: 286707097}
+  - {fileID: 1908891355}
   bancoBeforePosition: {fileID: 23822190}
   bancoPosition: {fileID: 1183538112}
   portaRestaurante: {fileID: 572750110}
@@ -30117,6 +30144,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
+  exitRoute:
+  - {fileID: 1756928704}
+  - {fileID: 1073475153}
+  - {fileID: 1943301349}
+  - {fileID: 114906036}
+  - {fileID: 23822190}
+  - {fileID: 1855736289}
+  - {fileID: 1056900545}
+  - {fileID: 286707097}
+  - {fileID: 1908891355}
   bancoBeforePosition: {fileID: 1756928704}
   bancoPosition: {fileID: 1748666344}
   portaRestaurante: {fileID: 572750110}
@@ -56066,6 +56103,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1851315857}
   m_CullTransparentMesh: 1
+--- !u!1 &1855736288
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1855736289}
+  m_Layer: 0
+  m_Name: Antes-Porta
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1855736289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855736288}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.71, y: -1.9654427, z: -0.303}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237555254}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1857463320 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 355f41c347062fd44b2d1e150a4e6e29, type: 3}
@@ -56331,6 +56399,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
+  exitRoute:
+  - {fileID: 1943301349}
+  - {fileID: 114906036}
+  - {fileID: 23822190}
+  - {fileID: 1855736289}
+  - {fileID: 1056900545}
+  - {fileID: 286707097}
+  - {fileID: 1908891355}
   bancoBeforePosition: {fileID: 1943301349}
   bancoPosition: {fileID: 1580048272}
   portaRestaurante: {fileID: 572750110}
@@ -56954,6 +57030,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
+  exitRoute:
+  - {fileID: 114906036}
+  - {fileID: 23822190}
+  - {fileID: 1855736289}
+  - {fileID: 1056900545}
+  - {fileID: 286707097}
+  - {fileID: 1908891355}
   bancoBeforePosition: {fileID: 114906036}
   bancoPosition: {fileID: 110810764}
   portaRestaurante: {fileID: 572750110}
@@ -58004,6 +58087,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
+  exitRoute:
+  - {fileID: 83678344}
+  - {fileID: 1073475153}
+  - {fileID: 1943301349}
+  - {fileID: 114906036}
+  - {fileID: 23822190}
+  - {fileID: 1855736289}
+  - {fileID: 1056900545}
+  - {fileID: 286707097}
+  - {fileID: 1908891355}
   bancoBeforePosition: {fileID: 83678344}
   bancoPosition: {fileID: 1332556260}
   portaRestaurante: {fileID: 572750110}
@@ -61057,6 +61150,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPCInteractTMP
   portaPosition: {fileID: 286707097}
   portaDepoisPosition: {fileID: 1056900545}
+  exitRoute:
+  - {fileID: 121669737}
+  - {fileID: 1073475153}
+  - {fileID: 1943301349}
+  - {fileID: 114906036}
+  - {fileID: 23822190}
+  - {fileID: 1855736289}
+  - {fileID: 1056900545}
+  - {fileID: 286707097}
+  - {fileID: 1908891355}
   bancoBeforePosition: {fileID: 121669737}
   bancoPosition: {fileID: 294302420}
   portaRestaurante: {fileID: 572750110}
