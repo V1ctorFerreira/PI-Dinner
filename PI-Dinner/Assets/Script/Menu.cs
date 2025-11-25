@@ -11,13 +11,6 @@ public class Menu : MonoBehaviour
     [SerializeField] private GameObject pressAnyKeyScreen;
     [SerializeField] private GameObject mainMenuPanel;
 
-    [Header("Idioma")]
-    [SerializeField] private GameObject painelLinguage;
-    [SerializeField] private Button br;
-    [SerializeField] private Button eua;
-
-    private bool idiomaSelecionado = false;
-
     [Header("Timeline")]
     [SerializeField] private PlayableDirector introTimeline;
 
@@ -50,13 +43,11 @@ public class Menu : MonoBehaviour
 
     private void Start()
     {
-       
-        Cursor.visible = true;
+        Cursor.visible = false;
         Cursor.lockState = CursorLockMode.None;
 
         mainMenuPanel.SetActive(false);
-        pressAnyKeyScreen.SetActive(false);
-        painelLinguage.SetActive(true);
+        pressAnyKeyScreen.SetActive(true);
 
         if (selectionIndicator)
             selectionIndicator.SetActive(false);
@@ -64,7 +55,6 @@ public class Menu : MonoBehaviour
         foreach (var btn in menuButtons)
             SetButtonTextColor(btn, normalTextColor);
 
-      
         if (fadeCanvas)
         {
             fadeCanvas.alpha = 1f;
@@ -75,9 +65,6 @@ public class Menu : MonoBehaviour
 
     private void Update()
     {
-     
-        if (!idiomaSelecionado) return;
-
         if (!introStarted && Input.anyKeyDown)
         {
             StartCoroutine(PlayIntroTimeline());
@@ -117,7 +104,6 @@ public class Menu : MonoBehaviour
         mainMenuPanel.SetActive(true);
         menuActive = true;
 
-     
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
@@ -250,46 +236,5 @@ public class Menu : MonoBehaviour
         }
 
         fadeCanvas.alpha = 1f;
-    }
-
-   
-    private IEnumerator FadeOutLanguagePanel()
-    {
-        CanvasGroup cg = painelLinguage.GetComponent<CanvasGroup>();
-
-        if (cg == null)
-        {
-            cg = painelLinguage.AddComponent<CanvasGroup>();
-            cg.alpha = 1f;
-        }
-
-        float duration = 0.8f;
-        float time = 0f;
-
-        while (time < duration)
-        {
-            cg.alpha = Mathf.Lerp(1f, 0f, time / duration);
-            time += Time.deltaTime;
-            yield return null;
-        }
-
-        cg.alpha = 0f;
-        painelLinguage.SetActive(false);
-    }
-
-   
-    public void DesativePainelLinguage()
-    {
-        idiomaSelecionado = true;
-
-        
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
-
-       
-        StartCoroutine(FadeOutLanguagePanel());
-
-       
-        pressAnyKeyScreen.SetActive(true);
     }
 }

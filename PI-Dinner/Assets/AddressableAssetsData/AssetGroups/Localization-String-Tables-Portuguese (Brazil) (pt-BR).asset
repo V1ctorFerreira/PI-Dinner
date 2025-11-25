@@ -14,32 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: Localization-String-Tables-Portuguese (Brazil) (pt-BR)
   m_GUID: 8002b1f89b88647419c53ac2c34d1e97
-  m_SerializeEntries:
-  - m_GUID: 350ef49d01922be4e899aa59fc5d9c4d
-    m_Address: Menu_pt-BR
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-pt-BR
-    - Preload
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 49932c2bbf2217248b0f3a2e5a9f3870
-    m_Address: Boss Dialogue_pt-BR
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-pt-BR
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5063ecbe2ab7b6046a14b5b49758a801
-    m_Address: Objetos_pt-BR
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-pt-BR
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7df07d761781dc54f85f8f54589e2d36
-    m_Address: Comida_pt-BR
-    m_ReadOnly: 1
-    m_SerializedLabels:
-    - Locale-pt-BR
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 1434db15285dacd439eeca12d9450072, type: 2}
   m_SchemaSet:

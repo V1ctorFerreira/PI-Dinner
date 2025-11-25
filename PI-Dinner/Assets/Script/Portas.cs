@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public enum TypeDoor { Normal, FreezerRotation }
 public class Porta : MonoBehaviour, IInteragivel
@@ -84,9 +85,12 @@ public class Porta : MonoBehaviour, IInteragivel
                 sustoDaPorta.AtivarSustoBanheiro();
             }
         }
-        if (this == SustoController.Instance.portaBanheiro)
+        if (SceneManager.GetActiveScene().name == "Dia1")
         {
-            SustoController.Instance.NotificarPortaBanheiroAberta();
+            if (this == SustoController.Instance.portaBanheiro)
+            {
+                SustoController.Instance.NotificarPortaBanheiroAberta();
+            }
         }
     }
 

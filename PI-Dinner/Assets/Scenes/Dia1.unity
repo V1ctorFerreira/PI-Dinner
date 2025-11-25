@@ -28926,7 +28926,7 @@ MonoBehaviour:
   type: 1
   openRotation: -90
   closedRotation: 180
-  speed: 0.93
+  speed: 1.27
   audioSource: {fileID: 953511345}
   freezerSound: {fileID: 8300000, guid: 0c8e935f707fa4442a1df3b1027238ac, type: 3}
   audioPorta: {fileID: 0}

@@ -14,22 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: Localization-Assets-Shared
   m_GUID: 24f8f8d071460e94aab4e511aa038752
-  m_SerializeEntries:
-  - m_GUID: 887af59a0b3abfd498a4bc11d2bd0a06
-    m_Address: Assets/Localization;/Objetos Shared Data.asset
-    m_ReadOnly: 1
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e14be70b669d7cd49829158084b1e5bb
-    m_Address: Assets/Localization;/Menu Shared Data.asset
-    m_ReadOnly: 1
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ea0855991c8a70c48b2f92cdc8f465bf
-    m_Address: Assets/Localization;/Comida Shared Data.asset
-    m_ReadOnly: 1
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
+  m_SerializeEntries: []
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 1434db15285dacd439eeca12d9450072, type: 2}
   m_SchemaSet:
