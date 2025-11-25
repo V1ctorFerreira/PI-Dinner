@@ -32,6 +32,10 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     [SerializeField] private Transform portaPosition;
     [SerializeField] private Transform portaDepoisPosition;
 
+    [Header("Rota de Saída")]
+    [SerializeField] private Transform[] exitRoute; 
+    private int exitIndex = 0;
+
     [Header("Banco")]
     [SerializeField] private Transform bancoBeforePosition;
     [SerializeField] private Transform bancoPosition;
@@ -194,10 +198,37 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
                 return;
 
             case ClienteState.Saindo_IndoParaExit:
-                WalkTo(exitPoint);
-                if (Chegou(exitPoint))
+
+                if (exitRoute.Length == 0)
+                {
+                    WalkTo(exitPoint);
+                    if (Chegou(exitPoint))
+                        Destroy(gameObject, 0.5f);
+                    return;
+                }
+
+                
+                if (exitIndex >= exitRoute.Length)
+                {
                     Destroy(gameObject, 0.5f);
+                    return;
+                }
+
+                WalkTo(exitRoute[exitIndex]);
+
+                if (Chegou(exitRoute[exitIndex]))
+                {
+                    exitIndex++;
+
+                    if (exitIndex >= exitRoute.Length)
+                    {
+                        Destroy(gameObject, 0.5f);
+                        return;
+                    }
+                }
+
                 return;
+
                 #endregion
         }
     }
@@ -411,6 +442,7 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
         yield return DialogueRoutine(afterOrderDialogue);
         leaving = true;
+        estadoAtual = ClienteState.Saindo_IndoParaExit;
         anim.SetBool("isWalking", true);
     }
 
