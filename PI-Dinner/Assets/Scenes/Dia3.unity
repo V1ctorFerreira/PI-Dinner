@@ -4734,8 +4734,9 @@ MonoBehaviour:
   npcManager: {fileID: 371510632}
   baterPonto: {fileID: 1386265176}
   playerDialogueText: {fileID: 366065895}
-  finalMessage: Atendi todos. Agora chegou a hora de descansar.Vou bater o ponto 
-    e ir descansar.
+  finalMessage: Okay, I've finished the work. But something is very wrong, whatever
+    is out there seems to be looking for someone, and to top it all off, an old colleague
+    has shown up out of nowhere after so many years. But now I want to go home.
   typingSpeed: 0.0873
   typingAudio: {fileID: 151219166}
   delayBeforePlayerSpeaks: 3.8
