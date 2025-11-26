@@ -36629,8 +36629,8 @@ MonoBehaviour:
 
 '
   - I decided to stop by again to kill the craving before going to work.
-  - "I want something light before I start my shift \u2014 maybe a soda and a \r\nground
-    beef pastel."
+  - "I want something light before I start my shift \u2014 maybe a soda and a \r\nminced
+    meat pastel."
   secondDialogue:
   - Could you hurry up? I don't want to be late.
   afterOrderDialogue:
@@ -36645,7 +36645,8 @@ MonoBehaviour:
   typingAudio: {fileID: 1004708491}
   exitPoint: {fileID: 1908891355}
   foodType: 3
-  requiredIngredients: []
+  requiredIngredients:
+  - Minced meat
   forbiddenIngredients: []
   desiredDrink: 1
   moneyPrefab: {fileID: 1636821038}
@@ -47759,7 +47760,7 @@ MonoBehaviour:
   - " Yo, man! What\u2019s up? I rushed here straight from work, starving. "
   - "A buddy of mine said the food here \u201Csaves lives,\u201D so I had to see
     if it\u2019s true."
-  - I'm really tired, so I'll have a burger and a soda to recharge my batteries.
+  - I'm really tired, so I'll have a full burger and a soda to recharge my batteries.
   secondDialogue:
   - "Just tell me\u2014 is the wait long or not?"
   afterOrderDialogue:
@@ -47779,7 +47780,7 @@ MonoBehaviour:
   - Cheese
   - Lettuce
   forbiddenIngredients: []
-  desiredDrink: 3
+  desiredDrink: 1
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 2097884364}
   quadro: {fileID: 1607619250}
@@ -60218,7 +60219,7 @@ MonoBehaviour:
   - "Hey there, my friend. Good evening.I\u2019ve been driving all over the city
     doing rides, and my stomach started complaining before any passenger did."
   - "I saw this place and stopped right away. Since I don\u2019t have much time,
-    I\u2019ll take a Pastel, a Puro Coco, and a ground beef pastel."
+    I\u2019ll take a   Puro Coco, and a miced meat pastel."
   - "And let me tell you something\u2026 You remind me a lot of a guy I met years
     ago."
   - "He worked in a very shady place\u2014they cut down trees where they shouldn't
@@ -60241,7 +60242,8 @@ MonoBehaviour:
   typingAudio: {fileID: 1683690248}
   exitPoint: {fileID: 1908891355}
   foodType: 3
-  requiredIngredients: []
+  requiredIngredients:
+  - Miced meat
   forbiddenIngredients: []
   desiredDrink: 4
   moneyPrefab: {fileID: 1636821038}
@@ -67454,6 +67456,7 @@ MonoBehaviour:
   - "But hey\u2026calm down. I'm not here to cause trouble, nor to hold you accountable
     for anything from the past. I only stopped because I was hungry. I'll have a
     ground beef pastry and Berr."
+  - I'll have a minced meat pastel and Beer.
   secondDialogue:
   - Could you make it a little faster?
   afterOrderDialogue:
@@ -67468,7 +67471,8 @@ MonoBehaviour:
   typingAudio: {fileID: 1910647985}
   exitPoint: {fileID: 1908891355}
   foodType: 3
-  requiredIngredients: []
+  requiredIngredients:
+  - Minced meat
   forbiddenIngredients: []
   desiredDrink: 3
   moneyPrefab: {fileID: 1636821038}

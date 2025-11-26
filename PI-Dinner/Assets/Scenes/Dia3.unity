@@ -43681,13 +43681,11 @@ MonoBehaviour:
   interactDistance: 2.3
   typingAudio: {fileID: 1329912464}
   exitPoint: {fileID: 1908891355}
-  foodType: 1
+  foodType: 2
   requiredIngredients:
-  - Meat
-  - Cheese
-  - Lettuce
+  - 'Sausage '
   forbiddenIngredients: []
-  desiredDrink: 3
+  desiredDrink: 2
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 36845065}
   quadro: {fileID: 1554728345}
@@ -44107,7 +44105,7 @@ MonoBehaviour:
     there were some fires happening near the forest."
   - "Someone even mentioned the Boitat\xE1, saying it shows up when people mess with
     nature. Who knows, right?"
-  - "Anyway\u2026 I want a pastel and a coconut water."
+  - "Anyway\u2026 I want a minced meat pastel and a coconut water."
   secondDialogue:
   - 'Tell me: what''s the average cooking time?'
   afterOrderDialogue:
@@ -44121,11 +44119,11 @@ MonoBehaviour:
   interactDistance: 2.3
   typingAudio: {fileID: 1330890313}
   exitPoint: {fileID: 1908891355}
-  foodType: 2
+  foodType: 3
   requiredIngredients:
-  - Sausage
+  - Minced meat
   forbiddenIngredients: []
-  desiredDrink: 1
+  desiredDrink: 4
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 867949364}
   quadro: {fileID: 1607619250}
@@ -55952,7 +55950,7 @@ MonoBehaviour:
     fire nearby. When I arrived, the fire had apparently gone out.
 
 '
-  - 'Anyway, I''d like a burger and a beer to keep me going.
+  - 'Anyway, I''d like a full burger and a beer to keep me going.
 
 '
   secondDialogue:
@@ -55976,7 +55974,7 @@ MonoBehaviour:
   - Meat
   - Cheese
   forbiddenIngredients: []
-  desiredDrink: 2
+  desiredDrink: 3
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 665308729}
   quadro: {fileID: 1607619250}
@@ -60797,11 +60795,13 @@ MonoBehaviour:
   interactDistance: 2.3
   typingAudio: {fileID: 1850318456}
   exitPoint: {fileID: 1908891355}
-  foodType: 2
+  foodType: 1
   requiredIngredients:
-  - Sausage
-  forbiddenIngredients: []
-  desiredDrink: 2
+  - Meat
+  - Cheese
+  forbiddenIngredients:
+  - Lettuce
+  desiredDrink: 1
   moneyPrefab: {fileID: 1636821038}
   moneySpawnPoint: {fileID: 2097884364}
   quadro: {fileID: 1554728345}
