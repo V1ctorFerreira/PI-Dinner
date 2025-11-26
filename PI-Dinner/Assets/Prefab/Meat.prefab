@@ -129,7 +129,7 @@ MonoBehaviour:
   cookedMesh: {fileID: -28478099067213665, guid: 62c6c11175f78684ba9ca80b8c04bc31, type: 3}
   burnedMesh: {fileID: -8754555813253085575, guid: 62c6c11175f78684ba9ca80b8c04bc31, type: 3}
   burnedMaterial: {fileID: 2100000, guid: 578ed3327b507b543bf7632f211ad7bf, type: 2}
-  timeToSpoil: 463
+  timeToSpoil: 346
   spoiledParticlesPrefab: {fileID: 0}
 --- !u!65 &7707107185800723809
 BoxCollider:

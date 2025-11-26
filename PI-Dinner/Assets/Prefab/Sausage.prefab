@@ -176,5 +176,5 @@ MonoBehaviour:
   rawMaterial: {fileID: 2100000, guid: 67e1a833962fb234bb0bdee0917222d3, type: 2}
   cookedMaterial: {fileID: 2100000, guid: 9326325f7f9b15241a3ac887f2f742c3, type: 2}
   burnedMaterial: {fileID: 2100000, guid: 42b5fd34461192249a67865c04cadc7a, type: 2}
-  timeToSpoil: 463
+  timeToSpoil: 346
   spoiledParticlesPrefab: {fileID: 0}

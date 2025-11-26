@@ -20290,7 +20290,7 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   freezerSound: {fileID: 0}
   audioPorta: {fileID: 572750116}
-  clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
+  clipPortaAbrindo: {fileID: 8300000, guid: bf4377668d70a5844856f133f6b8c46a, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
   sustoDaPorta: {fileID: 0}
   ativaSustoAoAbrir: 0
@@ -41761,6 +41761,59 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1146729614
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1146729616}
+  - component: {fileID: 1146729615}
+  m_Layer: 2
+  m_Name: Cenario
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1146729615
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1146729614}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 31.220623, y: 8.32523, z: 10.6609535}
+  m_Center: {x: -5.576786, y: -0.4604783, z: -0.038679123}
+--- !u!4 &1146729616
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1146729614}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 19.59922, y: 2.70775, z: 33.01}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1147059175
 GameObject:
   m_ObjectHideFlags: 0
@@ -71422,13 +71475,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 726912545}
-  locationCenter: {fileID: 8727423602305204949}
+  locationCenter: {fileID: 1146729616}
   outsideSource: {fileID: 232394065}
   insideSource: {fileID: 286543754}
   outsideMusic: {fileID: 8300000, guid: c6ca1e24e559df545bec903c98dcbcfc, type: 3}
   insideMusic: {fileID: 8300000, guid: a3f468e381fa1324284d75f5d42bf19a, type: 3}
   fadeSpeed: 0.8
-  insideDistance: 11
+  insideDistance: 13
   outsideVolume: 0.762
   insideVolume: 1
 --- !u!4 &2057501155
@@ -152099,4 +152152,5 @@ SceneRoots:
   - {fileID: 1473331936}
   - {fileID: 936850764}
   - {fileID: 1760529093}
+  - {fileID: 1146729616}
   - {fileID: 386697245}

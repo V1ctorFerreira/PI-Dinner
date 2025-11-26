@@ -364,23 +364,53 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
     private bool CheckIngredients(GameObject food)
     {
         List<string> names = new List<string>();
+        CarneFatiada carne = null;
+        Salsicha salsicha = null;
+
         foreach (Transform child in food.transform)
+        {
             names.Add(child.gameObject.name.ToLower());
 
+           
+            CarneFatiada c = child.GetComponent<CarneFatiada>();
+            if (c != null)
+                carne = c;
+
+            Salsicha p = child.GetComponent<Salsicha>();
+            if (p != null)
+               salsicha = p;
+        }
+
+       
         foreach (string required in requiredIngredients)
         {
             if (!names.Exists(n => n.Contains(required.ToLower())))
                 return false;
         }
 
+      
         foreach (string forbidden in forbiddenIngredients)
         {
             if (names.Exists(n => n.Contains(forbidden.ToLower())))
                 return false;
         }
 
-        return true;
+       
+        if (carne != null)
+        {
+            if (carne.CurrentState != CarneFatiada.State.Cooked)
+                return false; 
+        }
+
+        if (salsicha != null)
+        {
+            if (salsicha.CurrentState != Salsicha.State.Cooked)
+                return false;
+        }
+
+        return true; 
     }
+
 
     IEnumerator AfterOrderSequence()
     {
