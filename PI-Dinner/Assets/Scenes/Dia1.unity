@@ -194,8 +194,8 @@ MonoBehaviour:
   textDisplay: {fileID: 1080389236}
   firstDialogue:
   - "\u2026Hello? You arrived early. Today starts your new work. Here, the things
-    work simple: Call, do food, send to the client and take the money that they place
-    on the counter."
+    work simple:"
+  - Call, do food, send to the client and take the money that they place on the counter.
   - The delivery board is on the left side of the radio and the tutorial board is
     close to the trash. Do everything in your time, without hurry.
   - "And\u2026there\u2019s no need to worry about what people say around, everyone
@@ -3373,6 +3373,8 @@ MonoBehaviour:
   typingSpeed: 0.0873
   typingAudio: {fileID: 151219166}
   delayBeforePlayerSpeaks: 3.8
+  somFinalDia3: {fileID: 0}
+  monstroDia3: {fileID: 0}
 --- !u!4 &151219168
 Transform:
   m_ObjectHideFlags: 0
@@ -17524,7 +17526,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.5092802
+      value: 0.22
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -17532,7 +17534,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 64.6402
+      value: 63.53
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25587,9 +25589,9 @@ MonoBehaviour:
     I figured I\u2019d stop by and give it a try."
   - "You know\u2026 this spot\u2019s always caught my attention. Sometimes, when
     I pass by late at night, I see some strange lights coming from deep in the woods."
-  - "People say it\u2019s just a hunter\u2019s fire, but me \u2014 an old countryside
-    man \u2014 I know better than to mess with what I don\u2019t understand. Anyway,
-    I\u2019ll have a burger without lettuce and a cold beer to end the day."
+  - "People say it\u2019s just a hunter\u2019s fire, but me an old countryside man.I
+    know better than to mess with what I don\u2019t understand. "
+  - Anyway, I'll have a burger without lettuce and a cold beer to end the day.
   secondDialogue:
   - "Hey, son, if you could hurry it up a bit, I\u2019d like to get home before my
     TV show starts."

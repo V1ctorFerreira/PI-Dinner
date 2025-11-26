@@ -2735,8 +2735,6 @@ MonoBehaviour:
   audioPorta: {fileID: 86013095}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!114 &86013090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4710,6 +4708,8 @@ MonoBehaviour:
   typingSpeed: 0.0873
   typingAudio: {fileID: 151219166}
   delayBeforePlayerSpeaks: 3.8
+  somFinalDia3: {fileID: 0}
+  monstroDia3: {fileID: 0}
 --- !u!4 &151219168
 Transform:
   m_ObjectHideFlags: 0
@@ -5008,8 +5008,6 @@ MonoBehaviour:
   audioPorta: {fileID: 0}
   clipPortaAbrindo: {fileID: 0}
   clipPortaFechando: {fileID: 0}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &161887020
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6697,12 +6695,13 @@ MonoBehaviour:
   - As we get older, we learn to appreciate the little things... and a well-made
     sandwich is one of them.
   - You know... seeing your face reminded me of a man I knew many years ago.
-  - "A fellow who always did wrong things in the forest\u2014cutting down trees he
-    shouldn't, hunting animals he shouldn't... all to sell later as some kind of
-    \"special product.\""
-  - "People like that think no one\u2019s watching, but the forest is. And they say
-    the Boitat\xE1 hunts those who harm it \u2014 with fire that shows no mercy."
-  - Finally... I'd like to try that burger everyone's talking about, with meat, cheese,
+  - A fellow who always did wrong things in the forest cutting down trees he shouldn't,
+    hunting animals he shouldn't.
+  - " all to sell later as some kind of \"special product.People like that think
+    no one\u2019s watching, but the forest is."
+  - " And they say the Boitat\xE1 hunts those who harm it with fire that shows no
+    mercy."
+  - Finally. I'd like to try that burger everyone's talking about, with meat, cheese,
     and pure coconut.
   secondDialogue:
   - 'Tell me, young man: does it take long to be ready?'
@@ -9013,7 +9012,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4785a14c262922b4ab51345ffc3f857b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.45659006
+      value: -1.665
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4785a14c262922b4ab51345ffc3f857b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -20292,8 +20291,6 @@ MonoBehaviour:
   audioPorta: {fileID: 572750116}
   clipPortaAbrindo: {fileID: 8300000, guid: bf4377668d70a5844856f133f6b8c46a, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!114 &572750111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22218,8 +22215,6 @@ MonoBehaviour:
   audioPorta: {fileID: 600024577}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &600024573
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -22472,15 +22467,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.5092802
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.84658223
+      value: -0.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 64.6402
+      value: 63.76
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -26271,11 +26266,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.225
+      value: -1.061
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 62.38
+      value: 63.492
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -27305,8 +27300,6 @@ MonoBehaviour:
   audioPorta: {fileID: 600024577}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &728744662
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -31226,8 +31219,6 @@ MonoBehaviour:
   audioPorta: {fileID: 825901425}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 1
 --- !u!114 &825901420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -35082,8 +35073,6 @@ MonoBehaviour:
   audioPorta: {fileID: 0}
   clipPortaAbrindo: {fileID: 0}
   clipPortaFechando: {fileID: 0}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &953511341
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -49289,8 +49278,6 @@ MonoBehaviour:
   audioPorta: {fileID: 600024577}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &1382227220
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -51404,8 +51391,6 @@ MonoBehaviour:
   audioPorta: {fileID: 1429109488}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &1429109484
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -52119,8 +52104,6 @@ MonoBehaviour:
   audioPorta: {fileID: 1455844196}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &1455844192
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -53802,8 +53785,6 @@ MonoBehaviour:
   audioPorta: {fileID: 1483427022}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &1483427018
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -67527,18 +67508,18 @@ MonoBehaviour:
     really you."
   - "Funny how certain faces you don't forget, especially when they were part of
     some\u2026 less recommendable stories."
-  - "You remember that phase, right? Us walking through those hidden corners, cutting
-    down trees that were worth a fortune when they reached the right buyer\u2026"
+  - You remember that phase, right? Us walking through those hidden corners, cutting
+    down trees that were worth a fortune when they reached the right buyer.
   - "And those rare meats from the forest animals\u2026 that brought in more money
-    than any honest work at the time. Easy, quick cash\u2026 but it left a weight
-    on your shoulders that even time doesn't erase properly."
+    than any honest work at the time."
+  - " Easy, quick cash\u2026 but it left a weight on your shoulders that even time
+    doesn't erase properly.\r\n"
   - "And I'll tell you something you might not want to hear: the forest doesn't forget.
     And the Boitat\xE1\u2026 even less so."
   - "They say it's roaming this region again, following the trail of whoever messed
     where they shouldn't have. So\u2026 be careful."
   - "But hey\u2026calm down. I'm not here to cause trouble, nor to hold you accountable
-    for anything from the past. I only stopped because I was hungry. I'll have a
-    ground beef pastry and Berr."
+    for anything from the past."
   - I'll have a minced meat pastel and Beer.
   secondDialogue:
   - Could you make it a little faster?

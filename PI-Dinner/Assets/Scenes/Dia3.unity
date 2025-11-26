@@ -195,14 +195,15 @@ MonoBehaviour:
   firstDialogue:
   - Good evening. We've reached your third and final day here. There are no new ingredients
     today, but you'll still have plenty of customers.
-  - "I've been following your progress and, honestly, it's rare to see someone adapt
-    so quickly. I'm not saying this out of politeness\u2014you've truly handled the
-    workload better than many veterans."
+  - I've been following your progress and, honestly, it's rare to see someone adapt
+    so quickly. I'm not saying this out of politeness
+  - You've truly handled the workload better than many veterans.
   - Pay close attention to the orders, review each dish, and stay calm. I heard you've
     had a few scares in the last few days.
   - "Yes, I know what you saw near the window\u2026 the strange lights\u2026 and
-    that heat that seemed to come from nowhere. No need to pretend. People around
-    here say the Boitat\xE1 has been wandering the area the last few nights."
+    that heat that seemed to come from nowhere"
+  - "No need to pretend. People around here say the Boitat\xE1 has been wandering
+    the area the last few nights."
   - However, don't let that interfere with your work. Well, I don't want to delay
     you. Good luck!
   secondDialogue:
@@ -2621,8 +2622,6 @@ MonoBehaviour:
   audioPorta: {fileID: 86013095}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!114 &86013090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4808,12 +4807,13 @@ MonoBehaviour:
   npcManager: {fileID: 371510632}
   baterPonto: {fileID: 1386265176}
   playerDialogueText: {fileID: 366065895}
-  finalMessage: Okay, I've finished the work. But something is very wrong, whatever
-    is out there seems to be looking for someone, and to top it all off, an old colleague
-    has shown up out of nowhere after so many years. But now I want to go home.
+  finalMessage: "I finished the job, but something feels off. I just want to go home
+    now\u2026 and I swear I heard a noise outside."
   typingSpeed: 0.0873
   typingAudio: {fileID: 151219166}
   delayBeforePlayerSpeaks: 3.8
+  somFinalDia3: {fileID: 0}
+  monstroDia3: {fileID: 0}
 --- !u!4 &151219168
 Transform:
   m_ObjectHideFlags: 0
@@ -5080,8 +5080,6 @@ MonoBehaviour:
   audioPorta: {fileID: 0}
   clipPortaAbrindo: {fileID: 0}
   clipPortaFechando: {fileID: 0}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &161887020
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18661,8 +18659,6 @@ MonoBehaviour:
   audioPorta: {fileID: 572750116}
   clipPortaAbrindo: {fileID: 8300000, guid: bf4377668d70a5844856f133f6b8c46a, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!114 &572750111
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19359,12 +19355,12 @@ MonoBehaviour:
   textDisplay: {fileID: 294724816}
   firstDialogue:
   - "Hey\u2026 sorry for showing up out of nowhere. I know it might sound strange
-    for me to say this, but on my way home, I saw something really creepy\u2026"
+    for me to say this, but on my way home, I saw something really creepy."
   - "It looked like a snake covered in fire. At first I thought it was just a forest
     fire, but\u2026 fires don\u2019t move like that. Not like that."
   - "I ran as fast as I could. My heart nearly jumped out of my chest.And when I
     saw the lights from this place, I just thought: \u201Cget inside, act normal,
-    breathe\u2026\u201D"
+    breathe."
   - "So\u2026 not to be rude\u2026 I\u2019d like a hot dog and a soda, please."
   secondDialogue:
   - "Just tell me one thing, does it take long? \r\n"
@@ -19968,8 +19964,6 @@ MonoBehaviour:
   audioPorta: {fileID: 600024577}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &600024573
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -20222,7 +20216,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.5092802
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -20230,7 +20224,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 64.6402
+      value: 63.65
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 928be7cedb8ca6c4785f46f6619e898d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -24356,11 +24350,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.225
+      value: -1.138
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 62.38
+      value: 63.387
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25364,8 +25358,6 @@ MonoBehaviour:
   audioPorta: {fileID: 600024577}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &728744662
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -29066,8 +29058,6 @@ MonoBehaviour:
   audioPorta: {fileID: 825901425}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 1
 --- !u!114 &825901420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32699,8 +32689,6 @@ MonoBehaviour:
   audioPorta: {fileID: 0}
   clipPortaAbrindo: {fileID: 0}
   clipPortaFechando: {fileID: 0}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &953511341
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -45390,8 +45378,6 @@ MonoBehaviour:
   audioPorta: {fileID: 600024577}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &1382227220
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -47441,8 +47427,6 @@ MonoBehaviour:
   audioPorta: {fileID: 1429109488}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &1429109484
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -48092,8 +48076,6 @@ MonoBehaviour:
   audioPorta: {fileID: 1455844196}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &1455844192
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -49529,8 +49511,6 @@ MonoBehaviour:
   audioPorta: {fileID: 1483427022}
   clipPortaAbrindo: {fileID: 8300000, guid: ed3629e74a41ae642a25dc3f7954c49f, type: 3}
   clipPortaFechando: {fileID: 8300000, guid: 3e1d601260c82314f8440a6031835551, type: 3}
-  sustoDaPorta: {fileID: 0}
-  ativaSustoAoAbrir: 0
 --- !u!65 &1483427018
 BoxCollider:
   m_ObjectHideFlags: 0
