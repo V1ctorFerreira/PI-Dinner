@@ -4705,8 +4705,8 @@ MonoBehaviour:
   npcManager: {fileID: 371510632}
   baterPonto: {fileID: 1386265176}
   playerDialogueText: {fileID: 366065895}
-  finalMessage: "Ok, I already served everyone, now it\u2019s time to rest. I gonna
-    take my car outside and go to sleep."
+  finalMessage: I finished my workday, heard strange rumors about something on the
+    loose, but I'm going to sleep; there's more work tomorrow.
   typingSpeed: 0.0873
   typingAudio: {fileID: 151219166}
   delayBeforePlayerSpeaks: 3.8
