@@ -21697,8 +21697,9 @@ MonoBehaviour:
   animJumpscare: {fileID: 747026320}
   textDisplay: {fileID: 294724816}
   scareDialogue:
-  - Calma meu fi,ficou com medinho ne
-  - So queria ir no banheiro muito obrigado
+  - Hi, how are you? Sorry to bother you, but I really needed to use the restroom
+    and this was the closest place.
+  - I just needed to go to the bathroom, thank you very much.
   typingSpeed: 0.0648
   typingAudio: {fileID: 726912547}
   falaUI: {fileID: 1509916921}
@@ -21819,7 +21820,7 @@ MonoBehaviour:
   player: {fileID: 726912540}
   crosshair: {fileID: 737568782}
   lines:
-  - Esse cara esta demorando muito
+  - Wow, the guy went to the bathroom and still hasn't come out.
   typingSpeed: 0.0648
 --- !u!114 &728744660
 MonoBehaviour:
