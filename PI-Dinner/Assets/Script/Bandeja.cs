@@ -52,7 +52,7 @@ public class Bandeja : MonoBehaviour
                         break;
 
                     case ItemType.CachorroQuente:
-                        item.transform.localRotation = Quaternion.Euler(0, 90, 0);
+                        item.transform.localRotation = Quaternion.Euler(90, 90, 90);
                         break;
 
                     case ItemType.Pastel:

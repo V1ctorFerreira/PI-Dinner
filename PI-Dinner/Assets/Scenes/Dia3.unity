@@ -19095,7 +19095,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &586418780
 Transform:
   m_ObjectHideFlags: 0
@@ -19105,8 +19105,8 @@ Transform:
   m_GameObject: {fileID: 586418779}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.608763, z: -0, w: 0.79335225}
-  m_LocalPosition: {x: 9.049169, y: -1.9402857, z: -8.626799}
-  m_LocalScale: {x: 1.12, y: 1.12, z: 1.12}
+  m_LocalPosition: {x: 9.049169, y: -1.8522, z: -8.6269}
+  m_LocalScale: {x: 1.0224034, y: 1.0224034, z: 1.0224034}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2054379057}
@@ -19300,7 +19300,7 @@ MonoBehaviour:
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
-  dialogueColor: {r: 0.735849, g: 0.48940903, b: 0.48940903, a: 1}
+  dialogueColor: {r: 1, g: 1, b: 1, a: 1}
   interactDistance: 2.3
   typingAudio: {fileID: 586418781}
   exitPoint: {fileID: 1908891355}
@@ -41411,8 +41411,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.017504197, y: 0.007546632, z: 0.00781535}
-  m_Center: {x: -0.0000000011920929, y: 0.00088267156, z: -0.0026253697}
+  m_Size: {x: 0.017504197, y: 0.007546632, z: 0.009334102}
+  m_Center: {x: -0.000000001192093, y: 0.00088267145, z: -0.001865991}
 --- !u!1 &1260927432
 GameObject:
   m_ObjectHideFlags: 0
@@ -43462,7 +43462,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1329912463
 Transform:
   m_ObjectHideFlags: 0
@@ -43677,7 +43677,7 @@ MonoBehaviour:
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
-  dialogueColor: {r: 0.19410689, g: 0.09109115, b: 0.8396226, a: 1}
+  dialogueColor: {r: 1, g: 1, b: 1, a: 1}
   interactDistance: 2.3
   typingAudio: {fileID: 1329912464}
   exitPoint: {fileID: 1908891355}
@@ -43915,7 +43915,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1330890312
 Transform:
   m_ObjectHideFlags: 0
@@ -43925,8 +43925,8 @@ Transform:
   m_GameObject: {fileID: 1330890311}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.60111827, z: -0, w: 0.79916006}
-  m_LocalPosition: {x: 7.37, y: -2.268, z: -11.4}
-  m_LocalScale: {x: 3.3, y: 3.3, z: 3.3}
+  m_LocalPosition: {x: 7.3678, y: -2.2462, z: -11.399}
+  m_LocalScale: {x: 3.241656, y: 3.241656, z: 3.241656}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 83278493}
@@ -44117,7 +44117,7 @@ MonoBehaviour:
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
-  dialogueColor: {r: 0.19410689, g: 0.09109115, b: 0.8396226, a: 1}
+  dialogueColor: {r: 1, g: 1, b: 1, a: 1}
   interactDistance: 2.3
   typingAudio: {fileID: 1330890313}
   exitPoint: {fileID: 1908891355}
@@ -55758,7 +55758,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1693862157
 Transform:
   m_ObjectHideFlags: 0
@@ -55966,7 +55966,7 @@ MonoBehaviour:
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
-  dialogueColor: {r: 0.068218224, g: 0.5156778, b: 0.6886792, a: 1}
+  dialogueColor: {r: 1, g: 1, b: 1, a: 1}
   interactDistance: 2.3
   typingAudio: {fileID: 1693862158}
   exitPoint: {fileID: 1908891355}
@@ -60587,7 +60587,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1850318455
 Transform:
   m_ObjectHideFlags: 0
@@ -60597,8 +60597,8 @@ Transform:
   m_GameObject: {fileID: 1850318454}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.60111827, z: -0, w: 0.79916006}
-  m_LocalPosition: {x: 8.97, y: -2.268, z: -10.43}
-  m_LocalScale: {x: 3.3, y: 3.3, z: 3.3}
+  m_LocalPosition: {x: 8.9589, y: -2.1603, z: -10.427}
+  m_LocalScale: {x: 3.011269, y: 3.011269, z: 3.011269}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1774328913}
@@ -60793,7 +60793,7 @@ MonoBehaviour:
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
-  dialogueColor: {r: 0.19410689, g: 0.09109115, b: 0.8396226, a: 1}
+  dialogueColor: {r: 1, g: 1, b: 1, a: 1}
   interactDistance: 2.3
   typingAudio: {fileID: 1850318456}
   exitPoint: {fileID: 1908891355}
