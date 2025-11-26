@@ -193,14 +193,18 @@ MonoBehaviour:
   player4: {fileID: 726912540}
   textDisplay: {fileID: 1080389236}
   firstDialogue:
-  - "...Al\xF4?Voc\xEA chegou cedo.Hoje come\xE7a seu novo trabalho.O quiosque \xE9
-    simples:Atende, prepara, entrega e pegue o dinheiro que eles deixarem em cima
-    do balc\xE3o."
-  - "O quadro de preparos t\xE1 do lado do radio e quadro de como fazer esta perto
-    da lixeira.Faz tudo direito, sem pressa."
-  - "E...n\xE3o precisa se preocupar com o que falam por a\xED.\nTodo mundo merece
-    uma segunda chance, n\xE3o \xE9?"
-  - "Quando atender todo mundo,Pode ir pra casa.\nBom servi\xE7o."
+  - Good evening. We've reached your third and final day here. There are no new ingredients
+    today, but you'll still have plenty of customers.
+  - "I've been following your progress and, honestly, it's rare to see someone adapt
+    so quickly. I'm not saying this out of politeness\u2014you've truly handled the
+    workload better than many veterans."
+  - Pay close attention to the orders, review each dish, and stay calm. I heard you've
+    had a few scares in the last few days.
+  - "Yes, I know what you saw near the window\u2026 the strange lights\u2026 and
+    that heat that seemed to come from nowhere. No need to pretend. People around
+    here say the Boitat\xE1 has been wandering the area the last few nights."
+  - However, don't let that interfere with your work. Well, I don't want to delay
+    you. Good luck!
   secondDialogue:
   - ...
   typingSpeed: 0.0642
@@ -19091,7 +19095,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &586418780
 Transform:
   m_ObjectHideFlags: 0
@@ -19279,17 +19283,20 @@ MonoBehaviour:
   headTurnSpeed: 3.1
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "Hi, how are you? I\u2019m starving right now, and a friend tell me that here
-    you do a very good food."
-  - So since today is junk food day, I came here to taste.
-  - I wanted a hot dog with a soda to go with it.
+  - "Hey\u2026 sorry for showing up out of nowhere. I know it might sound strange
+    for me to say this, but on my way home, I saw something really creepy\u2026"
+  - "It looked like a snake covered in fire. At first I thought it was just a forest
+    fire, but\u2026 fires don\u2019t move like that. Not like that."
+  - "I ran as fast as I could. My heart nearly jumped out of my chest.And when I
+    saw the lights from this place, I just thought: \u201Cget inside, act normal,
+    breathe\u2026\u201D"
+  - "So\u2026 not to be rude\u2026 I\u2019d like a hot dog and a soda, please."
   secondDialogue:
-  - "I\u2019m a little anxious, Is it gonna take long?"
+  - "Just tell me one thing, does it take long? \r\n"
   afterOrderDialogue:
-  - Wow, this seems delicious! Now I understand why my friend recommend this place
-  - "The weather is calm, I like it! It\u2019s good to get out from the routine sometimes"
+  - "I\u2019m so glad I found this place. Thank you so much for the food, really!"
   wrongOrderDialogue:
-  - This is not what I ordered!
+  - "Uhm\u2026 sorry, but\u2026 that\u2019s not what I ordered."
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -43455,7 +43462,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1329912463
 Transform:
   m_ObjectHideFlags: 0
@@ -43646,19 +43653,27 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - Good evening, I just saw a really cool Blue Cold Chili Peppers show nearby and
+    I ended up getting quite hungry.
+  - 'The strange thing is that there were fire explosions on stage, almost like it
+    was real, bizarre.
+
+'
+  - 'Could you get me a hot dog and some water, please?
+
+'
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - 'Hey, sorry to bother you, but could you get it ready soon?
+
+'
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - 'Wow, it''s great that this place is near the show, thanks a lot.
+
+'
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - 'I didn''t order that, sir.
+
+'
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -43900,7 +43915,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1330890312
 Transform:
   m_ObjectHideFlags: 0
@@ -44086,19 +44101,19 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - Hi, how are you? I came back again because the food is so good, it's breathtaking,
+    seriously!
+  - "And look\u2026 on my way here I heard some strange talks. People were saying
+    there were some fires happening near the forest."
+  - "Someone even mentioned the Boitat\xE1, saying it shows up when people mess with
+    nature. Who knows, right?"
+  - "Anyway\u2026 I want a pastel and a coconut water."
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - 'Tell me: what''s the average cooking time?'
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - Hmm, I missed this food so much.
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - "Hey, hold on\u2026 this isn\u2019t my order!"
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -55743,7 +55758,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1693862157
 Transform:
   m_ObjectHideFlags: 0
@@ -55933,25 +55948,21 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - 'Good night, I just left from the police station, a lot of tension today
+  - 'Hey there, everything alright? I decided to stop by again since there was a
+    fire nearby. When I arrived, the fire had apparently gone out.
 
 '
-  - Some friends have said that the food here is excellent, so I came here to check
-    it out. I really need to relax, this night was horrible
-  - We have a strange case, a fire in the forest area, but without a focus. the people
-    said that they have seen a moving light, like it was alive.
-  - And, what is more curious, it seems like it appeared really close to an old illegal
-    point that closed years ago. It must be a coincidence, right?
-  - Anyways, may I have a complete burger with water, please?
+  - 'Anyway, I''d like a burger and a beer to keep me going.
+
+'
   secondDialogue:
-  - Is it getting ready?, I wanna go home more quickly today.
+  - Is your food ready yet?
   afterOrderDialogue:
-  - "Hm\u2026 it\u2019s really great, you nailed it!"
-  - "\r\nIt\u2019s better to use this talent in the kitchen than in the axe, right?"
-  - "Just kidding, of course. But it's really good to see some people trying to be
-    better\u2026before it's late."
+  - 'Good thing I was nearby, thanks a lot for the food.
+
+'
   wrongOrderDialogue:
-  - This is not what I ordered!
+  - That's not my order.
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -60576,7 +60587,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1850318455
 Transform:
   m_ObjectHideFlags: 0
@@ -60767,19 +60778,18 @@ MonoBehaviour:
   headTurnSpeed: 5
   textDisplay: {fileID: 294724816}
   firstDialogue:
-  - "E a\xED, tranquilo?T\xF4 indo pra faculdade e percebi que esqueci de jantar,
-    acredita?"
-  - "A galera vive falando bem daqui, ent\xE3o parei rapidinho pra matar a fome antes
-    da aula."
-  - "S\xF3 que... n\xE3o sei, o caminho at\xE9 aqui tava meio vazio demais hoje."
-  - "Deve ser coisa da minha cabe\xE7a.Enfim quero um hamb\xFArguer sem queijo e 
-    com uma \xE1gua"
+  - "Good evening\u2026 I recently took the test, and I was so focused on studying
+    that I couldn\u2019t even take a moment to breathe, let alone rest."
+  - "It was weeks of staying up late, coffee everywhere\u2026 I swear, when I finished
+    the essay, my soul left my body."
+  - "Now that it\u2019s over, I just wanted to eat something decent, you know? So\u2026"
+  - "I\u2019d like a hamburger without lettuce and a soda."
   secondDialogue:
-  - "voc\xEA pode agilizar pois,falta pouco tempo para come\xE7ar a aula."
+  - "Just tell me one thing\u2026 does it take long to be ready, normally?"
   afterOrderDialogue:
-  - "muito obrigado cara,estudar de barriga vazia n\xE3o rola!"
+  - Wow, that surprised me! I feel invigorated, seriously.
   wrongOrderDialogue:
-  - "Isso n\xE3o \xE9 o que eu pedi!"
+  - "Friend\u2026 you got the order wrong."
   typingSpeed: 0.0648
   crosshair: {fileID: 737568782}
   falaCliente: {fileID: 1509916921}
@@ -66045,7 +66055,7 @@ Transform:
   m_GameObject: {fileID: 2054379056}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalPosition: {x: -0, y: -1.09, z: 0}
   m_LocalScale: {x: 15.324396, y: 15.324396, z: 15.324396}
   m_ConstrainProportionsScale: 0
   m_Children: []
