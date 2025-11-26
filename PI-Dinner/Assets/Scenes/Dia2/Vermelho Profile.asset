@@ -58,13 +58,13 @@ MonoBehaviour:
     m_Value: 0
   focusDistance:
     m_OverrideState: 1
-    m_Value: 4.74
+    m_Value: 0.74
   aperture:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 5.6
   focalLength:
     m_OverrideState: 1
-    m_Value: 95
+    m_Value: 28.47
   bladeCount:
     m_OverrideState: 0
     m_Value: 5
@@ -86,15 +86,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5485954d14dfb9a4c8ead8edb0ded5b1, type: 3}
   m_Name: LiftGammaGain
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.LiftGammaGain
-  active: 0
+  active: 1
   lift:
     m_OverrideState: 1
     m_Value: {x: 1, y: 0.10067093, z: 0.1106559, w: -0.11914212}
   gamma:
-    m_OverrideState: 1
-    m_Value: {x: 1, y: 0.19246066, z: 0.3636127, w: 0}
+    m_OverrideState: 0
+    m_Value: {x: 0.8205017, y: 1, z: 0.8574876, w: 0}
   gain:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: {x: 1, y: 0.21848595, z: 0.46597356, w: 0}
 --- !u!114 &-4909191195881796906
 MonoBehaviour:
@@ -111,12 +111,12 @@ MonoBehaviour:
   active: 1
   intensity:
     m_OverrideState: 1
-    m_Value: 0.277
+    m_Value: -0.2
   xMultiplier:
     m_OverrideState: 1
-    m_Value: 0.944
+    m_Value: 0
   yMultiplier:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 0.38
   center:
     m_OverrideState: 0
