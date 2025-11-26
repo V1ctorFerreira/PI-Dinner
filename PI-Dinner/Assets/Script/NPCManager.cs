@@ -59,7 +59,7 @@ public class NPCManager : MonoBehaviour
 
         if (clientesAtendidos == 2)
         {
-            SustoController.Instance.LiberarInicio();
+          
         }
 
         if (clienteAtual + 1 < clientes.Count)

@@ -246,6 +246,10 @@ public class NPCInteractTMP : MonoBehaviour, IInteragivel
 
                 if (Input.GetButtonDown("Fire1"))
                 {
+                   
+                    if (playerPickup != null && playerPickup.IsHoldingItem())
+                        return;
+
                     canInteract = false;
                     StartCoroutine(StartDialogue());
                 }

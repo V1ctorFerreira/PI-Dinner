@@ -22,10 +22,7 @@ public class Porta : MonoBehaviour, IInteragivel
     [SerializeField] private AudioClip clipPortaAbrindo;
     [SerializeField] private AudioClip clipPortaFechando;
 
-    [Header("Susto")]
-    [SerializeField] private SustoPersonagem sustoDaPorta;
-    [SerializeField] private bool ativaSustoAoAbrir = false;
-
+   
     private bool isOpen;
     private bool sustoAtivado = false;
 
@@ -76,22 +73,7 @@ public class Porta : MonoBehaviour, IInteragivel
         if (type == TypeDoor.Normal && audioPorta && clipPortaAbrindo)
             audioPorta.PlayOneShot(clipPortaAbrindo);
 
-        if (!sustoAtivado && ativaSustoAoAbrir && sustoDaPorta != null)
-        {
-            
-            if (SustoController.Instance != null && SustoController.Instance.npcDentroDoBanheiro)
-            {
-                sustoAtivado = true;
-                sustoDaPorta.AtivarSustoBanheiro();
-            }
-        }
-        if (SceneManager.GetActiveScene().name == "Dia1")
-        {
-            if (this == SustoController.Instance.portaBanheiro)
-            {
-                SustoController.Instance.NotificarPortaBanheiroAberta();
-            }
-        }
+       
     }
 
     [ContextMenu("Close door")]

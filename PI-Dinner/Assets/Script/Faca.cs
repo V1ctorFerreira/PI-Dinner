@@ -101,6 +101,8 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
     }
     private void OnCollisionEnter(Collision collision)
     {
+       
+
         if (!IsHeld && wasThrown && !stuck)
         {
             if (collision.gameObject == player.gameObject) return;
@@ -122,6 +124,8 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
                 transform.position = impactPoint + impactNormal * impactDistanceOffset;
                 transform.rotation = Quaternion.LookRotation(-impactNormal) * Quaternion.Euler(impactRotationOffset);
                 rb.constraints = RigidbodyConstraints.FreezeAll;
+
+
                 return;
             }
 
@@ -139,4 +143,16 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
             thrownByPlayer = false;
         }
     }
+    public void ResetKnifeState()
+    {
+        stuck = true;
+        wasThrown = false;
+        thrownByPlayer = false;
+
+        rb.isKinematic = false;
+        rb.constraints = RigidbodyConstraints.None;
+
+        transform.SetParent(null);
+    }
+
 }
