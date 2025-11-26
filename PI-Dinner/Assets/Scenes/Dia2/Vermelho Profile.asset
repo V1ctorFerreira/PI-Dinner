@@ -1,5 +1,33 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7690824559592210772
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 899c54efeace73346a0a16faa3afe726, type: 3}
+  m_Name: Vignette
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.Vignette
+  active: 1
+  color:
+    m_OverrideState: 0
+    m_Value: {r: 0, g: 0, b: 0, a: 1}
+  center:
+    m_OverrideState: 0
+    m_Value: {x: 0.5, y: 0.5}
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0.413
+  smoothness:
+    m_OverrideState: 1
+    m_Value: 0.502
+  rounded:
+    m_OverrideState: 0
+    m_Value: 0
 --- !u!114 &-7306920638671190568
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -15,16 +43,16 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0.18
+    m_Value: -0.28
   contrast:
     m_OverrideState: 0
-    m_Value: 0
+    m_Value: 19
   colorFilter:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: {r: 0.9339623, g: 0.36565503, b: 0.36565503, a: 1}
   hueShift:
     m_OverrideState: 0
-    m_Value: 0
+    m_Value: 180
   saturation:
     m_OverrideState: 0
     m_Value: 0
@@ -42,7 +70,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.DepthOfField
   active: 1
   mode:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 2
   gaussianStart:
     m_OverrideState: 0
@@ -57,13 +85,13 @@ MonoBehaviour:
     m_OverrideState: 0
     m_Value: 0
   focusDistance:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 0.74
   aperture:
     m_OverrideState: 0
     m_Value: 5.6
   focalLength:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 28.47
   bladeCount:
     m_OverrideState: 0
@@ -89,13 +117,13 @@ MonoBehaviour:
   active: 1
   lift:
     m_OverrideState: 1
-    m_Value: {x: 1, y: 0.10067093, z: 0.1106559, w: -0.11914212}
+    m_Value: {x: 1, y: 0.45643574, z: 0.48570365, w: -0.11914212}
   gamma:
-    m_OverrideState: 0
-    m_Value: {x: 0.8205017, y: 1, z: 0.8574876, w: 0}
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 0.34888142, z: 0.39560145, w: 0}
   gain:
-    m_OverrideState: 0
-    m_Value: {x: 1, y: 0.21848595, z: 0.46597356, w: 0}
+    m_OverrideState: 1
+    m_Value: {x: 1, y: 0.84079134, z: 0.85146385, w: 0}
 --- !u!114 &-4909191195881796906
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -141,3 +169,4 @@ MonoBehaviour:
   - {fileID: -7306920638671190568}
   - {fileID: -4909191195881796906}
   - {fileID: -6463296182768535136}
+  - {fileID: -7690824559592210772}
