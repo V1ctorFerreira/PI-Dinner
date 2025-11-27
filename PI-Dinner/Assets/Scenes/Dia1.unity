@@ -210,7 +210,7 @@ MonoBehaviour:
   interactDistance: 1.6
   typingAudio: {fileID: 1003161645}
   ringAudio: {fileID: 548302395}
-  ringDelay: 9
+  ringDelay: 7.3
   npcScript: {fileID: 1882384774}
   particle: {fileID: 99552674}
 --- !u!4 &945905

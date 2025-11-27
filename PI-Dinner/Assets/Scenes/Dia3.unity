@@ -213,7 +213,7 @@ MonoBehaviour:
   interactDistance: 1.6
   typingAudio: {fileID: 1003161645}
   ringAudio: {fileID: 548302395}
-  ringDelay: 8
+  ringDelay: 7.3
   npcScript: {fileID: 1850318459}
   particle: {fileID: 99552674}
 --- !u!4 &945905
@@ -18945,7 +18945,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 1fe8aa33af07b714ea3b7151fdb550ab, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1

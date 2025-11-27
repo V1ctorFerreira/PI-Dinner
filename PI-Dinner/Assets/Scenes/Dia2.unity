@@ -211,7 +211,7 @@ MonoBehaviour:
   interactDistance: 1.6
   typingAudio: {fileID: 1003161645}
   ringAudio: {fileID: 548302395}
-  ringDelay: 9.7
+  ringDelay: 7.3
   npcScript: {fileID: 1004708494}
   particle: {fileID: 99552674}
 --- !u!4 &945905
@@ -6497,7 +6497,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &222525860
 Transform:
   m_ObjectHideFlags: 0
