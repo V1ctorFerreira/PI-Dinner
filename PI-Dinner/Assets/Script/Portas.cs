@@ -73,7 +73,14 @@ public class Porta : MonoBehaviour, IInteragivel
         if (type == TypeDoor.Normal && audioPorta && clipPortaAbrindo)
             audioPorta.PlayOneShot(clipPortaAbrindo);
 
-       
+        if (GameManager3.Instance != null &&
+        GameManager3.Instance.portaQueAtiva == this &&
+        GameManager3.Instance.AllClientsDone())
+        {
+            GameManager3.Instance.AtivarMonstro();
+        }
+
+
     }
 
     [ContextMenu("Close door")]

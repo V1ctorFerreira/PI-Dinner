@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,7 +7,7 @@ public class NPCManager : MonoBehaviour
     [Header("Clientes")]
     [SerializeField] private List<GameObject> clientes = new List<GameObject>();
 
-    [Header("Tempo pro pr�ximo cliente andar")]
+    [Header("Tempo pro próximo cliente andar")]
     [SerializeField] private float delayProximoCliente = 3f;
 
     private int clienteAtual = -1;
@@ -68,7 +68,7 @@ public class NPCManager : MonoBehaviour
         }
         else
         {
-            GameManager.Instance.CheckClientsFinished();
+            NotificarQueClientesTerminaram();
         }
     }
 
@@ -80,5 +80,23 @@ public class NPCManager : MonoBehaviour
     public bool AllClientsServed()
     {
         return clientesAtendidos >= clientes.Count;
+    }
+    private void NotificarQueClientesTerminaram()
+    {
+      
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.CheckClientsFinished();
+            return;
+        }
+
+       
+        if (GameManager3.Instance != null)
+        {
+            GameManager3.Instance.CheckClientsFinished();
+            return;
+        }
+
+       
     }
 }
