@@ -3301,7 +3301,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7e7e93bf46c71b34d93085804fbce605, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_Name
-      value: PuroCoco (12)
+      value: Puro_Coco
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5223,7 +5223,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7e7e93bf46c71b34d93085804fbce605, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_Name
-      value: PuroCoco (5)
+      value: Puro_Coco
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5790,7 +5790,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7e7e93bf46c71b34d93085804fbce605, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_Name
-      value: PuroCoco (9)
+      value: Puro_Coco
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11133,7 +11133,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7e7e93bf46c71b34d93085804fbce605, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_Name
-      value: PuroCoco (7)
+      value: Puro_Coco
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20749,7 +20749,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7e7e93bf46c71b34d93085804fbce605, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_Name
-      value: PuroCoco (8)
+      value: Puro_Coco
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -34475,7 +34475,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7e7e93bf46c71b34d93085804fbce605, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_Name
-      value: PuroCoco (10)
+      value: Puro_Coco
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50437,7 +50437,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7e7e93bf46c71b34d93085804fbce605, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_Name
-      value: PuroCoco (4)
+      value: Puro_Coco
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -63432,7 +63432,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7e7e93bf46c71b34d93085804fbce605, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_Name
-      value: PuroCoco (11)
+      value: Puro_Coco
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -66206,7 +66206,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7e7e93bf46c71b34d93085804fbce605, type: 2}
     - target: {fileID: 919132149155446097, guid: 4a48d3f831ade5f48bbe03c1473788f1, type: 3}
       propertyPath: m_Name
-      value: PuroCoco (6)
+      value: Puro_Coco
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
