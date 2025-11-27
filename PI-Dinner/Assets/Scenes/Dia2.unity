@@ -1698,7 +1698,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 176.388, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -12.05, y: 0.76}
+  m_AnchoredPosition: {x: -12.05, y: 0.63}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &54334229
@@ -1748,8 +1748,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.63
-  m_fontSizeBase: 0.63
+  m_fontSize: 0.67
+  m_fontSizeBase: 0.67
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -12105,8 +12105,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.017255845, y: 0.008851611, z: 0.010156154}
-  m_Center: {x: 0, y: -0.0000009527803, z: -0.00123155}
+  m_Size: {x: 0.017255845, y: 0.008851611, z: 0.010911969}
+  m_Center: {x: 0, y: -0.0000009527803, z: -0.0008536428}
 --- !u!1 &371510631
 GameObject:
   m_ObjectHideFlags: 0
@@ -14394,6 +14394,7 @@ MonoBehaviour:
   impactDistanceOffset: 0.34
   player: {fileID: 726912539}
   throwSound: {fileID: 8300000, guid: 6985e6f2077b3f14ab1d61e7b9395633, type: 3}
+  stuck: 0
 --- !u!114 &419132889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16617,8 +16618,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.63
-  m_fontSizeBase: 0.63
+  m_fontSize: 0.67
+  m_fontSizeBase: 0.67
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -19322,8 +19323,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.63
-  m_fontSizeBase: 0.63
+  m_fontSize: 0.67
+  m_fontSizeBase: 0.67
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -22237,8 +22238,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.63
-  m_fontSizeBase: 0.63
+  m_fontSize: 0.67
+  m_fontSizeBase: 0.67
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -24586,8 +24587,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.63
-  m_fontSizeBase: 0.63
+  m_fontSize: 0.67
+  m_fontSizeBase: 0.67
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -31772,8 +31773,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.017504197, y: 0.00860957, z: 0.009702692}
-  m_Center: {x: 0.00053068576, y: 0.00038761555, z: -0.0021911932}
+  m_Size: {x: 0.017504197, y: 0.00860957, z: 0.0107214805}
+  m_Center: {x: 0.00053068576, y: 0.00038761558, z: -0.0016817972}
 --- !u!1001 &904345927
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37819,8 +37820,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 15.178849, y: 5.7602654, z: 0.14238718}
-  m_Center: {x: -7.4951515, y: 1.8435526, z: -0.23000097}
+  m_Size: {x: 15.178848, y: 5.7602654, z: 0.3160981}
+  m_Center: {x: -7.495152, y: 1.8435526, z: -0.14314549}
 --- !u!1 &1093339391
 GameObject:
   m_ObjectHideFlags: 0
@@ -39923,7 +39924,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 176.388, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -12.05, y: 0.76}
+  m_AnchoredPosition: {x: -12.05, y: 0.66}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1141899838
@@ -39973,8 +39974,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 0.63
-  m_fontSizeBase: 0.63
+  m_fontSize: 0.67
+  m_fontSizeBase: 0.67
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -53700,8 +53701,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.017504197, y: 0.0081877615, z: 0.009390097}
-  m_Center: {x: -0.000000001192093, y: 0.00056210696, z: -0.0022638412}
+  m_Size: {x: 0.017504197, y: 0.0081877615, z: 0.010762096}
+  m_Center: {x: -0.0000000011920928, y: 0.00056210696, z: -0.0015778393}
 --- !u!1 &1536136507
 GameObject:
   m_ObjectHideFlags: 0
@@ -54727,6 +54728,7 @@ MonoBehaviour:
   impactDistanceOffset: 0.35
   player: {fileID: 726912539}
   throwSound: {fileID: 8300000, guid: 6985e6f2077b3f14ab1d61e7b9395633, type: 3}
+  stuck: 0
 --- !u!114 &1565521370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68837,8 +68839,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 27.573957, y: 5.7602654, z: 0.14238726}
-  m_Center: {x: -1.5608374, y: 1.8435526, z: -0.22999687}
+  m_Size: {x: 27.573957, y: 5.7602654, z: 0.42976555}
+  m_Center: {x: -1.5608379, y: 1.8435526, z: -0.373686}
 --- !u!1 &2038332920
 GameObject:
   m_ObjectHideFlags: 0
@@ -104301,7 +104303,7 @@ Transform:
   m_GameObject: {fileID: 832149486048201446}
   serializedVersion: 2
   m_LocalRotation: {x: -0.4999998, y: 0.50000024, z: 0.50000024, w: 0.4999998}
-  m_LocalPosition: {x: 12.18, y: 1.08, z: 36.9}
+  m_LocalPosition: {x: 12.131, y: 1.08, z: 37.054}
   m_LocalScale: {x: 15, y: 15, z: 15}
   m_ConstrainProportionsScale: 0
   m_Children:

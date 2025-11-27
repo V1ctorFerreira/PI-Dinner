@@ -17,7 +17,7 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
 
     public bool IsHeld { get; private set; }
     private bool wasThrown = false;
-    private bool stuck = false;
+    public bool stuck = false;
 
   
     public bool thrownByPlayer { get; private set; } = false;
@@ -145,7 +145,7 @@ public class Faca : MonoBehaviour, IPegavel, IInteragivel
     }
     public void ResetKnifeState()
     {
-        stuck = true;
+        stuck = false;
         wasThrown = false;
         thrownByPlayer = false;
 

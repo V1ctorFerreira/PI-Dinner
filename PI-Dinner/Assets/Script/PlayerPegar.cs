@@ -98,7 +98,14 @@ public class PlayerPegar : MonoBehaviour
 
     public void TryPickUp(IPegavel item)
     {
-        if (item is not Faca)
+        if (item is Faca faca)
+        {
+            if (!faca.IsHeld && faca.stuck)
+            {
+                faca.ResetKnifeState(); 
+            }
+        }
+        else
         {
             Faca facaNaCena = FindObjectOfType<Faca>();
             if (facaNaCena != null && !facaNaCena.IsHeld)
