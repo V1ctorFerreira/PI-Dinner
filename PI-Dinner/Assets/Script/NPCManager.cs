@@ -40,6 +40,7 @@ public class NPCManager : MonoBehaviour
         yield return new WaitForSeconds(delayProximoCliente);
 
         clienteAtual++;
+
         if (clienteAtual < clientes.Count)
         {
             if (clientes[clienteAtual] != null)
@@ -57,13 +58,17 @@ public class NPCManager : MonoBehaviour
     {
         clientesAtendidos++;
 
+       
+        cliente.SetActive(false);
+
+       
+        int index = clientes.IndexOf(cliente);
+        if (index >= 0)
+            clientes[index] = null;
+
         FindObjectOfType<SaveManager>().Salvar();
 
-        if (clientesAtendidos == 2)
-        {
-          
-        }
-
+        
         if (clienteAtual + 1 < clientes.Count)
         {
             ChamarProximoCliente();
@@ -83,24 +88,22 @@ public class NPCManager : MonoBehaviour
     {
         return clientesAtendidos >= clientes.Count;
     }
+
     private void NotificarQueClientesTerminaram()
     {
-      
         if (GameManager.Instance != null)
         {
             GameManager.Instance.CheckClientsFinished();
             return;
         }
 
-       
         if (GameManager3.Instance != null)
         {
             GameManager3.Instance.CheckClientsFinished();
             return;
         }
-
-       
     }
+
     public int GetClienteAtual()
     {
         return clienteAtual;
@@ -111,8 +114,13 @@ public class NPCManager : MonoBehaviour
         clienteAtual = atual;
         clientesAtendidos = atendidos;
 
-        for (int i = 0; i <= clienteAtual && i < clientes.Count; i++)
-            clientes[i].SetActive(true);
-    }
+        
+        for (int i = 0; i < clientes.Count; i++)
+        {
+            if (clientes[i] == null) continue;
 
+            if (i <= clienteAtual && i >= clientesAtendidos)
+                clientes[i].SetActive(true);
+        }
+    }
 }

@@ -20,16 +20,15 @@ public class Telefone : MonoBehaviour, IInteragivel
 
     [Header("Sons")]
     [SerializeField] private AudioSource typingAudio;
-    [SerializeField] private AudioSource ringAudio; 
+    [SerializeField] private AudioSource ringAudio;
 
-    [Header("Tempo pra comecar tocar")]
-    [SerializeField] private float ringDelay = 5f; 
+    [Header("Tempo pra começar tocar")]
+    [SerializeField] private float ringDelay = 5f;
 
     [Header("Cliente")]
     [SerializeField] private NPCInteractTMP npcScript;
 
-
-    [Header("Particula")]
+    [Header("Partícula")]
     [SerializeField] ParticleSystem particle;
 
     private bool canInteract = true;
@@ -37,20 +36,57 @@ public class Telefone : MonoBehaviour, IInteragivel
     private int dialogueCount = 0;
     private bool isRinging = false;
 
+    // GETTERS PARA O SISTEMA DE SAVE
+    public bool HasAnswered => hasAnswered;
+    public int DialogueCount => dialogueCount;
+
     private void Start()
     {
-        particle.gameObject.SetActive(true);
-
         textDisplay.color = dialogueColor;
 
         if (typingAudio != null)
             typingAudio.loop = true;
 
+        // 🔥 SE EXISTE SAVE E O TELEFONE JÁ FOI ATENDIDO
+        if (SaveSystem.ExisteSave())
+        {
+            var data = SaveSystem.Carregar();
+            if (data != null && data.telefoneAtendido)
+            {
+                ForceLoadState(data.telefoneAtendido, data.telefoneDialogoCount);
+                return; // Impede partícula e som do telefone
+            }
+        }
+
+        // 🔥 SE AINDA NÃO FOI ATENDIDO
+        particle.gameObject.SetActive(true);
+
         if (npcScript != null)
             npcScript.enabled = false;
 
-     
         StartCoroutine(AutoRingTelefone());
+    }
+
+    // 🔥 MÉTODO PARA O SISTEMA DE SAVE CARREGAR O ESTADO DO TELEFONE
+    public void ForceLoadState(bool atendido, int dialogoSalvo)
+    {
+        hasAnswered = atendido;
+        dialogueCount = dialogoSalvo;
+
+        // Se já atendeu antes:
+        if (hasAnswered)
+        {
+            if (ringAudio != null)
+                ringAudio.Stop();
+
+            isRinging = false;
+
+            if (particle != null)
+                particle.gameObject.SetActive(false);
+
+            if (npcScript != null)
+                npcScript.enabled = true;
+        }
     }
 
     private IEnumerator AutoRingTelefone()
@@ -59,7 +95,7 @@ public class Telefone : MonoBehaviour, IInteragivel
 
         if (ringAudio != null)
         {
-            ringAudio.loop = true;  
+            ringAudio.loop = true;
             ringAudio.Play();
             isRinging = true;
         }
@@ -71,7 +107,7 @@ public class Telefone : MonoBehaviour, IInteragivel
 
         if (Vector3.Distance(player.position, transform.position) <= interactDistance)
         {
-            
+            // Se está tocando, para
             if (isRinging && ringAudio != null)
             {
                 ringAudio.Stop();
@@ -79,13 +115,12 @@ public class Telefone : MonoBehaviour, IInteragivel
             }
 
             StartCoroutine(AnswerPhone());
-           
         }
     }
 
     public string GetInteractionText()
     {
-        return hasAnswered ? "Telephone" : "Answer ";
+        return hasAnswered ? "Telephone" : "Answer";
     }
 
     private IEnumerator AnswerPhone()
@@ -107,7 +142,6 @@ public class Telefone : MonoBehaviour, IInteragivel
             if (typingAudio != null)
                 typingAudio.Play();
 
-           
             for (int i = 0; i < line.Length; i++)
             {
                 textDisplay.text += line[i];
@@ -115,7 +149,6 @@ public class Telefone : MonoBehaviour, IInteragivel
                 float timer = 0f;
                 while (timer < typingSpeed)
                 {
-                   
                     if (Input.GetButtonDown("Fire1"))
                     {
                         textDisplay.text = line;
@@ -130,16 +163,14 @@ public class Telefone : MonoBehaviour, IInteragivel
                 if (skipTyping) break;
             }
 
-            if (typingAudio != null && typingAudio.isPlaying) typingAudio.Stop();
+            if (typingAudio != null && typingAudio.isPlaying)
+                typingAudio.Stop();
 
-           
             if (skipTyping)
                 yield return new WaitUntil(() => !Input.GetButton("Fire1"));
 
-           
             yield return new WaitUntil(() => Input.GetButtonDown("Fire1"));
 
-            
             yield return null;
         }
 
@@ -151,12 +182,25 @@ public class Telefone : MonoBehaviour, IInteragivel
             npcScript.enabled = true;
             hasAnswered = true;
             Crosshair.SetNormal();
+
+            
+            SaveManager saveManager = FindObjectOfType<SaveManager>();
+            if (saveManager != null)
+            {
+                saveManager.Salvar();
+            }
+            else
+            {
+                var data = SaveSystem.Carregar() ?? new SaveSystem.SaveData();
+                data.telefoneAtendido = true;
+                data.telefoneDialogoCount = dialogueCount;
+                SaveSystem.Salvar(data);
+            }
         }
+
 
         canInteract = true;
         player4.playerCanMove = true;
         player4.cameraCanMove = true;
     }
-
-
 }

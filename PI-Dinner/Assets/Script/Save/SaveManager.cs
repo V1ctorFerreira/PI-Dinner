@@ -42,6 +42,24 @@ public class SaveManager : MonoBehaviour
         data.clienteAtual = npc.GetClienteAtual();
         data.clientesAtendidos = npc.GetClientesAtendidos();
 
+       
+        Telefone tel = FindObjectOfType<Telefone>();
+        if (tel != null)
+        {
+            data.telefoneAtendido = tel.HasAnswered;
+            data.telefoneDialogoCount = tel.DialogueCount;
+        }
+        else
+        {
+           
+            var existing = SaveSystem.Carregar();
+            if (existing != null)
+            {
+                data.telefoneAtendido = existing.telefoneAtendido;
+                data.telefoneDialogoCount = existing.telefoneDialogoCount;
+            }
+        }
+
         SaveSystem.Salvar(data);
     }
 
@@ -54,5 +72,12 @@ public class SaveManager : MonoBehaviour
         player.eulerAngles = new Vector3(data.rotX, data.rotY, data.rotZ);
 
         npc.SetProgresso(data.clienteAtual, data.clientesAtendidos);
+
+        
+        Telefone tel = FindObjectOfType<Telefone>();
+        if (tel != null)
+        {
+            tel.ForceLoadState(data.telefoneAtendido, data.telefoneDialogoCount);
+        }
     }
 }
