@@ -102,6 +102,7 @@ public class PlayerPegar : MonoBehaviour
         {
             if (!faca.IsHeld && faca.stuck)
             {
+                ForceDropItem();
                 faca.ResetKnifeState(); 
             }
         }
