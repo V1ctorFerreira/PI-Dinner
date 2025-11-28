@@ -9,8 +9,10 @@ public class DiaIntro : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dayText;
     [SerializeField] private AudioSource typingSound;
     [SerializeField] private AudioSource[] sonsQueDevemPausar;
+
     [Header("Player")]
     [SerializeField] private FirstPersonController player;
+
     [Header("Feed Config")]
     [SerializeField] private string textoDia = "DAY 1";
     [SerializeField] private float tempoFadeOut = 1.5f;
@@ -21,6 +23,20 @@ public class DiaIntro : MonoBehaviour
 
     void Start()
     {
+        
+        if (SaveSystem.continuarCarregado)
+        {
+            fadeCanvas.gameObject.SetActive(false);
+            dayText.text = "";
+            player.playerCanMove = true;
+            player.cameraCanMove = true;
+
+       
+            SaveSystem.continuarCarregado = false;
+
+            return;
+        }
+
         StartCoroutine(IntroSequence());
     }
 

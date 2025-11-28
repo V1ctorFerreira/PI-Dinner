@@ -10,6 +10,7 @@ public class Menu : MonoBehaviour
     [Header("UI")]
     [SerializeField] private GameObject pressAnyKeyScreen;
     [SerializeField] private GameObject mainMenuPanel;
+    [SerializeField] private Button continueButton;
 
     [Header("Timeline")]
     [SerializeField] private PlayableDirector introTimeline;
@@ -20,7 +21,7 @@ public class Menu : MonoBehaviour
     [SerializeField] private AudioClip confirmSound;
 
     [Header("Cena do Jogo")]
-    [SerializeField] private string gameSceneName = "GameScene";
+    [SerializeField] private string newGameScene = "GameScene";
 
     [Header("Botões Menu")]
     [SerializeField] private Button[] menuButtons;
@@ -54,6 +55,9 @@ public class Menu : MonoBehaviour
 
         foreach (var btn in menuButtons)
             SetButtonTextColor(btn, normalTextColor);
+
+        if (continueButton != null)
+            continueButton.gameObject.SetActive(SaveSystem.ExisteSave());
 
         if (fadeCanvas)
         {
@@ -179,16 +183,28 @@ public class Menu : MonoBehaviour
             audioSource.PlayOneShot(clip);
     }
 
-    public void PlayGame()
+    public void NewGame()
     {
-        StartCoroutine(LoadGameSceneWithFade());
+        SaveSystem.Deletar();
+        SaveSystem.continuarCarregado = false; 
+        StartCoroutine(LoadScene(newGameScene));
     }
 
-    private IEnumerator LoadGameSceneWithFade()
+    public void ContinueGame()
+    {
+        var save = SaveSystem.Carregar();
+        if (save == null) return;
+
+        SaveSystem.continuarCarregado = true; 
+
+        StartCoroutine(LoadScene(save.cena));
+    }
+
+    private IEnumerator LoadScene(string scene)
     {
         yield return new WaitForSeconds(confirmSound != null ? confirmSound.length : 0f);
         yield return StartCoroutine(FadeOut());
-        SceneManager.LoadScene(gameSceneName);
+        SceneManager.LoadScene(scene);
     }
 
     public void QuitGame()
