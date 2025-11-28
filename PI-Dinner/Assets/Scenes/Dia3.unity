@@ -42246,7 +42246,7 @@ MonoBehaviour:
   exitPoint: {fileID: 1908891355}
   foodType: 2
   requiredIngredients:
-  - 'Sausage '
+  - Sausage
   forbiddenIngredients: []
   desiredDrink: 2
   moneyPrefab: {fileID: 1636821038}
