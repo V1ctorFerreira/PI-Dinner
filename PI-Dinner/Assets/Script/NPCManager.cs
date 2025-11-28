@@ -58,6 +58,7 @@ public class NPCManager : MonoBehaviour
     {
         clientesAtendidos++;
 
+<<<<<<< HEAD
        
         cliente.SetActive(false);
 
@@ -69,6 +70,13 @@ public class NPCManager : MonoBehaviour
         FindObjectOfType<SaveManager>().Salvar();
 
         
+=======
+        if (clientesAtendidos == 2)
+        {
+          
+        }
+
+>>>>>>> parent of c1c16d1 (quase acabando o save)
         if (clienteAtual + 1 < clientes.Count)
         {
             ChamarProximoCliente();
@@ -103,6 +111,7 @@ public class NPCManager : MonoBehaviour
             return;
         }
     }
+<<<<<<< HEAD
 
     public int GetClienteAtual()
     {
@@ -123,4 +132,6 @@ public class NPCManager : MonoBehaviour
                 clientes[i].SetActive(true);
         }
     }
+=======
+>>>>>>> parent of c1c16d1 (quase acabando o save)
 }
