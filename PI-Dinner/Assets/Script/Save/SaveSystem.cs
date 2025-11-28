@@ -5,7 +5,7 @@ public static class SaveSystem
 {
     private static string savePath = Application.persistentDataPath + "/save.json";
 
-    // --- FLAG PARA IDENTIFICAR SE O PLAYER ENTROU PELO "CONTINUE" ---
+   
     public static bool continuarCarregado = false;
 
     [System.Serializable]
@@ -24,6 +24,9 @@ public static class SaveSystem
 
         public int clienteAtual;
         public int clientesAtendidos;
+
+        public bool telefoneAtendido;
+        public int telefoneDialogoCount;
     }
 
     public static void Salvar(SaveData data)
