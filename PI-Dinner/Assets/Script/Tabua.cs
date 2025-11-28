@@ -151,9 +151,19 @@ public class Tabua : MonoBehaviour
 
     public void FecharHamburguer()
     {
+       
+        bool temIngrediente = ingredients.Exists(i => !i.CompareTag("Bread"));
+        if (!temIngrediente)
+        {
+           
+            return;
+        }
+
         if (topBread == null || !isBreadOpen) return;
+
         StartCoroutine(MoveBreadTop(topBread.localPosition, topBreadClosedPos, 0.5f));
         isBreadOpen = false;
+
         StartCoroutine(FinishAfterDelay(0.6f));
     }
 
