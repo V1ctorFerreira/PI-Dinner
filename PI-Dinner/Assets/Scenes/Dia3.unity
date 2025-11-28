@@ -11134,11 +11134,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NPCManager
   clientes:
-  - {fileID: 586418779}
   - {fileID: 1850318454}
   - {fileID: 1693862156}
   - {fileID: 1329912462}
   - {fileID: 1330890311}
+  - {fileID: 586418779}
   delayProximoCliente: 2.5
 --- !u!4 &371510633
 Transform:
