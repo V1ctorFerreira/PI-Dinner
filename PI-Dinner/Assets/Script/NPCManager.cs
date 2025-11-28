@@ -57,8 +57,6 @@ public class NPCManager : MonoBehaviour
     {
         clientesAtendidos++;
 
-        FindObjectOfType<SaveManager>().Salvar();
-
         if (clientesAtendidos == 2)
         {
           
@@ -101,18 +99,4 @@ public class NPCManager : MonoBehaviour
 
        
     }
-    public int GetClienteAtual()
-    {
-        return clienteAtual;
-    }
-
-    public void SetProgresso(int atual, int atendidos)
-    {
-        clienteAtual = atual;
-        clientesAtendidos = atendidos;
-
-        for (int i = 0; i <= clienteAtual && i < clientes.Count; i++)
-            clientes[i].SetActive(true);
-    }
-
 }
