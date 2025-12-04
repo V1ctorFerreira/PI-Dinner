@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerInventario : MonoBehaviour
 {
+    public Joystick movementJoystick;
+    public Joystick rotationJoystick;
     public static PlayerInventario Instance { get; private set; }
    public bool HasKey { get; private set; } = false;
 

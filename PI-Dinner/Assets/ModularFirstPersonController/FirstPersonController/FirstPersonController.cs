@@ -8,6 +8,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem.EnhancedTouch;
+
 
 #if UNITY_EDITOR
     using UnityEditor;
@@ -16,6 +18,7 @@ using UnityEngine.UI;
 
 public class FirstPersonController : MonoBehaviour
 {
+
     private Rigidbody rb;
 
     #region Camera Movement Variables
@@ -199,7 +202,6 @@ public class FirstPersonController : MonoBehaviour
     }
 
     float camRotation;
-
     private void Update()
     {
         #region Camera
@@ -207,16 +209,18 @@ public class FirstPersonController : MonoBehaviour
         // Control camera movement
         if(cameraCanMove)
         {
-            yaw = transform.localEulerAngles.y + Input.GetAxis("Mouse X") * mouseSensitivity;
+            Joystick rotationJoystick = PlayerInventario.Instance.rotationJoystick;
+            print("movendo");
+            yaw = transform.localEulerAngles.y + rotationJoystick.Horizontal * mouseSensitivity;
 
             if (!invertCamera)
             {
-                pitch -= mouseSensitivity * Input.GetAxis("Mouse Y");
+                pitch -= mouseSensitivity * rotationJoystick.Vertical;
             }
             else
             {
                 // Inverted Y
-                pitch += mouseSensitivity * Input.GetAxis("Mouse Y");
+                pitch += mouseSensitivity * rotationJoystick.Vertical;
             }
 
             // Clamp pitch between lookAngle
@@ -370,8 +374,9 @@ public class FirstPersonController : MonoBehaviour
 
         if (playerCanMove)
         {
+            Joystick playerJoystick = PlayerInventario.Instance.movementJoystick;
             // Calculate how fast we should be moving
-            Vector3 targetVelocity = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
+            Vector3 targetVelocity = new Vector3(playerJoystick.Horizontal, 0, playerJoystick.Vertical);
 
             // Checks if player is walking and isGrounded
             // Will allow head bob
